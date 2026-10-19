@@ -28,4 +28,18 @@ public class SistemaCatalogos {
         categoriasTactica.add(nuevo);
         return nuevo;
     }
+
+    public List<CategoriaTactica> getCategoriasTactica()
+    {
+        return categoriasTactica;
+    }
+
+    public CategoriaBarco getCategoriaBarco(String barco) {
+        for (CategoriaBarco cb : categoriasBarco) {
+            if (cb.getNombre().equals(barco)) {
+                return cb;
+            }
+        }
+        return null;
+    }
 }

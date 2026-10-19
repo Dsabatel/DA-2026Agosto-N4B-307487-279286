@@ -1,5 +1,8 @@
 package com.obligatorio.batallanaval.modelo.precarga;
 
+import com.obligatorio.batallanaval.modelo.Barco;
+import com.obligatorio.batallanaval.modelo.CategoriaTactica;
+import com.obligatorio.batallanaval.modelo.Flota;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
@@ -19,5 +22,16 @@ public class DatosPrueba {
         fachada.agregarCategoriaTactica("Secuencial");
         fachada.agregarCategoriaTactica("Espiral");
         fachada.agregarCategoriaTactica("Caza y ataque");
+        
+        // Carga de batallas
+        CategoriaTactica categoriaTactica = fachada.getCategoriasTactica().get(0);
+        Barco barco1 = new Barco("Portaviones");
+        Barco barco2 = new Barco("Acorazado");
+        Flota flota = new Flota(barco1, barco2);
+       
+        fachada.agregarBatalla("Bahía del trueno", categoriaTactica, 10, 10, flota);
+
+
+
     }
 }
