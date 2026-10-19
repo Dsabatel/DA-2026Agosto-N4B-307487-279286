@@ -2,6 +2,8 @@ package com.obligatorio.batallanaval.modelo.sistema;
 
 import java.util.List;
 
+import com.obligatorio.batallanaval.modelo.Barco;
+import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.Flota;
@@ -31,9 +33,9 @@ public class Fachada {
         return sCatalogos.agregarCategoriaTactica(nombre);
     }
 
-    public void agregarBatalla(String string, CategoriaTactica categoriaTactica, int i, int j, Flota flota) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarBatalla'");
+    public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
+            List<Barco> barcosParaFlota) throws IngresoInvalidoException {
+        return sBatalla.agregarBatalla(lugar, categoriaTactica, x, y, barcosParaFlota);
     }
 
     public List<CategoriaTactica> getCategoriasTactica() {
@@ -41,6 +43,6 @@ public class Fachada {
     }
 
     public CategoriaBarco getCategoriaBarco(String barco) {
-     return sCatalogos.getCategoriaBarco(barco);
+        return sCatalogos.getCategoriaBarco(barco);
     }
 }

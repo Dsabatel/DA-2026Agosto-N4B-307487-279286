@@ -15,7 +15,7 @@ class CategoriaBarcoTest {
 
     @Test
     void permiteAgregarUnaCategoriaConTamanioPositivo() {
-        String nombre = "barco-test";
+        String nombre = "Barco-test";
 
         CategoriaBarco categoria = assertDoesNotThrow(
                 () -> fachada.agregarCategoriaBarco(nombre, 1));

@@ -1,5 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 public class Barco {
@@ -13,4 +14,23 @@ public class Barco {
         golpes = 0;
     }
 
+    public boolean isHundido() {
+        return hundido;
+    }
+
+    public int getGolpes() {
+        return golpes;
+    }
+
+    public CategoriaBarco getCategoriaBarco() {
+        return categoriaBarco;
+    }
+
+    public void validar() throws IngresoInvalidoException {
+        validarCategoriaBarco();
+    }
+
+    private void validarCategoriaBarco() throws IngresoInvalidoException {
+        categoriaBarco.validar();
+    }
 }
