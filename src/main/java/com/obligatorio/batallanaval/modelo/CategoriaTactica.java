@@ -11,6 +11,10 @@ public class CategoriaTactica {
         this.nombre = Utilidad.formatearStringTrimLowerCase(nombre);
     }
 
+    public String getNombre() {
+        return nombre;
+    }
+
     public void validar() throws IngresoInvalidoException {
         validarNombre();
     }

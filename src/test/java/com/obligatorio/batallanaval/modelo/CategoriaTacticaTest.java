@@ -1,6 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -15,10 +16,12 @@ class CategoriaTacticaTest {
 
     @Test
     void permiteAgregarUnaCategoriaTacticaConNombreValido() {
-        String nombre = "tactica-test";
+        String nombre = "Tactica-test";
 
         CategoriaTactica categoria = assertDoesNotThrow(
                 () -> fachada.agregarCategoriaTactica(nombre));
+
+        assertEquals(nombre, categoria.getNombre());
 
         assertNotNull(categoria);
 
