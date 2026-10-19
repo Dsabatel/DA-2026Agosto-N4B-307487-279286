@@ -10,4 +10,12 @@ public class Batalla {
     private JugadorMaquina jugadorMaquina;
     private JugadorHumano jugadorHumano;
     private ReglaVictoria reglaVictoria;
+
+
+    public Batalla(String lugar, CategoriaTactica categoriaTactica)
+    {
+        
+    }
+
+
 }
