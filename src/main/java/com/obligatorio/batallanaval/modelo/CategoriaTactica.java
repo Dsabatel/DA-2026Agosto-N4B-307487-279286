@@ -8,7 +8,7 @@ public class CategoriaTactica {
     private String nombre;
 
     public CategoriaTactica(String nombre) {
-        this.nombre = Utilidad.formatearStringTrimLowerCase(nombre);
+        this.nombre = Utilidad.formatearNombre(nombre);
     }
 
     public String getNombre() {
@@ -20,8 +20,16 @@ public class CategoriaTactica {
     }
 
     private void validarNombre() throws IngresoInvalidoException {
-        if (nombre == null || nombre.isBlank())
+        if (Utilidad.contieneNulosOVacios(nombre))
             throw new IngresoInvalidoException("Categoría de táctica inválida, nombre inválido.");
+    }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((nombre == null) ? 0 : nombre.hashCode());
+        return result;
     }
 
     @Override
