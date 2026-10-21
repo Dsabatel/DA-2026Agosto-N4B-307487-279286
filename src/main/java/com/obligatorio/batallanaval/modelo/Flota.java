@@ -1,6 +1,5 @@
 package com.obligatorio.batallanaval.modelo;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -8,15 +7,21 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Flota {
 
-    private List<Barco> barcos = new ArrayList<>();
+    private List<Barco> barcos;
 
-    public Flota(List<CategoriaBarco> categoriasBarcoFlota) {
-        barcos = agregarBarcos(categoriasBarcoFlota);
+    public Flota(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+        setBarcos(categoriasBarcoFlota);
     }
 
-    private List<Barco> agregarBarcos(List<CategoriaBarco> categoriasBarcoFlota) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'agregarBarcos'");
+    private void setBarcos(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+        if (categoriasBarcoFlota.isEmpty())
+            throw new IngresoInvalidoException(
+                    "Flota inválida, no se puede crear una flota sin barcos");
+        for (CategoriaBarco categoriaBarco : categoriasBarcoFlota) {
+            Barco barco = new Barco(categoriaBarco);
+            barco.validar();
+            this.barcos.add(barco);
+        }
     }
 
     public List<Barco> getBarcos() {
