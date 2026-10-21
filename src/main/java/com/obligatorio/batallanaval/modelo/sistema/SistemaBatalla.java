@@ -2,23 +2,73 @@ package com.obligatorio.batallanaval.modelo.sistema;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class SistemaBatalla {
     private List<Batalla> batallas = new ArrayList<>();
 
+    public List<Batalla> getBatallas() {
+        return batallas;
+    }
+
+    public Batalla getBatalla(String lugar) {
+        if (!Utilidad.contieneNulosOVacios(lugar, batallas)) {
+            String lugarBuscado = lugar.trim();
+            for (Batalla batalla : batallas) {
+                if (batalla.getLugar().equalsIgnoreCase(lugarBuscado)) {
+                    return batalla;
+                }
+            }
+        }
+        return null;
+    }
+
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<Barco> barcosParaFlota)
             throws IngresoInvalidoException {
-        Batalla nuevo = new Batalla(lugar, categoriaTactica, x, y, barcosParaFlota);
-        nuevo.validar();
-        if (batallas.contains(nuevo))
-            throw new IngresoInvalidoException("Ya existe la batalla");
-        batallas.add(nuevo);
-        return nuevo;
+
+        String lugarAsignado = resolverLugar(lugar);
+
+        Batalla nueva = new Batalla(lugarAsignado, categoriaTactica, x, y, barcosParaFlota);
+
+        nueva.validar();
+        batallas.add(nueva);
+        return nueva;
+    }
+
+    private String resolverLugar(String lugar) throws IngresoInvalidoException {
+        if (Utilidad.contieneNulosOVacios(lugar)) {
+            String lugarGenerado;
+
+            do {
+                lugarGenerado = generarLugarAleatorio();
+            } while (getBatalla(lugarGenerado) != null);
+
+            return lugarGenerado;
+        }
+
+        String lugarIngresado = lugar.trim();
+
+        if (getBatalla(lugarIngresado) != null) {
+            throw new IngresoInvalidoException(
+                    "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
+        }
+
+        return lugarIngresado;
+    }
+
+    private String generarLugarAleatorio() {
+        StringBuilder lugar = new StringBuilder(6);
+        for (int i = 0; i < 6; i++) {
+            char letra = (char) ('A' + ThreadLocalRandom.current().nextInt(26));
+            lugar.append(letra);
+        }
+        return lugar.toString();
     }
 }

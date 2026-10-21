@@ -6,7 +6,6 @@ import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
-import com.obligatorio.batallanaval.modelo.Flota;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Fachada {
@@ -42,7 +41,7 @@ public class Fachada {
         return sCatalogos.getCategoriasTactica();
     }
 
-    public CategoriaBarco getCategoriaBarco(String barco) {
-        return sCatalogos.getCategoriaBarco(barco);
+    public CategoriaBarco getCategoriaBarco(CategoriaBarco categoriaBarco) {
+        return sCatalogos.getCategoriaBarco(categoriaBarco);
     }
 }
