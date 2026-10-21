@@ -14,11 +14,12 @@ public class Batalla {
     private JugadorHumano jugadorHumano;
     private ReglaVictoria reglaVictoria;
 
-    public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y, List<CategoriaBarco> categoriasBarcoFlota) {
+    public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
+            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoBatalla("Preparación");
-        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        jugadorHumano = new JugadorHumano(x, y, categoriasBarcoFlota);
+        setJugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
+        setJugadorHumano(x, y, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
 
@@ -46,23 +47,44 @@ public class Batalla {
         return reglaVictoria;
     }
 
+    private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
+            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+        JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
+        jm.validar();
+        this.jugadorMaquina = jm;
+    }
+
+    private void setJugadorHumano(int x, int y, List<CategoriaBarco> categoriasBarcoFlota)
+            throws IngresoInvalidoException {
+        JugadorHumano jh = new JugadorHumano(x, y, categoriasBarcoFlota);
+        jh.validar();
+        this.jugadorHumano = jh;
+    }
+
     public void validar() throws IngresoInvalidoException {
-    validarLugar();
-    validarJugadorMaquina();
+        validarLugar();
+        validarJugadorMaquina();
+        validarJugadorHumano();
+    }
+
+    private void validarJugadorHumano() throws IngresoInvalidoException {
+        if (Utilidad.contieneNulosOVacios(jugadorMaquina)) {
+            throw new IngresoInvalidoException("Batalla inválida, jugador humano null");
+        }
+        jugadorHumano.validar();
     }
 
     private void validarJugadorMaquina() throws IngresoInvalidoException {
-     if(Utilidad.contieneNulosOVacios(jugadorMaquina))
-        {
-            throw new IngresoInvalidoException("Jugador Invalido");
+        if (Utilidad.contieneNulosOVacios(jugadorMaquina)) {
+            throw new IngresoInvalidoException("Batalla inválida, jugador máquina null");
         }
+        jugadorMaquina.validar();
     }
 
     private void validarLugar() throws IngresoInvalidoException {
-        if(Utilidad.contieneNulosOVacios(lugar))
-            {
-                throw new IngresoInvalidoException("Batalla Invalida, lugar invalido");
-            }
+        if (Utilidad.contieneNulosOVacios(lugar)) {
+            throw new IngresoInvalidoException("Batalla inválida, lugar es null, vacío o espacio en blanco");
+        }
     }
 
     @Override

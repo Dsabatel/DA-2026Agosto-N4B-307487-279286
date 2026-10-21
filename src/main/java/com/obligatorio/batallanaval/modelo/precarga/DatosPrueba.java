@@ -3,7 +3,6 @@ package com.obligatorio.batallanaval.modelo.precarga;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -27,13 +26,11 @@ public class DatosPrueba {
         fachada.agregarCategoriaTactica("Caza y ataque");
 
         // Carga de batallas
-        List<Barco> barcosParaFlota1 = new ArrayList<>();
-        Barco barco1 = new Barco(portaaviones);
-        Barco barco2 = new Barco(acorazado);
-        barcosParaFlota1.add(barco1);
-        barcosParaFlota1.add(barco2);
+        List<CategoriaBarco> categoriasBarcoFlota = new ArrayList<>();
+        categoriasBarcoFlota.add(portaaviones);
+        categoriasBarcoFlota.add(acorazado);
 
-        fachada.agregarBatalla("Bahía del trueno", secuencial, 10, 10, barcosParaFlota1);
+        fachada.agregarBatalla("Bahía del trueno", secuencial, 10, 10, categoriasBarcoFlota);
 
     }
 }

@@ -1,5 +1,6 @@
 # Instrucciones
 
+- No modifiques el código si no se pide.
 - Responde siempre en español.
 - Sigue las convenciones de Java 25 y buenas prácticas de POO.
 - Respetar experto, división lógica (MVP, passive view - server driven UI), herencia y polimorfismo, fachada.

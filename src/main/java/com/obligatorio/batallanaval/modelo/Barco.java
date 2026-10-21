@@ -1,7 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
+
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Barco {
@@ -10,7 +10,7 @@ public class Barco {
     private CategoriaBarco categoriaBarco;
 
     public Barco(CategoriaBarco categoriaBarco) {
-        categoriaBarco = Fachada.getInstancia().getCategoriaBarco(categoriaBarco);
+        this.categoriaBarco = categoriaBarco;
         hundido = false;
         golpes = 0;
     }

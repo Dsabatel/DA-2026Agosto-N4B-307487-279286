@@ -9,7 +9,7 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Fachada {
     private SistemaCatalogos sCatalogos = new SistemaCatalogos();
-    private SistemaBatalla sBatalla = new SistemaBatalla();
+    private SistemaBatallas sBatalla = new SistemaBatallas();
 
     private static Fachada instancia;
 
