@@ -2,25 +2,23 @@ package com.obligatorio.batallanaval.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Batalla {
     private String lugar;
     private List<Ronda> rondas = new ArrayList<>();
     private EstadoBatalla estadoBatalla;
-    private Map<String, Flota> flotasParaDesplegar;
     private JugadorMaquina jugadorMaquina;
     private JugadorHumano jugadorHumano;
     private ReglaVictoria reglaVictoria;
 
-    public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y, List<Barco> barcosParaFlota) {
+    public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y, List<CategoriaBarco> categoriasBarcoFlota) {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoBatalla("Preparación");
-        agregarFlotasParaDesplegar(barcosParaFlota);
-        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, barcosParaFlota);
-        jugadorHumano = new JugadorHumano(x, y, barcosParaFlota);
+        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
+        jugadorHumano = new JugadorHumano(x, y, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
 
@@ -36,10 +34,6 @@ public class Batalla {
         return estadoBatalla;
     }
 
-    public Map<String, Flota> getFlotas() {
-        return flotasParaDesplegar;
-    }
-
     public JugadorMaquina getJugadorMaquina() {
         return jugadorMaquina;
     }
@@ -52,14 +46,23 @@ public class Batalla {
         return reglaVictoria;
     }
 
-    private void agregarFlotasParaDesplegar(List<Barco> barcosParaFlota) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'crearFlotasParaBatalla'");
+    public void validar() throws IngresoInvalidoException {
+    validarLugar();
+    validarJugadorMaquina();
     }
 
-    public void validar() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'validar'");
+    private void validarJugadorMaquina() throws IngresoInvalidoException {
+     if(Utilidad.contieneNulosOVacios(jugadorMaquina))
+        {
+            throw new IngresoInvalidoException("Jugador Invalido");
+        }
+    }
+
+    private void validarLugar() throws IngresoInvalidoException {
+        if(Utilidad.contieneNulosOVacios(lugar))
+            {
+                throw new IngresoInvalidoException("Batalla Invalida, lugar invalido");
+            }
     }
 
     @Override

@@ -4,7 +4,7 @@ import java.util.List;
 
 public class JugadorHumano extends Jugador {
 
-    public JugadorHumano(int x, int y, List<Barco> barcosParaFlota) {
+    public JugadorHumano(int x, int y, List<CategoriaBarco> categoriasBarcoFlota) {
         // TODO Auto-generated constructor stub
     }
 

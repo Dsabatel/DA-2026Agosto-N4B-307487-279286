@@ -6,6 +6,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
@@ -30,12 +31,12 @@ public class SistemaBatalla {
     }
 
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
-            List<Barco> barcosParaFlota)
+            List<CategoriaBarco> categoriasBarcoFlota)
             throws IngresoInvalidoException {
 
         String lugarAsignado = resolverLugar(lugar);
 
-        Batalla nueva = new Batalla(lugarAsignado, categoriaTactica, x, y, barcosParaFlota);
+        Batalla nueva = new Batalla(lugarAsignado, categoriaTactica, x, y, categoriasBarcoFlota);
 
         nueva.validar();
         batallas.add(nueva);
