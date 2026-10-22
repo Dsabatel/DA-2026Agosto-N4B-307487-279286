@@ -66,4 +66,9 @@ public class Oceano {
             }
         }
     }
+
+    public int calcularAreaOceano() throws IngresoInvalidoException {
+        validar();
+        return tablero.length * tablero[0].length;
+    }
 }

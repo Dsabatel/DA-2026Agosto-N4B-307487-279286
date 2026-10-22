@@ -78,4 +78,13 @@ public class Flota {
         }
     }
 
+    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+        validarBarcos();
+        int retorno = 0;
+        for (Barco barco : barcos) {
+            retorno += barco.getTamanio();
+        }
+        return retorno;
+    }
+
 }

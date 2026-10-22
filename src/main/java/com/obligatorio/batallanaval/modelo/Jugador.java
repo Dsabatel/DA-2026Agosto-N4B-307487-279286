@@ -7,6 +7,7 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public abstract class Jugador {
 
+    private final double MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA = 0.25;
     private Oceano oceano;
     private Flota flota;
 
@@ -38,6 +39,16 @@ public abstract class Jugador {
     public void validar() throws IngresoInvalidoException {
         validarOceano();
         validarFlota();
+        validarDensidadOcupacion();
+    }
+
+    private void validarDensidadOcupacion() throws IngresoInvalidoException {
+        if (calcularDensidadDeOcupacion() >= MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA)
+            throw new IngresoInvalidoException("Jugador inválido, la flota supera la capacidad tolerada por el oceáno");
+    }
+
+    private double calcularDensidadDeOcupacion() throws IngresoInvalidoException {
+        return flota.calcularTamanioTotalFlota() / (double) oceano.calcularAreaOceano();
     }
 
     private void validarFlota() throws IngresoInvalidoException {
