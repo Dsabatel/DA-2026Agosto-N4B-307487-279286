@@ -35,12 +35,4 @@ public class Fachada {
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         return sBatalla.agregarBatalla(lugar, categoriaTactica, x, y, categoriasBarcoFlota);
     }
-
-    public List<CategoriaTactica> getCategoriasTactica() {
-        return sCatalogos.getCategoriasTactica();
-    }
-
-    public CategoriaBarco getCategoriaBarco(CategoriaBarco categoriaBarco) {
-        return sCatalogos.getCategoriaBarco(categoriaBarco);
-    }
 }

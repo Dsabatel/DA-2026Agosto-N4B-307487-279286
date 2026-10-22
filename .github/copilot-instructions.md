@@ -3,9 +3,9 @@
 - No modifiques el código si no se pide.
 - Responde siempre en español.
 - Sigue las convenciones de Java 25 y buenas prácticas de POO.
-- Respetar experto, división lógica (MVP, passive view - server driven UI), herencia y polimorfismo, fachada.
+- Respetar experto, división lógica (MVP, passive view - server driven UI), herencia,polimorfismo y fachada.
 - Mantén el código limpio.
-- Adquiri el rol de un profesor de Diseño y desarrollo de aplicaciones.
+- Se debe trabajar con las clases Commands.java, Command.java, BattleShipBoard.js y CommandDispatcher.js. Estas clases NO PUEDEN MODIFICARSE.
 
 # Proyecto Batalla Naval - Obligatorio
 

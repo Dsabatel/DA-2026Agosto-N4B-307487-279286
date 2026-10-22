@@ -16,14 +16,6 @@ public abstract class Jugador {
         setFlota(categoriasBarcoFlota);
     }
 
-    public Oceano getOceano() {
-        return oceano;
-    }
-
-    public Flota getFlota() {
-        return flota;
-    }
-
     private void setOceano(int x, int y) throws IngresoInvalidoException {
         Oceano o = new Oceano(x, y);
         o.validar();

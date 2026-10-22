@@ -13,10 +13,6 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 public class SistemaBatallas {
     private List<Batalla> batallas = new ArrayList<>();
 
-    public List<Batalla> getBatallas() {
-        return batallas;
-    }
-
     public Batalla getBatalla(String lugar) {
         if (!Utilidad.contieneNulosOVacios(lugar, batallas)) {
             String lugarBuscado = lugar.trim();
@@ -45,21 +41,17 @@ public class SistemaBatallas {
     private String resolverLugar(String lugar) throws IngresoInvalidoException {
         if (Utilidad.contieneNulosOVacios(lugar)) {
             String lugarGenerado;
-
             do {
                 lugarGenerado = generarLugarAleatorio();
             } while (getBatalla(lugarGenerado) != null);
 
             return lugarGenerado;
         }
-
         String lugarIngresado = lugar.trim();
-
         if (getBatalla(lugarIngresado) != null) {
             throw new IngresoInvalidoException(
                     "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
         }
-
         return lugarIngresado;
     }
 

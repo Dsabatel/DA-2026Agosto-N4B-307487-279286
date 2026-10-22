@@ -22,14 +22,6 @@ public class Celda {
         return y;
     }
 
-    public Barco getBarco() {
-        return barco;
-    }
-
-    public Disparo getDisparo() {
-        return disparo;
-    }
-
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }

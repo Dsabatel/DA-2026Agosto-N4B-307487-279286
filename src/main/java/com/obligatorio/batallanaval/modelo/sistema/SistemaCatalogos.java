@@ -6,7 +6,6 @@ import java.util.List;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class SistemaCatalogos {
     private List<CategoriaBarco> categoriasBarco = new ArrayList<>();
@@ -28,24 +27,5 @@ public class SistemaCatalogos {
             throw new IngresoInvalidoException("Ya existe la categoría de táctica");
         categoriasTactica.add(nuevo);
         return nuevo;
-    }
-
-    public List<CategoriaTactica> getCategoriasTactica() {
-        return categoriasTactica;
-    }
-
-    public List<CategoriaBarco> getCategoriasBarco() {
-        return categoriasBarco;
-    }
-
-    public CategoriaBarco getCategoriaBarco(CategoriaBarco categoriaBarco) {
-        if (!Utilidad.contieneNulosOVacios(categoriaBarco, categoriasBarco)) {
-            for (CategoriaBarco cb : categoriasBarco) {
-                if (cb.equals(categoriaBarco)) {
-                    return cb;
-                }
-            }
-        }
-        return null;
     }
 }

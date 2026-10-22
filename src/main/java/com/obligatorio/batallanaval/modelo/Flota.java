@@ -26,10 +26,6 @@ public class Flota {
         }
     }
 
-    public List<Barco> getBarcos() {
-        return barcos;
-    }
-
     public void validar() throws IngresoInvalidoException {
         validarBarcos();
         validarCantidadBarcosXCategoria();
