@@ -23,7 +23,7 @@ public abstract class Jugador {
         return flota;
     }
 
-    private void setOceano(int x, int y) {
+    private void setOceano(int x, int y) throws IngresoInvalidoException {
         Oceano o = new Oceano(x, y);
         o.validar();
         this.oceano = o;
