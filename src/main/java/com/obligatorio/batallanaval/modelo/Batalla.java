@@ -92,6 +92,20 @@ public class Batalla {
         return true;
     }
 
+    public int calcularPartesSanasFlotaHumana() throws IngresoInvalidoException {
+        return jugadorHumano.calcularPartesSanasFlota();
+    }
+
+    public int calcularPartesSanasFlotaMaquina() throws IngresoInvalidoException {
+        return jugadorMaquina.calcularPartesSanasFlota();
+    }
+
+    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+        return jugadorMaquina.calcularTamanioTotalFlota();
+    }
+
+    // ******************* Métodos relacionados con el estado *********************
+
     protected void cambiarEstado(EstadoBatalla estadoBatalla) {
         this.estadoBatalla = estadoBatalla;
     }

@@ -1,6 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Celda {
 
@@ -30,6 +31,10 @@ public class Celda {
         if (x < 0 || y < 0) {
             throw new IngresoInvalidoException("Celda inválida, x e y no pueden ser menores a 0");
         }
+    }
+
+    public boolean tieneBarcoImpactado() {
+        return !Utilidad.contieneNulosOVacios(barco, disparo) && disparo.esImpacto();
     }
 
 }

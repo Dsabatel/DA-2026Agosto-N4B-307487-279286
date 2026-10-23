@@ -71,4 +71,17 @@ public class Oceano {
         validar();
         return tablero.length * tablero[0].length;
     }
+
+    public int calcularPartesImpactadas() throws IngresoInvalidoException {
+        validarTablero();
+        int retorno = 0;
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero[i].length; j++) {
+                if (tablero[i][j].tieneBarcoImpactado()) {
+                    retorno++;
+                }
+            }
+        }
+        return retorno;
+    }
 }
