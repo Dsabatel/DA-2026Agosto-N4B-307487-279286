@@ -17,7 +17,7 @@ public class Batalla {
     public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
-        estadoBatalla = new EstadoBatalla("Preparación");
+        estadoBatalla = new EstadoEnPreparacion(this);
         setJugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
         setJugadorHumano(x, y, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
@@ -92,4 +92,15 @@ public class Batalla {
         return true;
     }
 
+    protected void cambiarEstado(EstadoBatalla estadoBatalla) {
+        this.estadoBatalla = estadoBatalla;
+    }
+
+    public void enCombate() throws IngresoInvalidoException {
+        estadoBatalla.enCombate();
+    }
+
+    public void finalizar() throws IngresoInvalidoException {
+        estadoBatalla.finalizar();
+    }
 }

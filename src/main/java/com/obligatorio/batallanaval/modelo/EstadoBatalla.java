@@ -1,10 +1,26 @@
 package com.obligatorio.batallanaval.modelo;
 
-public class EstadoBatalla {
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
-    private String nombre;
+public abstract class EstadoBatalla {
 
-    public EstadoBatalla(String string) {
-        this.nombre = string;
+    private Batalla batalla;
+    private NombreEstadoBatalla nombre;
+
+    public EstadoBatalla(Batalla batalla, NombreEstadoBatalla nombre) {
+        this.batalla = batalla;
+        this.nombre = nombre;
     }
+
+    public Batalla getBatalla() {
+        return batalla;
+    }
+
+    public NombreEstadoBatalla getNombre() {
+        return nombre;
+    }
+
+    public abstract void enCombate() throws IngresoInvalidoException;
+
+    public abstract void finalizar() throws IngresoInvalidoException;
 }

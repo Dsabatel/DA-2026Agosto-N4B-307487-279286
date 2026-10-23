@@ -7,19 +7,23 @@ public class FabricaTactica {
 
     public static Tactica crearTactica(CategoriaTactica categoriaTactica) throws IngresoInvalidoException {
 
-        if (!Utilidad.contieneNulosOVacios(categoriaTactica)) {
-            categoriaTactica.validar();
-            if (categoriaTactica.getNombre().equalsIgnoreCase("Secuencial")) {
-                return new Secuencial();
-            }
-            if (categoriaTactica.getNombre().equalsIgnoreCase("Espiral")) {
-                return new Espiral();
-            }
-            if (categoriaTactica.getNombre().equalsIgnoreCase("Caza y ataque")) {
-                return new CazaAtaque();
-            }
+        if (Utilidad.contieneNulosOVacios(categoriaTactica)) {
+            throw new IngresoInvalidoException(
+                    "Error en la creación de la táctica. La categoría de táctica es obligatoria.");
         }
-        return null;
-    }
 
+        categoriaTactica.validar();
+
+        switch (categoriaTactica.getNombre()) {
+            case "Secuencial":
+                return new Secuencial();
+            case "Espiral":
+                return new Espiral();
+            case "Caza y ataque":
+                return new CazaAtaque();
+            default:
+                throw new IngresoInvalidoException(
+                        "No existe una táctica para la categoría indicada.");
+        }
+    }
 }
