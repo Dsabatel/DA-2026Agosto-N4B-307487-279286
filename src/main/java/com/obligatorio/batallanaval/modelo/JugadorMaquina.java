@@ -15,10 +15,6 @@ public class JugadorMaquina extends Jugador {
         tactica = FabricaTactica.crearTactica(categoriaTactica);
     }
 
-    public Tactica getTactica() {
-        return tactica;
-    }
-
     @Override
     public void validar() throws IngresoInvalidoException {
         super.validar();

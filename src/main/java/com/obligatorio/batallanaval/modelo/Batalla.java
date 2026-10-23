@@ -27,26 +27,6 @@ public class Batalla {
         return lugar;
     }
 
-    public List<Ronda> getRondas() {
-        return rondas;
-    }
-
-    public EstadoBatalla getEstadoBatalla() {
-        return estadoBatalla;
-    }
-
-    public JugadorMaquina getJugadorMaquina() {
-        return jugadorMaquina;
-    }
-
-    public JugadorHumano getJugadorHumano() {
-        return jugadorHumano;
-    }
-
-    public ReglaVictoria getReglaVictoria() {
-        return reglaVictoria;
-    }
-
     private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);

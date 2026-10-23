@@ -37,4 +37,9 @@ public class Barco {
         }
         categoriaBarco.validar();
     }
+
+    public int getTamanio() throws IngresoInvalidoException {
+        validarCategoriaBarco();
+        return categoriaBarco.getTamanio();
+    }
 }
