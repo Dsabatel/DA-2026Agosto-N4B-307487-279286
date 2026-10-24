@@ -106,6 +106,10 @@ public class Batalla {
 
     // ******************* Métodos relacionados con el estado *********************
 
+    public NombreEstadoBatalla getEstadoBatalla() {
+        return estadoBatalla.getNombre();
+    }
+
     protected void cambiarEstado(EstadoBatalla estadoBatalla) {
         this.estadoBatalla = estadoBatalla;
     }
@@ -114,7 +118,11 @@ public class Batalla {
         estadoBatalla.enCombate();
     }
 
-    public void finalizar() throws IngresoInvalidoException {
-        estadoBatalla.finalizar();
+    public void finalizarComoGanada() throws IngresoInvalidoException {
+        estadoBatalla.finalizarComoGanada();
+    }
+
+    public void finalizarComoPerdida() throws IngresoInvalidoException {
+        estadoBatalla.finalizarComoPerdida();
     }
 }
