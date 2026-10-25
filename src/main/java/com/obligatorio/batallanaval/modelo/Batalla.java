@@ -27,6 +27,14 @@ public class Batalla {
         return lugar;
     }
 
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        return jugadorMaquina.getAnchoOceano();
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        return jugadorMaquina.getAltoOceano();
+    }
+
     private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
@@ -125,4 +133,5 @@ public class Batalla {
     public void finalizarComoPerdida() throws IngresoInvalidoException {
         estadoBatalla.finalizarComoPerdida();
     }
+
 }

@@ -26,6 +26,10 @@ public class SistemaBatallas {
         return null;
     }
 
+    public List<Batalla> getBatallas() {
+        return batallas;
+    }
+
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota)
             throws IngresoInvalidoException {

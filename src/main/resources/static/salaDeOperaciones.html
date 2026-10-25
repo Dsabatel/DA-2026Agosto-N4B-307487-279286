@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10283a">
+    <title>Sala de operaciones | Batalla Naval</title>
+    <link rel="stylesheet" href="/salaDeOperaciones.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__brand">
+        <span class="masthead__icon" aria-hidden="true">⚓</span>
+        <div>
+          <p class="masthead__eyebrow">Batalla Naval</p>
+          <h1>Sala de operaciones</h1>
+          <p class="masthead__subtitle">Supervisa. Planifica. Combate.</p>
+        </div>
+      </div>
+      <p class="masthead__motto">Cada batalla nos acerca<br>a la victoria</p>
+    </header>
+
+    <main class="operations">
+      <section class="overview" aria-label="Resumen de campaña">
+        <article class="metric">
+          <span class="metric__icon" aria-hidden="true">🏆</span>
+          <div>
+            <h2>Total de batallas ganadas</h2>
+            <p id="total-batallas-ganadas" class="metric__value metric__value--won">—</p>
+          </div>
+        </article>
+        <article class="metric">
+          <span class="metric__icon" aria-hidden="true">⚔</span>
+          <div>
+            <h2>Total de batallas perdidas</h2>
+            <p id="total-batallas-perdidas" class="metric__value metric__value--lost">—</p>
+          </div>
+        </article>
+        <article class="metric">
+          <span class="metric__icon metric__icon--bars" aria-hidden="true">▮▮▮</span>
+          <div>
+            <h2>Éxito de la campaña</h2>
+            <p class="metric__value metric__value--success">
+              <span id="exito-campania">—</span><span class="metric__percent">%</span>
+            </p>
+          </div>
+        </article>
+        <button class="button button--new" type="button">
+          <span aria-hidden="true">＋</span>
+          Iniciar nueva batalla
+        </button>
+      </section>
+
+      <section class="battle-list" aria-labelledby="battle-list-title">
+        <h2 id="battle-list-title" class="section-title">
+          <span aria-hidden="true">☸</span>
+          Listado de batallas
+        </h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Lugar del combate</th>
+                <th scope="col">Dimensiones del océano</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Integridad de la flota propia</th>
+                <th scope="col">Integridad de la flota enemiga</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="batallas">
+              <tr>
+                <td class="table-message" colspan="6">Esperando las batallas del servidor…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>“Grandes mares forjan grandes estrategas.”</p>
+      <span aria-hidden="true"></span>
+    </footer>
+
+    <script type="module">
+      import CommandDispatcher from '/CommandDispatcher.js';
+
+      const view = CommandDispatcher.registerView('SalaOperaciones', {
+        urlInicio: '/salaOperaciones/iniciar'
+      });
+
+      view.handler('totalBatallasGanadas', (total) => {
+        document.getElementById('total-batallas-ganadas').textContent = total;
+      });
+
+      view.handler('totalBatallasPerdidas', (total) => {
+        document.getElementById('total-batallas-perdidas').textContent = total;
+      });
+
+      view.handler('exitoDeLaCampania', (porcentaje) => {
+        document.getElementById('exito-campania').textContent = porcentaje;
+      });
+
+      view.handler('batallas', (batallas) => {
+        const cuerpo = document.getElementById('batallas');
+        cuerpo.replaceChildren();
+
+        if (batallas.length === 0) {
+          const fila = document.createElement('tr');
+          const celda = document.createElement('td');
+          celda.colSpan = 6;
+          celda.className = 'table-message';
+          celda.textContent = 'No hay batallas para mostrar.';
+          fila.append(celda);
+          cuerpo.append(fila);
+          return;
+        }
+
+        batallas.forEach((batalla) => {
+          const fila = document.createElement('tr');
+          const lugar = document.createElement('td');
+          lugar.className = 'battle-place';
+          lugar.textContent = batalla.lugarDelCombate;
+
+          const dimensiones = document.createElement('td');
+          dimensiones.textContent = `${batalla.anchoOceano} × ${batalla.altoOceano}`;
+
+          const estado = document.createElement('td');
+          const etiquetaEstado = document.createElement('span');
+          const etiquetasEstado = {
+            PREPARACION: 'En preparación',
+            COMBATE: 'En combate',
+            GANADA: 'Ganada',
+            PERDIDA: 'Perdida'
+          };
+          etiquetaEstado.className = `status status--${batalla.estado.toLowerCase()}`;
+          etiquetaEstado.textContent = etiquetasEstado[batalla.estado] ?? batalla.estado;
+          estado.append(etiquetaEstado);
+
+          const flotaPropia = document.createElement('td');
+          flotaPropia.textContent = `${batalla.partesSanasHumano} / ${batalla.tamanioTotalFlota}`;
+
+          const flotaEnemiga = document.createElement('td');
+          flotaEnemiga.textContent = `${batalla.partesSanasMaquina} / ${batalla.tamanioTotalFlota}`;
+
+          const acciones = document.createElement('td');
+          const entrar = document.createElement('button');
+          entrar.className = 'button button--enter';
+          entrar.type = 'button';
+          entrar.textContent = 'Entrar  ›';
+          acciones.append(entrar);
+
+          fila.append(lugar, dimensiones, estado, flotaPropia, flotaEnemiga, acciones);
+          cuerpo.append(fila);
+        });
+      });
+
+      CommandDispatcher.startView(view);
+    </script>
+  </body>
+</html>

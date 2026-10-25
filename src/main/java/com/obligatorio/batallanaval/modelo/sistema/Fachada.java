@@ -44,4 +44,8 @@ public class Fachada {
     public int exitoCampania() {
         return sBatalla.exitoCampania();
     }
+
+    public List<Batalla> getBatallas() {
+        return sBatalla.getBatallas();
+    }
 }

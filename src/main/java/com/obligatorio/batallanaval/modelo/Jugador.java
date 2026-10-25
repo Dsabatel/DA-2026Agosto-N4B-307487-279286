@@ -62,4 +62,12 @@ public abstract class Jugador {
     public int calcularPartesSanasFlota() throws IngresoInvalidoException {
         return flota.calcularTamanioTotalFlota() - oceano.calcularPartesImpactadas();
     }
+
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        return oceano.getAnchoOceano();
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        return oceano.getAltoOceano();
+    }
 }

@@ -18,7 +18,7 @@ public class BatallanavalApplication {
 			System.out.println("Error desconocido:" + e.getMessage());
 			e.printStackTrace();
 		}
-		// SpringApplication.run(BatallanavalApplication.class, args);
+		SpringApplication.run(BatallanavalApplication.class, args);
 
 	}
 }

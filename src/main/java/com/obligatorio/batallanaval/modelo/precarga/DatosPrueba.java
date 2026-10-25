@@ -16,21 +16,61 @@ public class DatosPrueba {
         // Carga de categorías de barcos
         CategoriaBarco portaaviones = fachada.agregarCategoriaBarco("Portaaviones", 5);
         CategoriaBarco acorazado = fachada.agregarCategoriaBarco("Acorazado", 4);
-        fachada.agregarCategoriaBarco("Crucero", 3);
-        fachada.agregarCategoriaBarco("Submarino", 2);
-        fachada.agregarCategoriaBarco("Destructor", 1);
+        CategoriaBarco crucero = fachada.agregarCategoriaBarco("Crucero", 3);
+        CategoriaBarco submarino = fachada.agregarCategoriaBarco("Submarino", 2);
+        CategoriaBarco destructor = fachada.agregarCategoriaBarco("Destructor", 1);
 
         // Carga de categorías de táctica
         CategoriaTactica secuencial = fachada.agregarCategoriaTactica("Secuencial");
-        fachada.agregarCategoriaTactica("Espiral");
-        fachada.agregarCategoriaTactica("Caza y ataque");
+        CategoriaTactica espiral = fachada.agregarCategoriaTactica("Espiral");
+        CategoriaTactica cazaAtaque = fachada.agregarCategoriaTactica("Caza y ataque");
 
         // Carga de batallas
-        List<CategoriaBarco> categoriasBarcoFlota = new ArrayList<>();
-        categoriasBarcoFlota.add(portaaviones);
-        categoriasBarcoFlota.add(acorazado);
 
-        fachada.agregarBatalla("Bahía del trueno", secuencial, 10, 10, categoriasBarcoFlota);
+        // 1
 
+        List<CategoriaBarco> categoriasBarcoFlota1 = new ArrayList<>();
+        categoriasBarcoFlota1.add(portaaviones);
+        categoriasBarcoFlota1.add(acorazado);
+
+        fachada.agregarBatalla("Bahía del trueno", cazaAtaque, 6, 12, categoriasBarcoFlota1);
+
+        // 2
+
+        List<CategoriaBarco> categoriasBarcoFlota2 = new ArrayList<>();
+        categoriasBarcoFlota2.add(portaaviones);
+        categoriasBarcoFlota2.add(acorazado);
+        categoriasBarcoFlota2.add(acorazado);
+
+        fachada.agregarBatalla("Paso de las Sombras", espiral, 8, 8, categoriasBarcoFlota2);
+
+        // 3
+
+        List<CategoriaBarco> categoriasBarcoFlota3 = new ArrayList<>();
+        categoriasBarcoFlota3.add(acorazado);
+        categoriasBarcoFlota3.add(submarino);
+        categoriasBarcoFlota3.add(submarino);
+        categoriasBarcoFlota3.add(destructor);
+
+        fachada.agregarBatalla("Islas lejanas", secuencial, 7, 11, categoriasBarcoFlota3);
+
+        // 4
+
+        List<CategoriaBarco> categoriasBarcoFlota4 = new ArrayList<>();
+        categoriasBarcoFlota4.add(portaaviones);
+        categoriasBarcoFlota4.add(submarino);
+
+        fachada.agregarBatalla("Mar de cristal", cazaAtaque, 12, 8, categoriasBarcoFlota4);
+
+        // 5
+
+        List<CategoriaBarco> categoriasBarcoFlota5 = new ArrayList<>();
+        categoriasBarcoFlota5.add(destructor);
+        categoriasBarcoFlota5.add(destructor);
+        categoriasBarcoFlota5.add(destructor);
+        categoriasBarcoFlota5.add(crucero);
+        categoriasBarcoFlota5.add(destructor);
+
+        fachada.agregarBatalla("Estrecho del viento", secuencial, 10, 10, categoriasBarcoFlota5);
     }
 }

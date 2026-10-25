@@ -14,7 +14,7 @@ public class Oceano {
 
     private void setTablero(int x, int y) throws IngresoInvalidoException {
         if (x > 0 && y > 0) {
-            tablero = new Celda[x][y];
+            tablero = new Celda[y][x];
             inicializarTablero();
         } else {
             tablero = null;
@@ -83,5 +83,15 @@ public class Oceano {
             }
         }
         return retorno;
+    }
+
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        validar();
+        return tablero[0].length;
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        validar();
+        return tablero.length;
     }
 }
