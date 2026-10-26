@@ -2,6 +2,7 @@ package com.obligatorio.batallanaval.modelo.sistema;
 
 import java.util.List;
 
+import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;

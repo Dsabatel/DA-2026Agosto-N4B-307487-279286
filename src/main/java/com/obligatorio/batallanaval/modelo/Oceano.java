@@ -1,5 +1,8 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Oceano {
@@ -25,7 +28,6 @@ public class Oceano {
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero[i].length; j++) {
                 tablero[i][j] = new Celda(i, j);
-                tablero[i][j].validar();
             }
         }
     }
@@ -58,7 +60,6 @@ public class Oceano {
                 if (celda == null) {
                     throw new IngresoInvalidoException("Océano inválido, el tablero contiene celdas null");
                 }
-                celda.validar();
                 if (celda.getX() != i || celda.getY() != j) {
                     throw new IngresoInvalidoException(
                             "Océano inválido, las coordenadas de una celda no coinciden con su posición en el tablero");
@@ -93,5 +94,19 @@ public class Oceano {
     public int getAltoOceano() throws IngresoInvalidoException {
         validar();
         return tablero.length;
+    }
+
+    public List<Barco> getBarcosDesplegados() throws IngresoInvalidoException {
+        validarTablero();
+        List<Barco> barcosDesplegados = new ArrayList<>();
+        for (Celda[] fila : tablero) {
+            for (Celda celda : fila) {
+                Barco barco = celda.getBarco();
+                if (barco != null && !barcosDesplegados.contains(barco)) {
+                    barcosDesplegados.add(barco);
+                }
+            }
+        }
+        return barcosDesplegados;
     }
 }

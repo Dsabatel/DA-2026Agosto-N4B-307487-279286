@@ -1,5 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -12,20 +13,8 @@ public abstract class Jugador {
     private Flota flota;
 
     protected Jugador(int x, int y, List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        setOceano(x, y);
-        setFlota(categoriasBarcoFlota);
-    }
-
-    private void setOceano(int x, int y) throws IngresoInvalidoException {
-        Oceano o = new Oceano(x, y);
-        o.validar();
-        this.oceano = o;
-    }
-
-    private void setFlota(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        Flota f = new Flota(categoriasBarcoFlota);
-        f.validar();
-        this.flota = f;
+        oceano = new Oceano(x, y);
+        flota = new Flota(categoriasBarcoFlota);
     }
 
     public void validar() throws IngresoInvalidoException {
@@ -69,5 +58,18 @@ public abstract class Jugador {
 
     public int getAltoOceano() throws IngresoInvalidoException {
         return oceano.getAltoOceano();
+    }
+
+    public List<Barco> getBarcosNoDesplegados() throws IngresoInvalidoException {
+        validarFlota();
+        List<Barco> desplegados = oceano.getBarcosDesplegados();
+        List<Barco> barcosFlota = flota.getBarcos();
+        List<Barco> noDesplegados = new ArrayList<>();
+        for (Barco barco : barcosFlota) {
+            if (!desplegados.contains(barco)) {
+                noDesplegados.add(barco);
+            }
+        }
+        return noDesplegados;
     }
 }

@@ -37,7 +37,7 @@ public class PresentadorSalaOperaciones {
             throw new IngresoInvalidoException("La batalla no existe");
         }
 
-        if (batallas.get(posicion).getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
+        if (batallas.get(posicion).enPreparacion()) {
             return Commands.create(desplegarFlota(posicion));
         }
 

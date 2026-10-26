@@ -23,6 +23,10 @@ public class Celda {
         return y;
     }
 
+    Barco getBarco() {
+        return barco;
+    }
+
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }

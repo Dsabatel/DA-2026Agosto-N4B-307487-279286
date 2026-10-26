@@ -1,6 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -18,8 +19,8 @@ public class Batalla {
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoEnPreparacion(this);
-        setJugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        setJugadorHumano(x, y, categoriasBarcoFlota);
+        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
+        jugadorHumano = new JugadorHumano(x, y, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
 
@@ -35,18 +36,12 @@ public class Batalla {
         return jugadorMaquina.getAltoOceano();
     }
 
-    private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
-            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        jm.validar();
-        this.jugadorMaquina = jm;
-    }
-
-    private void setJugadorHumano(int x, int y, List<CategoriaBarco> categoriasBarcoFlota)
-            throws IngresoInvalidoException {
-        JugadorHumano jh = new JugadorHumano(x, y, categoriasBarcoFlota);
-        jh.validar();
-        this.jugadorHumano = jh;
+    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+        List<Barco> barcos = jugadorHumano.getBarcosNoDesplegados();
+        barcos.sort(
+                Comparator.comparingInt(
+                        (Barco barco) -> barco.getCategoriaBarco().getTamanio()).reversed());
+        return barcos;
     }
 
     public void validar() throws IngresoInvalidoException {
@@ -56,7 +51,7 @@ public class Batalla {
     }
 
     private void validarJugadorHumano() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(jugadorMaquina)) {
+        if (Utilidad.contieneNulosOVacios(jugadorHumano)) {
             throw new IngresoInvalidoException("Batalla inválida, jugador humano null");
         }
         jugadorHumano.validar();
@@ -132,6 +127,10 @@ public class Batalla {
 
     public void finalizarComoPerdida() throws IngresoInvalidoException {
         estadoBatalla.finalizarComoPerdida();
+    }
+
+    public boolean enPreparacion() {
+        return estadoBatalla.getNombre() == NombreEstadoBatalla.PREPARACION;
     }
 
 }

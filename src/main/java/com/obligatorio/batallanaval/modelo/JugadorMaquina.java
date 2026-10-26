@@ -24,8 +24,6 @@ public class JugadorMaquina extends Jugador {
     private void validarTactica() throws IngresoInvalidoException {
         if (Utilidad.contieneNulosOVacios(tactica))
             throw new IngresoInvalidoException("Jugador Máquina inválido, táctica inválida");
-        // TODO Que se podria validar de la tactica, en la tactica que implique hacer:
-        // tactica.validar()
     }
 
 }

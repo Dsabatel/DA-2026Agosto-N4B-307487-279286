@@ -15,19 +15,21 @@ public class Flota {
         setBarcos(categoriasBarcoFlota);
     }
 
+    public List<Barco> getBarcos() {
+        return barcos;
+    }
+
     private void setBarcos(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         if (categoriasBarcoFlota.isEmpty())
             throw new IngresoInvalidoException(
                     "Flota inválida, no se puede crear una flota sin barcos");
         for (CategoriaBarco categoriaBarco : categoriasBarcoFlota) {
             Barco barco = new Barco(categoriaBarco);
-            barco.validar();
             this.barcos.add(barco);
         }
     }
 
     public void validar() throws IngresoInvalidoException {
-        validarBarcos();
         validarCantidadBarcosXCategoria();
     }
 
@@ -53,14 +55,13 @@ public class Flota {
         return contador;
     }
 
-    public List<CategoriaBarco> getCategoriasDeFlota() {
+    public List<CategoriaBarco> getCategoriasDeFlota() throws IngresoInvalidoException {
+        validarBarcos();
         List<CategoriaBarco> retorno = new ArrayList<>();
-        if (!Utilidad.contieneNulosOVacios(barcos)) {
-            for (Barco barco : barcos) {
-                CategoriaBarco cb = barco.getCategoriaBarco();
-                if (!retorno.contains(cb))
-                    retorno.add(cb);
-            }
+        for (Barco barco : barcos) {
+            CategoriaBarco cb = barco.getCategoriaBarco();
+            if (!retorno.contains(cb))
+                retorno.add(cb);
         }
         return retorno;
     }
