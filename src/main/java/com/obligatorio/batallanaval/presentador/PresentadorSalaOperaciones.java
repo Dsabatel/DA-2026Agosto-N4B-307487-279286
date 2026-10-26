@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -29,6 +30,20 @@ public class PresentadorSalaOperaciones {
         return Commands.create(totalBatallasGanadas(), totalBatallasPerdidas(), exitoDeLaCampania(), batallas());
     }
 
+    @PostMapping("/seleccionarBatalla")
+    public Commands seleccionar(@RequestParam int posicion) throws IngresoInvalidoException {
+        List<Batalla> batallas = fachada.getBatallas();
+        if (Utilidad.contieneNulosOVacios(batallas) || posicion < 0 || posicion >= batallas.size()) {
+            throw new IngresoInvalidoException("La batalla no existe");
+        }
+
+        if (batallas.get(posicion).getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
+            return Commands.create(desplegarFlota(posicion));
+        }
+
+        return Commands.create(librarBatalla(posicion));
+    }
+
     private Command batallas() throws IngresoInvalidoException {
         List<Batalla> batallas = fachada.getBatallas();
         if (Utilidad.contieneNulosOVacios(batallas)) {
@@ -47,5 +62,13 @@ public class PresentadorSalaOperaciones {
 
     private Command totalBatallasGanadas() {
         return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
+    }
+
+    private Command desplegarFlota(int posicion) {
+        return new Command("desplegarFlota", posicion);
+    }
+
+    private Command librarBatalla(int posicion) {
+        return new Command("librarBatalla", posicion);
     }
 }

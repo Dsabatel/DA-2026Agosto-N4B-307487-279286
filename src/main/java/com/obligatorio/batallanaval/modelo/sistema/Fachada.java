@@ -48,4 +48,8 @@ public class Fachada {
     public List<Batalla> getBatallas() {
         return sBatalla.getBatallas();
     }
+
+    public Batalla getBatalla(String lugar) {
+        return sBatalla.getBatalla(lugar);
+    }
 }
