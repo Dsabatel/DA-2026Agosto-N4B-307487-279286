@@ -54,4 +54,20 @@ public abstract class Jugador {
             throw new IngresoInvalidoException("Jugador inválido, oceano es null");
         oceano.validar();
     }
+
+    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+        return flota.calcularTamanioTotalFlota();
+    }
+
+    public int calcularPartesSanasFlota() throws IngresoInvalidoException {
+        return flota.calcularTamanioTotalFlota() - oceano.calcularPartesImpactadas();
+    }
+
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        return oceano.getAnchoOceano();
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        return oceano.getAltoOceano();
+    }
 }

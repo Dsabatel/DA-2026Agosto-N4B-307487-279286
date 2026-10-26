@@ -27,6 +27,14 @@ public class Batalla {
         return lugar;
     }
 
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        return jugadorMaquina.getAnchoOceano();
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        return jugadorMaquina.getAltoOceano();
+    }
+
     private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
@@ -92,6 +100,24 @@ public class Batalla {
         return true;
     }
 
+    public int calcularPartesSanasFlotaHumana() throws IngresoInvalidoException {
+        return jugadorHumano.calcularPartesSanasFlota();
+    }
+
+    public int calcularPartesSanasFlotaMaquina() throws IngresoInvalidoException {
+        return jugadorMaquina.calcularPartesSanasFlota();
+    }
+
+    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+        return jugadorMaquina.calcularTamanioTotalFlota();
+    }
+
+    // ******************* Métodos relacionados con el estado *********************
+
+    public NombreEstadoBatalla getEstadoBatalla() {
+        return estadoBatalla.getNombre();
+    }
+
     protected void cambiarEstado(EstadoBatalla estadoBatalla) {
         this.estadoBatalla = estadoBatalla;
     }
@@ -100,7 +126,12 @@ public class Batalla {
         estadoBatalla.enCombate();
     }
 
-    public void finalizar() throws IngresoInvalidoException {
-        estadoBatalla.finalizar();
+    public void finalizarComoGanada() throws IngresoInvalidoException {
+        estadoBatalla.finalizarComoGanada();
     }
+
+    public void finalizarComoPerdida() throws IngresoInvalidoException {
+        estadoBatalla.finalizarComoPerdida();
+    }
+
 }

@@ -7,6 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
+import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
@@ -23,6 +24,10 @@ public class SistemaBatallas {
             }
         }
         return null;
+    }
+
+    public List<Batalla> getBatallas() {
+        return batallas;
     }
 
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
@@ -62,5 +67,26 @@ public class SistemaBatallas {
             lugar.append(letra);
         }
         return lugar.toString();
+    }
+
+    public int contarBatallasEnEstado(NombreEstadoBatalla estado) {
+        int total = 0;
+        for (Batalla batalla : batallas) {
+            if (batalla.getEstadoBatalla() == estado) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    public int exitoCampania() {
+        int ganadas = contarBatallasEnEstado(NombreEstadoBatalla.GANADA);
+        int finalizadas = ganadas + contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA);
+
+        if (finalizadas == 0) {
+            return 0;
+        }
+
+        return (ganadas * 100) / finalizadas;
     }
 }

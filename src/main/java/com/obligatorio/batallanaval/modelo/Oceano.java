@@ -14,7 +14,7 @@ public class Oceano {
 
     private void setTablero(int x, int y) throws IngresoInvalidoException {
         if (x > 0 && y > 0) {
-            tablero = new Celda[x][y];
+            tablero = new Celda[y][x];
             inicializarTablero();
         } else {
             tablero = null;
@@ -70,5 +70,28 @@ public class Oceano {
     public int calcularAreaOceano() throws IngresoInvalidoException {
         validar();
         return tablero.length * tablero[0].length;
+    }
+
+    public int calcularPartesImpactadas() throws IngresoInvalidoException {
+        validarTablero();
+        int retorno = 0;
+        for (int i = 0; i < tablero.length; i++) {
+            for (int j = 0; j < tablero[i].length; j++) {
+                if (tablero[i][j].tieneBarcoImpactado()) {
+                    retorno++;
+                }
+            }
+        }
+        return retorno;
+    }
+
+    public int getAnchoOceano() throws IngresoInvalidoException {
+        validar();
+        return tablero[0].length;
+    }
+
+    public int getAltoOceano() throws IngresoInvalidoException {
+        validar();
+        return tablero.length;
     }
 }

@@ -14,8 +14,13 @@ public class EstadoEnCombate extends EstadoBatalla {
     }
 
     @Override
-    public void finalizar() throws IngresoInvalidoException {
-        getBatalla().cambiarEstado(new EstadoFinalizada(getBatalla()));
+    public void finalizarComoGanada() {
+        getBatalla().cambiarEstado(new EstadoGanada(getBatalla()));
+    }
+
+    @Override
+    public void finalizarComoPerdida() {
+        getBatalla().cambiarEstado(new EstadoPerdida(getBatalla()));
     }
 
 }

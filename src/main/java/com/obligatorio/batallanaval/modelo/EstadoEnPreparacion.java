@@ -14,7 +14,12 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     }
 
     @Override
-    public void finalizar() throws IngresoInvalidoException {
+    public void finalizarComoGanada() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en preparación, no es posible finalizar");
+    }
+
+    @Override
+    public void finalizarComoPerdida() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Batalla en preparación, no es posible finalizar");
     }
 

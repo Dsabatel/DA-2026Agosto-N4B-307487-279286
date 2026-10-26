@@ -7,7 +7,7 @@ public abstract class EstadoBatalla {
     private Batalla batalla;
     private NombreEstadoBatalla nombre;
 
-    public EstadoBatalla(Batalla batalla, NombreEstadoBatalla nombre) {
+    protected EstadoBatalla(Batalla batalla, NombreEstadoBatalla nombre) {
         this.batalla = batalla;
         this.nombre = nombre;
     }
@@ -22,5 +22,7 @@ public abstract class EstadoBatalla {
 
     public abstract void enCombate() throws IngresoInvalidoException;
 
-    public abstract void finalizar() throws IngresoInvalidoException;
+    public abstract void finalizarComoGanada() throws IngresoInvalidoException;
+
+    public abstract void finalizarComoPerdida() throws IngresoInvalidoException;
 }

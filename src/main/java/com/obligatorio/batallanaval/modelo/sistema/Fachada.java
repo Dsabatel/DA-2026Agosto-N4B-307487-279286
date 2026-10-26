@@ -5,6 +5,7 @@ import java.util.List;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
+import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Fachada {
@@ -34,5 +35,17 @@ public class Fachada {
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         return sBatalla.agregarBatalla(lugar, categoriaTactica, x, y, categoriasBarcoFlota);
+    }
+
+    public int contarBatallasEnEstado(NombreEstadoBatalla estado) {
+        return sBatalla.contarBatallasEnEstado(estado);
+    }
+
+    public int exitoCampania() {
+        return sBatalla.exitoCampania();
+    }
+
+    public List<Batalla> getBatallas() {
+        return sBatalla.getBatallas();
     }
 }
