@@ -1,7 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -37,11 +36,11 @@ public class Batalla {
     }
 
     public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
-        List<Barco> barcos = jugadorHumano.getBarcosNoDesplegados();
-        barcos.sort(
-                Comparator.comparingInt(
-                        (Barco barco) -> barco.getCategoriaBarco().getTamanio()).reversed());
-        return barcos;
+        return jugadorHumano.getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        return jugadorHumano.getProximoBarcoParaDesplegar();
     }
 
     public void validar() throws IngresoInvalidoException {

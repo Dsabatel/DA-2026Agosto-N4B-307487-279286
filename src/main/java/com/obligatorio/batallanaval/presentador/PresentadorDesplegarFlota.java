@@ -19,6 +19,8 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 @RequestMapping("/desplegarFlota")
 public class PresentadorDesplegarFlota {
 
+    private final String ORIENTACION_PREDETERMINDA = "Horizontal";
+    private final int POSICION_PREDETERMINADA = 0;
     private Batalla batalla;
     private Fachada fachada;
 
@@ -27,14 +29,20 @@ public class PresentadorDesplegarFlota {
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam int posicion) throws IngresoInvalidoException {
-        List<Batalla> batallas = fachada.getBatallas();
-        if (Utilidad.contieneNulosOVacios(batallas) || posicion < 0 || posicion >= batallas.size()) {
+    public Commands iniciar(@RequestParam String lugar)
+            throws IngresoInvalidoException {
+        Batalla batalla = fachada.getBatalla(lugar);
+        if (Utilidad.contieneNulosOVacios(batalla)) {
             return Commands.create(volverAPresentadorSalaOperaciones("/salaDeOperaciones.html"));
         }
-        batalla = batallas.get(posicion);
-        return Commands.create(titulo(), lugarDeCombate(), barcosDisponibles(), orientacion("Horizontal"),
-                barcoSeleccionado(0));
+        return Commands.create(titulo(), lugarDeCombate(), barcosDisponibles(), orientacion(ORIENTACION_PREDETERMINDA),
+                barcoSeleccionado(POSICION_PREDETERMINADA),
+                leyendaDeAccion(ORIENTACION_PREDETERMINDA, batalla.getProximoBarcoParaDesplegar()));
+    }
+
+    private Command leyendaDeAccion(String orientacion, Barco barco) throws IngresoInvalidoException {
+        return new Command("leyendaDeAccion",
+                "Posicione su " + barco.getNombreCategoria() + " en forma " + orientacion);
     }
 
     private Command barcoSeleccionado(int pos) {
