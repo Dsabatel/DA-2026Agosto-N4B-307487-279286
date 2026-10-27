@@ -31,4 +31,7 @@ public abstract class EstadoBatalla {
     public abstract List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException;
 
     public abstract Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException;
+
+    public abstract Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
+            throws IngresoInvalidoException;
 }

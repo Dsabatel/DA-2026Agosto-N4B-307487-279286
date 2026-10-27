@@ -19,6 +19,10 @@ public abstract class Jugador {
         flota = new Flota(categoriasBarcoFlota);
     }
 
+    protected Oceano getOceano() {
+        return oceano;
+    };
+
     public void validar() throws IngresoInvalidoException {
         validarOceano();
         validarFlota();

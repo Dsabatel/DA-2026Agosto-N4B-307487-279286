@@ -141,9 +141,13 @@ public class Batalla {
         return jugadorHumano.getProximoBarcoParaDesplegar();
     }
 
-    public Barco ubicarProximoBarcoHumano(int coordenadaVertical, int coordenadaHorizontal, String orientacion) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'ubicarProximoBarcoHumano'");
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        return estadoBatalla.ubicarProximoBarcoHumano(y, x, orientacion);
+    }
+
+    protected Barco ejecutarUbicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        return jugadorHumano.ubicarProximoBarcoHumano(y, x, orientacion);
     }
 
     public List<Celda> getCeldasConBarcosHumanos() {

@@ -35,4 +35,9 @@ public class EstadoEnPreparacion extends EstadoBatalla {
         return getBatalla().ejecutarGetProximoBarcoParaDesplegar();
     }
 
+    @Override
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        return getBatalla().ejecutarUbicarProximoBarcoHumano(y, x, orientacion);
+    }
+
 }

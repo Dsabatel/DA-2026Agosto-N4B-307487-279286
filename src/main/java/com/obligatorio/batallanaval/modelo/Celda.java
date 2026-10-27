@@ -27,6 +27,10 @@ public class Celda {
         return barco;
     }
 
+    void setBarco(Barco barco) {
+        this.barco = barco;
+    }
+
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }

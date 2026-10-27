@@ -27,7 +27,20 @@ public class PresentadorSalaOperaciones {
 
     @PostMapping("/iniciar")
     public Commands iniciar() throws IngresoInvalidoException {
-        return Commands.create(totalBatallasGanadas(), totalBatallasPerdidas(), exitoDeLaCampania(), batallas());
+        return Commands.create(totalBatallasGanadas(),
+                totalBatallasPerdidas(),
+                exitoDeLaCampania(),
+                batallas(),
+                botonParaIniciarNuevaBatalla(),
+                botonParaAccederALaBatalla());
+    }
+
+    private Command botonParaAccederALaBatalla() {
+        return new Command("botonParaAccederALaBatalla", "Entrar");
+    }
+
+    private Command botonParaIniciarNuevaBatalla() {
+        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
     }
 
     @PostMapping("/seleccionarBatalla")

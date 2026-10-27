@@ -35,4 +35,9 @@ public class EstadoEnCombate extends EstadoBatalla {
         throw new IngresoInvalidoException("Batalla en combate, no se pueden obtener el proximo barco para desplegar");
     }
 
+    @Override
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en combate, no se puede ubicar el barco en el oceano");
+    }
+
 }

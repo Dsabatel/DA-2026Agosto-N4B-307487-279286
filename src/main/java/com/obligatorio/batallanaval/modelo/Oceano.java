@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Oceano {
 
@@ -108,5 +109,105 @@ public class Oceano {
             }
         }
         return barcosDesplegados;
+    }
+
+    public Barco desplegarProximoBarco(Barco barco, int y, int x, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        validarBarcoParaDesplegar(barco);
+        validarOrientacion(orientacion);
+        int tamanio = barco.getTamanio();
+        boolean horizontal = orientacion == Orientacion.HORIZONTAL;
+        validarPosicionDentroOceano(y, x, tamanio, horizontal);
+        validarSinSuperposicion(y, x, tamanio, horizontal);
+        validarSinAdyacencia(y, x, tamanio, horizontal);
+        ocuparCeldas(barco, y, x, tamanio, horizontal);
+        return barco;
+    }
+
+    private void validarBarcoParaDesplegar(Barco barco) throws IngresoInvalidoException {
+        if (Utilidad.contieneNulosOVacios(barco)) {
+            throw new IngresoInvalidoException("No se indicó un barco para desplegar");
+        }
+
+        barco.validar();
+    }
+
+    private void validarOrientacion(Orientacion orientacion)
+            throws IngresoInvalidoException {
+
+        if (Utilidad.contieneNulosOVacios(orientacion)) {
+            throw new IngresoInvalidoException(
+                    "La orientación no puede ser null");
+        }
+    }
+
+    private void validarPosicionDentroOceano(
+            int y,
+            int x,
+            int tamanio,
+            boolean horizontal) throws IngresoInvalidoException {
+        if (y < 0 || y >= tablero.length || x < 0 || x >= tablero[0].length) {
+            throw new IngresoInvalidoException(
+                    "El barco no puede ubicarse fuera de los límites del océano");
+        }
+        if (horizontal && tamanio > tablero[0].length - x) {
+            throw new IngresoInvalidoException(
+                    "El barco no puede ubicarse fuera de los límites del océano");
+        }
+        if (!horizontal && tamanio > tablero.length - y) {
+            throw new IngresoInvalidoException(
+                    "El barco no puede ubicarse fuera de los límites del océano");
+        }
+    }
+
+    private void validarSinSuperposicion(
+            int y,
+            int x,
+            int tamanio,
+            boolean horizontal) throws IngresoInvalidoException {
+        for (int i = 0; i < tamanio; i++) {
+            int fila = horizontal ? y : y + i;
+            int columna = horizontal ? x + i : x;
+            if (tablero[fila][columna].getBarco() != null) {
+                throw new IngresoInvalidoException(
+                        "El barco no puede superponerse con otro barco");
+            }
+        }
+    }
+
+    private void validarSinAdyacencia(
+            int y,
+            int x,
+            int tamanio,
+            boolean horizontal) throws IngresoInvalidoException {
+        int ultimaFila = horizontal ? y : y + tamanio - 1;
+        int ultimaColumna = horizontal ? x + tamanio - 1 : x;
+        int primeraFilaARevisar = Math.max(0, y - 1);
+        int ultimaFilaARevisar = Math.min(tablero.length - 1, ultimaFila + 1);
+        int primeraColumnaARevisar = Math.max(0, x - 1);
+        int ultimaColumnaARevisar = Math.min(tablero[0].length - 1, ultimaColumna + 1);
+        for (int fila = primeraFilaARevisar; fila <= ultimaFilaARevisar; fila++) {
+            for (int columna = primeraColumnaARevisar; columna <= ultimaColumnaARevisar; columna++) {
+                if (tablero[fila][columna].getBarco() != null) {
+                    throw new IngresoInvalidoException(
+                            "El barco no puede tocar otro barco, ni siquiera en diagonal");
+                }
+            }
+        }
+    }
+
+    private void ocuparCeldas(
+            Barco barco,
+            int y,
+            int x,
+            int tamanio,
+            boolean horizontal) {
+
+        for (int i = 0; i < tamanio; i++) {
+            int fila = horizontal ? y : y + i;
+            int columna = horizontal ? x + i : x;
+
+            tablero[fila][columna].setBarco(barco);
+        }
     }
 }

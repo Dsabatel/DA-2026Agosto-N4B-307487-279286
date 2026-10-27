@@ -34,4 +34,9 @@ public class EstadoGanada extends EstadoBatalla {
     public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Batalla ganada, no se pueden obtener el proximo barco para desplegar");
     }
+
+    @Override
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla ganada, no se puede ubicar el barco en el oceano");
+    }
 }
