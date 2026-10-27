@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.List;
+
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public abstract class EstadoBatalla {
@@ -25,4 +27,8 @@ public abstract class EstadoBatalla {
     public abstract void finalizarComoGanada() throws IngresoInvalidoException;
 
     public abstract void finalizarComoPerdida() throws IngresoInvalidoException;
+
+    public abstract List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException;
+
+    public abstract Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException;
 }

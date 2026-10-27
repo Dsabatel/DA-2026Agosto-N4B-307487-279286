@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.List;
+
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class EstadoEnPreparacion extends EstadoBatalla {
@@ -21,6 +23,16 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     @Override
     public void finalizarComoPerdida() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Batalla en preparación, no es posible finalizar");
+    }
+
+    @Override
+    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+        return getBatalla().ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    @Override
+    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        return getBatalla().ejecutarGetProximoBarcoParaDesplegar();
     }
 
 }

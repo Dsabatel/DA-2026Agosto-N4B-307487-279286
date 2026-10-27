@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.List;
+
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class EstadoEnCombate extends EstadoBatalla {
@@ -21,6 +23,16 @@ public class EstadoEnCombate extends EstadoBatalla {
     @Override
     public void finalizarComoPerdida() {
         getBatalla().cambiarEstado(new EstadoPerdida(getBatalla()));
+    }
+
+    @Override
+    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en combate, no se pueden obtener barcos no desplegados");
+    }
+
+    @Override
+    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en combate, no se pueden obtener el proximo barco para desplegar");
     }
 
 }

@@ -35,14 +35,6 @@ public class Batalla {
         return jugadorMaquina.getAltoOceano();
     }
 
-    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
-        return jugadorHumano.getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
-    }
-
-    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
-        return jugadorHumano.getProximoBarcoParaDesplegar();
-    }
-
     public void validar() throws IngresoInvalidoException {
         validarLugar();
         validarJugadorMaquina();
@@ -130,6 +122,33 @@ public class Batalla {
 
     public boolean enPreparacion() {
         return estadoBatalla.getNombre() == NombreEstadoBatalla.PREPARACION;
+    }
+
+    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+        return estadoBatalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    protected List<Barco> ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc()
+            throws IngresoInvalidoException {
+        return jugadorHumano.getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        return estadoBatalla.getProximoBarcoParaDesplegar();
+    }
+
+    protected Barco ejecutarGetProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        return jugadorHumano.getProximoBarcoParaDesplegar();
+    }
+
+    public Barco ubicarProximoBarcoHumano(int coordenadaVertical, int coordenadaHorizontal, String orientacion) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'ubicarProximoBarcoHumano'");
+    }
+
+    public List<Celda> getCeldasConBarcosHumanos() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getCeldasConBarcosHumanos'");
     }
 
 }

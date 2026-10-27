@@ -84,6 +84,10 @@ public abstract class Jugador {
     }
 
     public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
-        return getBarcosNoDesplegadosOrdenadosPorTamanioDesc().get(INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC);
+        List<Barco> barcos = getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
+        if (barcos.isEmpty()) {
+            return null;
+        }
+        return barcos.get(INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC);
     }
 }

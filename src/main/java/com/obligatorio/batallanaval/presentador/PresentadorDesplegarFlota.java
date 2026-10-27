@@ -10,18 +10,25 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.Celda;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.TextoDto;
+import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
+import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 @RestController
 @RequestMapping("/desplegarFlota")
 public class PresentadorDesplegarFlota {
 
-    private final String ORIENTACION_PREDETERMINDA = "Horizontal";
     private final int POSICION_PREDETERMINADA = 0;
-    private Batalla batalla;
+    private final String ENDPOINT_ESCUCHADOR_AGUAS_PROPIAS = "/clickEnAguasPropias";
+    private final String ENDPOINT_ESCUCHADOR_AGUAS_ENEMIGAS = "/clickEnAguasEnemigas";
+
+    private static final String HORIZONTAL = "Horizontal";
+    private static final String VERTICAL = "Vertical";
+    private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
     private Fachada fachada;
 
     public PresentadorDesplegarFlota(Fachada fachada) {
@@ -29,20 +36,69 @@ public class PresentadorDesplegarFlota {
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam String lugar)
+    public Commands iniciar(@RequestParam String lugar, @RequestParam(defaultValue = HORIZONTAL) String orientacion)
             throws IngresoInvalidoException {
-        Batalla batalla = fachada.getBatalla(lugar);
+        Batalla batalla = buscarBatalla(lugar);
+        validarOrientacion(orientacion);
         if (Utilidad.contieneNulosOVacios(batalla)) {
-            return Commands.create(volverAPresentadorSalaOperaciones("/salaDeOperaciones.html"));
+            return Commands.create(volverAPresentadorSalaOperaciones(URL_SALA_OPERACIONES));
         }
-        return Commands.create(titulo(), lugarDeCombate(), barcosDisponibles(), orientacion(ORIENTACION_PREDETERMINDA),
-                barcoSeleccionado(POSICION_PREDETERMINADA),
-                leyendaDeAccion(ORIENTACION_PREDETERMINDA, batalla.getProximoBarcoParaDesplegar()));
+        Commands respuesta = comandosIniciales(batalla, orientacion);
+        agregarCeldasConBarcos(respuesta, batalla);
+
+        return respuesta;
     }
 
-    private Command leyendaDeAccion(String orientacion, Barco barco) throws IngresoInvalidoException {
-        return new Command("leyendaDeAccion",
-                "Posicione su " + barco.getNombreCategoria() + " en forma " + orientacion);
+    @PostMapping("/cambiarOrientacion")
+    public Commands cambiarOrientacion(
+            @RequestParam String lugar,
+            @RequestParam String orientacion)
+            throws IngresoInvalidoException {
+        Batalla batalla = buscarBatalla(lugar);
+        validarOrientacion(orientacion);
+        return Commands.create(leyendaDeAccion(batalla, orientacion));
+    }
+
+    @PostMapping("/clickEnAguasPropias")
+    public Commands ubicarBarco(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal,
+            @RequestParam String lugar,
+            @RequestParam String orientacion)
+            throws IngresoInvalidoException {
+        Batalla batalla = buscarBatalla(lugar);
+        validarOrientacion(orientacion);
+        batalla.ubicarProximoBarcoHumano(
+                coordenadaVertical,
+                coordenadaHorizontal,
+                orientacion);
+        Commands respuesta = Commands.create();
+        agregarCeldasConBarcos(respuesta, batalla);
+        respuesta.add(barcosDisponibles(batalla));
+        respuesta.add(leyendaDeAccion(batalla, orientacion));
+        return respuesta;
+    }
+
+    @PostMapping("/clickEnAguasEnemigas")
+    public void clickEnAguasEnemigas(@RequestParam int coordenadaVertical, @RequestParam int coordenadaHorizontal)
+            throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("No puede ubicar barcos en aguas enemigas");
+    }
+
+    // ============================== Command ================================
+
+    private Command inicializarTablero(Batalla batalla) throws IngresoInvalidoException {
+        return new Command("inicializar",
+                new InicializarDto(batalla.getAltoOceano(), batalla.getAnchoOceano(), ENDPOINT_ESCUCHADOR_AGUAS_PROPIAS,
+                        ENDPOINT_ESCUCHADOR_AGUAS_ENEMIGAS));
+    }
+
+    private Command leyendaDeAccion(Batalla batalla, String orientacion) throws IngresoInvalidoException {
+        Barco barco = batalla.getProximoBarcoParaDesplegar();
+        String texto = barco == null
+                ? "Batalla preparada"
+                : "Posicione su " + barco.getNombreCategoria()
+                        + " en forma " + orientacion;
+
+        return new Command("leyendaDeAccion", texto);
     }
 
     private Command barcoSeleccionado(int pos) {
@@ -61,11 +117,11 @@ public class PresentadorDesplegarFlota {
         return new Command("titulo", "Desplegando la Flota");
     }
 
-    private Command lugarDeCombate() {
+    private Command lugarDeCombate(Batalla batalla) {
         return new Command("lugarDeCombate", batalla.getLugar());
     }
 
-    private Command barcosDisponibles() throws IngresoInvalidoException {
+    private Command barcosDisponibles(Batalla batalla) throws IngresoInvalidoException {
         ArrayList<TextoDto> lista = new ArrayList<>();
         List<Barco> barcos = batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
         if (Utilidad.contieneNulosOVacios(barcos)) {
@@ -75,6 +131,50 @@ public class PresentadorDesplegarFlota {
             lista.add(new TextoDto(barco.getNombreCategoria()));
         }
         return new Command("barcosDisponibles", lista);
+    }
+
+    // --------------------- Métodos accesorios Command ------------------------
+
+    private void agregarCeldasConBarcos(Commands comandos, Batalla batalla)
+            throws IngresoInvalidoException {
+        List<Celda> celdasOcupadas = batalla.getCeldasConBarcosHumanos();
+        for (Celda celda : celdasOcupadas) {
+            ValorDto valor = new ValorDto(
+                    celda.getX(),
+                    celda.getY(),
+                    "barco");
+            comandos.add(new Command("mostrarAguasPropias", valor));
+        }
+    }
+
+    private Commands comandosIniciales(Batalla batalla, String orientacion)
+            throws IngresoInvalidoException {
+        return Commands.create(
+                titulo(),
+                lugarDeCombate(batalla),
+                barcosDisponibles(batalla),
+                orientacion(orientacion),
+                barcoSeleccionado(POSICION_PREDETERMINADA),
+                leyendaDeAccion(batalla, orientacion),
+                inicializarTablero(batalla));
+    }
+
+    // ========================= Métodos accesorios ========================
+
+    private Batalla buscarBatalla(String lugar)
+            throws IngresoInvalidoException {
+        Batalla batalla = fachada.getBatalla(lugar);
+        if (batalla == null) {
+            throw new IngresoInvalidoException("La batalla no existe");
+        }
+        return batalla;
+    }
+
+    private void validarOrientacion(String orientacion)
+            throws IngresoInvalidoException {
+        if (!HORIZONTAL.equals(orientacion) && !VERTICAL.equals(orientacion)) {
+            throw new IngresoInvalidoException("La orientación no es válida");
+        }
     }
 
 }
