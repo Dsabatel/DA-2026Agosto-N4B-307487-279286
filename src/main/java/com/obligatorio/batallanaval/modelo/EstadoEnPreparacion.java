@@ -40,4 +40,9 @@ public class EstadoEnPreparacion extends EstadoBatalla {
         return getBatalla().ejecutarUbicarProximoBarcoHumano(y, x, orientacion);
     }
 
+    @Override
+    public List<Celda> getCeldasDeOceanoConBarco() throws IngresoInvalidoException {
+        return getBatalla().ejecutarGetCeldasConBarcosHumanos();
+    }
+
 }

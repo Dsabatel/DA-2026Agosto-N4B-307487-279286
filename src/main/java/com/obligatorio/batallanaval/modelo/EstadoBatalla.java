@@ -34,4 +34,6 @@ public abstract class EstadoBatalla {
 
     public abstract Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
             throws IngresoInvalidoException;
+
+    public abstract List<Celda> getCeldasDeOceanoConBarco() throws IngresoInvalidoException;
 }

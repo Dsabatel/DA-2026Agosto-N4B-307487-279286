@@ -35,21 +35,13 @@ public class PresentadorSalaOperaciones {
                 botonParaAccederALaBatalla());
     }
 
-    private Command botonParaAccederALaBatalla() {
-        return new Command("botonParaAccederALaBatalla", "Entrar");
-    }
-
-    private Command botonParaIniciarNuevaBatalla() {
-        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
-    }
-
     @PostMapping("/seleccionarBatalla")
     public Commands seleccionar(@RequestParam String lugar) throws IngresoInvalidoException {
         Batalla batalla = fachada.getBatalla(lugar);
         if (Utilidad.contieneNulosOVacios(batalla)) {
             throw new IngresoInvalidoException("La batalla no existe");
         }
-        String l = batalla.getLugar().toString();
+        String l = batalla.getLugar();
         if (batalla.enPreparacion()) {
             return Commands.create(desplegarFlota(l));
         }
@@ -82,5 +74,13 @@ public class PresentadorSalaOperaciones {
 
     private Command librarBatalla(String lugar) {
         return new Command("librarBatalla", lugar);
+    }
+
+    private Command botonParaAccederALaBatalla() {
+        return new Command("botonParaAccederALaBatalla", "Entrar");
+    }
+
+    private Command botonParaIniciarNuevaBatalla() {
+        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
     }
 }

@@ -54,10 +54,6 @@ public abstract class Jugador {
         return flota.calcularTamanioTotalFlota();
     }
 
-    public int calcularPartesSanasFlota() throws IngresoInvalidoException {
-        return flota.calcularTamanioTotalFlota() - oceano.calcularPartesImpactadas();
-    }
-
     public int getAnchoOceano() throws IngresoInvalidoException {
         return oceano.getAnchoOceano();
     }
@@ -67,7 +63,6 @@ public abstract class Jugador {
     }
 
     public List<Barco> getBarcosNoDesplegados() throws IngresoInvalidoException {
-        validarFlota();
         List<Barco> desplegados = oceano.getBarcosDesplegados();
         List<Barco> barcosFlota = flota.getBarcos();
         List<Barco> noDesplegados = new ArrayList<>();
@@ -93,5 +88,9 @@ public abstract class Jugador {
             return null;
         }
         return barcos.get(INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC);
+    }
+
+    public List<Celda> getCeldasDeOceanoConBarco() {
+        return oceano.getCeldasConBarcos();
     }
 }

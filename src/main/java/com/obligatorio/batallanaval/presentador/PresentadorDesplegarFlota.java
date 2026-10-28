@@ -26,8 +26,8 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 public class PresentadorDesplegarFlota {
 
     private final int POSICION_PREDETERMINADA = 0;
-    private final String ENDPOINT_ESCUCHADOR_AGUAS_PROPIAS = "/clickEnAguasPropias";
-    private final String ENDPOINT_ESCUCHADOR_AGUAS_ENEMIGAS = "/clickEnAguasEnemigas";
+    private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
+    private final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
     private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
     private Fachada fachada;
     private Batalla batalla;
@@ -55,7 +55,7 @@ public class PresentadorDesplegarFlota {
         return Commands.create(leyendaDeAccion(orientacion));
     }
 
-    @PostMapping("/clickEnAguasPropias")
+    @PostMapping("/clickEnAguasHumano")
     public Commands ubicarBarco(@RequestParam int y, @RequestParam int x,
             @RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
@@ -67,8 +67,8 @@ public class PresentadorDesplegarFlota {
         return respuesta;
     }
 
-    @PostMapping("/clickEnAguasEnemigas")
-    public void clickEnAguasEnemigas(@RequestParam int y, @RequestParam int x)
+    @PostMapping("/clickEnAguasMaquina")
+    public void clickEnAguasEnemigas()
             throws IngresoInvalidoException {
         throw new IngresoInvalidoException("No puede ubicar barcos en aguas enemigas");
     }
@@ -79,14 +79,14 @@ public class PresentadorDesplegarFlota {
         return new Command("botonParaVolverASalaDeOperaciones", "Volver a la sala de operaciones");
     }
 
-    private Command botoParaIniciarLaBatalla() {
-        return new Command("botoParaIniciarLaBatalla", "Librar batalla");
+    private Command botonParaIniciarLaBatalla() {
+        return new Command("botonParaIniciarLaBatalla", "Librar batalla");
     }
 
     private Command inicializarTablero() throws IngresoInvalidoException {
         return new Command("inicializar",
-                new InicializarDto(batalla.getAltoOceano(), batalla.getAnchoOceano(), ENDPOINT_ESCUCHADOR_AGUAS_PROPIAS,
-                        ENDPOINT_ESCUCHADOR_AGUAS_ENEMIGAS));
+                new InicializarDto(batalla.getAltoOceano(), batalla.getAnchoOceano(), ENDPOINT_ESCUCHADOR_AGUAS_HUMANO,
+                        ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA));
     }
 
     private Command leyendaDeAccion(Orientacion orientacion) throws IngresoInvalidoException {
@@ -155,7 +155,7 @@ public class PresentadorDesplegarFlota {
                 barcoSeleccionado(POSICION_PREDETERMINADA),
                 leyendaDeAccion(orientacion),
                 inicializarTablero(),
-                botoParaIniciarLaBatalla(),
+                botonParaIniciarLaBatalla(),
                 botonParaVolverASalaDeOperaciones());
     }
 }

@@ -41,8 +41,8 @@ public class Celda {
         }
     }
 
-    public boolean tieneBarcoImpactado() {
-        return !Utilidad.contieneNulosOVacios(barco, disparo) && disparo.esImpacto();
+    public void vincularDisparo(Disparo disparo2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'vincularDisparo'");
     }
-
 }

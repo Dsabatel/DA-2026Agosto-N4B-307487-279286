@@ -30,10 +30,10 @@ public class Flota {
     }
 
     public void validar() throws IngresoInvalidoException {
+        validarBarcos();
         validarCantidadBarcosXCategoria();
     }
 
-    // TODO Se podría mejorar la eficiencia, actualmente es O(N²)
     private void validarCantidadBarcosXCategoria() throws IngresoInvalidoException {
         List<CategoriaBarco> cb = getCategoriasDeFlota();
         for (CategoriaBarco categoria : cb) {
@@ -56,7 +56,6 @@ public class Flota {
     }
 
     public List<CategoriaBarco> getCategoriasDeFlota() throws IngresoInvalidoException {
-        validarBarcos();
         List<CategoriaBarco> retorno = new ArrayList<>();
         for (Barco barco : barcos) {
             CategoriaBarco cb = barco.getCategoriaBarco();
@@ -76,7 +75,6 @@ public class Flota {
     }
 
     public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
-        validarBarcos();
         int retorno = 0;
         for (Barco barco : barcos) {
             retorno += barco.getTamanio();

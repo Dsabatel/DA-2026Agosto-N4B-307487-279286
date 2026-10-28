@@ -70,35 +70,19 @@ public class Oceano {
     }
 
     public int calcularAreaOceano() throws IngresoInvalidoException {
-        validar();
         return tablero.length * tablero[0].length;
     }
 
-    public int calcularPartesImpactadas() throws IngresoInvalidoException {
-        validarTablero();
-        int retorno = 0;
-        for (int i = 0; i < tablero.length; i++) {
-            for (int j = 0; j < tablero[i].length; j++) {
-                if (tablero[i][j].tieneBarcoImpactado()) {
-                    retorno++;
-                }
-            }
-        }
-        return retorno;
-    }
-
     public int getAnchoOceano() throws IngresoInvalidoException {
-        validar();
         return tablero[0].length;
     }
 
     public int getAltoOceano() throws IngresoInvalidoException {
-        validar();
         return tablero.length;
     }
 
+    // TODO deberia devolver una lista de celdas?
     public List<Barco> getBarcosDesplegados() throws IngresoInvalidoException {
-        validarTablero();
         List<Barco> barcosDesplegados = new ArrayList<>();
         for (Celda[] fila : tablero) {
             for (Celda celda : fila) {
@@ -152,11 +136,11 @@ public class Oceano {
         }
         if (horizontal && tamanio > tablero[0].length - x) {
             throw new IngresoInvalidoException(
-                    "El barco no puede ubicarse fuera de los límites del océano");
+                    "El barco no puede ubicarse fuera de los límites del océano, ancho insuficiente");
         }
         if (!horizontal && tamanio > tablero.length - y) {
             throw new IngresoInvalidoException(
-                    "El barco no puede ubicarse fuera de los límites del océano");
+                    "El barco no puede ubicarse fuera de los límites del océano, alto insuficiente");
         }
     }
 
@@ -209,5 +193,17 @@ public class Oceano {
 
             tablero[fila][columna].setBarco(barco);
         }
+    }
+
+    public List<Celda> getCeldasConBarcos() {
+        List<Celda> celdas = new ArrayList<>();
+        for (Celda[] fila : tablero) {
+            for (Celda celda : fila) {
+                if (celda.getBarco() != null) {
+                    celdas.add(celda);
+                }
+            }
+        }
+        return celdas;
     }
 }

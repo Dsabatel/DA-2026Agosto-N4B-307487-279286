@@ -20,7 +20,7 @@ public class BatallaSalaOperacionesDto {
         this.lugarDelCombate = batalla.getLugar();
         this.anchoOceano = batalla.getAnchoOceano();
         this.altoOceano = batalla.getAltoOceano();
-        this.estado = batalla.getEstadoBatalla().toString();
+        this.estado = batalla.getEstadoBatalla().name();
         this.tamanioTotalFlota = batalla.calcularTamanioTotalFlota();
         this.partesSanasMaquina = batalla.calcularPartesSanasFlotaMaquina();
         this.partesSanasHumano = batalla.calcularPartesSanasFlotaHumana();

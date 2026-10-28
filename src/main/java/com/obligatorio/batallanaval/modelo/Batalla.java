@@ -87,15 +87,28 @@ public class Batalla {
     }
 
     public int calcularPartesSanasFlotaHumana() throws IngresoInvalidoException {
-        return jugadorHumano.calcularPartesSanasFlota();
+        return jugadorHumano.calcularTamanioTotalFlota() - contarImpactos(true);
     }
 
     public int calcularPartesSanasFlotaMaquina() throws IngresoInvalidoException {
-        return jugadorMaquina.calcularPartesSanasFlota();
+        return jugadorMaquina.calcularTamanioTotalFlota() - contarImpactos(false);
     }
 
     public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
         return jugadorMaquina.calcularTamanioTotalFlota();
+    }
+
+    private int contarImpactos(boolean disparosHumanos) {
+        int impactos = 0;
+        for (Ronda ronda : rondas) {
+            Disparo disparo = disparosHumanos
+                    ? ronda.getDisparoHumano()
+                    : ronda.getDisparoMaquina();
+            if (disparo.esImpacto()) {
+                impactos++;
+            }
+        }
+        return impactos;
     }
 
     // ******************* Métodos relacionados con el estado *********************
@@ -150,9 +163,12 @@ public class Batalla {
         return jugadorHumano.ubicarProximoBarcoHumano(y, x, orientacion);
     }
 
-    public List<Celda> getCeldasConBarcosHumanos() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getCeldasConBarcosHumanos'");
+    public List<Celda> getCeldasConBarcosHumanos() throws IngresoInvalidoException {
+        return estadoBatalla.getCeldasDeOceanoConBarco();
+    }
+
+    protected List<Celda> ejecutarGetCeldasConBarcosHumanos() throws IngresoInvalidoException {
+        return jugadorHumano.getCeldasDeOceanoConBarco();
     }
 
 }
