@@ -18,7 +18,6 @@ import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.TextoDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 @RestController
 @SessionScope
@@ -29,6 +28,7 @@ public class PresentadorDesplegarFlota {
     private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/ubicarBarco";
     private final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
     private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    private static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
     private Fachada fachada;
     private Batalla batalla;
 
@@ -41,8 +41,8 @@ public class PresentadorDesplegarFlota {
             @RequestParam(defaultValue = "HORIZONTAL") Orientacion orientacion)
             throws IngresoInvalidoException {
         batalla = fachada.getBatalla(lugar);
-        if (Utilidad.contieneNulosOVacios(batalla)) {
-            return Commands.create(batallaInvalida(URL_SALA_OPERACIONES));
+        if (batalla == null) {
+            return Commands.create(redirigir(URL_SALA_OPERACIONES));
         }
         Commands respuesta = comandosIniciales(orientacion);
         agregarCeldasConBarcos(respuesta);
@@ -71,6 +71,12 @@ public class PresentadorDesplegarFlota {
     public void clickEnAguasMaquina()
             throws IngresoInvalidoException {
         throw new IngresoInvalidoException("No puede ubicar barcos en aguas enemigas");
+    }
+
+    @PostMapping("/librarBatalla")
+    public Commands librarBatalla() throws IngresoInvalidoException {
+        batalla.librarBatalla();
+        return Commands.create(redirigir(URL_LIBRAR_BATALLA));
     }
 
     // ============================== Command ================================
@@ -107,8 +113,8 @@ public class PresentadorDesplegarFlota {
         return new Command("orientacion", orientacion.name());
     }
 
-    private Command batallaInvalida(String urlDestino) {
-        return new Command("batallaInvalida", urlDestino);
+    private Command redirigir(String urlDestino) {
+        return new Command("redirigir", urlDestino);
     }
 
     private Command titulo() {
@@ -122,7 +128,7 @@ public class PresentadorDesplegarFlota {
     private Command barcosDisponibles() throws IngresoInvalidoException {
         ArrayList<TextoDto> lista = new ArrayList<>();
         List<Barco> barcos = batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
-        if (Utilidad.contieneNulosOVacios(barcos)) {
+        if (barcos == null || barcos.contains(null)) {
             return new Command("barcosDisponibles", new ArrayList<>());
         }
         for (Barco barco : barcos) {

@@ -1,7 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Celda {
 

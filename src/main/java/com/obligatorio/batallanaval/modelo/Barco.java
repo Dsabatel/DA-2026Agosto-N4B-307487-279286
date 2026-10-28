@@ -2,8 +2,6 @@ package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
-import com.obligatorio.batallanaval.utilidad.Utilidad;
-
 public class Barco {
 
     private CategoriaBarco categoriaBarco;
@@ -21,7 +19,7 @@ public class Barco {
     }
 
     private void validarCategoriaBarco() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(categoriaBarco)) {
+        if (categoriaBarco == null) {
             throw new IngresoInvalidoException("Barco inválido, categoría de barco es null.");
         }
         categoriaBarco.validar();

@@ -32,7 +32,7 @@ public class CategoriaBarco {
     }
 
     private void validarNombre() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(nombre))
+        if (nombre == null || nombre.isBlank())
             throw new IngresoInvalidoException("Categoría de barco inválida, nombre inválido.");
     }
 

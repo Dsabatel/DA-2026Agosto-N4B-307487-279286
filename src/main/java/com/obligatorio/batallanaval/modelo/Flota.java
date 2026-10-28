@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
-
 public class Flota {
 
     private final int CANTIDAD_BARCOS_POR_CATEGORIA = 6;
@@ -66,7 +64,7 @@ public class Flota {
     }
 
     private void validarBarcos() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(barcos)) {
+        if (barcos == null || barcos.contains(null)) {
             throw new IngresoInvalidoException("Flota inválida, la lista de barcos es null o contiene nulls.");
         }
         for (Barco barco : barcos) {

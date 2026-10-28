@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Oceano {
 
@@ -82,7 +81,7 @@ public class Oceano {
     }
 
     // TODO deberia devolver una lista de celdas?
-    public List<Barco> getBarcosDesplegados() throws IngresoInvalidoException {
+    public List<Barco> getBarcosDesplegados() {
         List<Barco> barcosDesplegados = new ArrayList<>();
         for (Celda[] fila : tablero) {
             for (Celda celda : fila) {
@@ -109,7 +108,7 @@ public class Oceano {
     }
 
     private void validarBarcoParaDesplegar(Barco barco) throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(barco)) {
+        if (barco == null) {
             throw new IngresoInvalidoException("No se indicó un barco para desplegar");
         }
 
@@ -119,7 +118,7 @@ public class Oceano {
     private void validarOrientacion(Orientacion orientacion)
             throws IngresoInvalidoException {
 
-        if (Utilidad.contieneNulosOVacios(orientacion)) {
+        if (orientacion == null) {
             throw new IngresoInvalidoException(
                     "La orientación no puede ser null");
         }

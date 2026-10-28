@@ -1,13 +1,11 @@
 package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
-
 public class FabricaTactica {
 
     public static Tactica crearTactica(CategoriaTactica categoriaTactica) throws IngresoInvalidoException {
 
-        if (Utilidad.contieneNulosOVacios(categoriaTactica)) {
+        if (categoriaTactica == null) {
             throw new IngresoInvalidoException(
                     "Error en la creación de la táctica. La categoría de táctica es obligatoria.");
         }

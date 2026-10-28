@@ -5,7 +5,6 @@ import java.util.Comparator;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public abstract class Jugador {
 
@@ -39,13 +38,13 @@ public abstract class Jugador {
     }
 
     private void validarFlota() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(flota))
+        if (flota == null)
             throw new IngresoInvalidoException("Jugador inválido, flota es null");
         flota.validar();
     }
 
     private void validarOceano() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(oceano))
+        if (oceano == null)
             throw new IngresoInvalidoException("Jugador inválido, oceano es null");
         oceano.validar();
     }
@@ -62,7 +61,7 @@ public abstract class Jugador {
         return oceano.getAltoOceano();
     }
 
-    public List<Barco> getBarcosNoDesplegados() throws IngresoInvalidoException {
+    public List<Barco> getBarcosNoDesplegados() {
         List<Barco> desplegados = oceano.getBarcosDesplegados();
         List<Barco> barcosFlota = flota.getBarcos();
         List<Barco> noDesplegados = new ArrayList<>();
@@ -74,7 +73,7 @@ public abstract class Jugador {
         return noDesplegados;
     }
 
-    public List<Barco> getBarcosNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+    public List<Barco> getBarcosNoDesplegadosOrdenadosPorTamanioDesc() {
         List<Barco> noDesplegados = getBarcosNoDesplegados();
         noDesplegados.sort(
                 Comparator.comparingInt(
@@ -82,7 +81,7 @@ public abstract class Jugador {
         return noDesplegados;
     }
 
-    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+    public Barco getProximoBarcoParaDesplegar() {
         List<Barco> barcos = getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
         if (barcos.isEmpty()) {
             return null;
@@ -92,5 +91,9 @@ public abstract class Jugador {
 
     public List<Celda> getCeldasDeOceanoConBarco() {
         return oceano.getCeldasConBarcos();
+    }
+
+    public boolean quedanBarcosPorDesplegar() {
+        return getProximoBarcoParaDesplegar() != null;
     }
 }
