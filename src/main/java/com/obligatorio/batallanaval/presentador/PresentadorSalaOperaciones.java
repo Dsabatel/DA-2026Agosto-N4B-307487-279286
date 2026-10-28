@@ -35,19 +35,6 @@ public class PresentadorSalaOperaciones {
                 botonParaAccederALaBatalla());
     }
 
-    @PostMapping("/seleccionarBatalla")
-    public Commands seleccionar(@RequestParam String lugar) throws IngresoInvalidoException {
-        Batalla batalla = fachada.getBatalla(lugar);
-        if (Utilidad.contieneNulosOVacios(batalla)) {
-            throw new IngresoInvalidoException("La batalla no existe");
-        }
-        String l = batalla.getLugar();
-        if (batalla.enPreparacion()) {
-            return Commands.create(desplegarFlota(l));
-        }
-        return Commands.create(librarBatalla(l));
-    }
-
     private Command batallas() throws IngresoInvalidoException {
         List<Batalla> batallas = fachada.getBatallas();
         if (Utilidad.contieneNulosOVacios(batallas)) {
@@ -66,14 +53,6 @@ public class PresentadorSalaOperaciones {
 
     private Command totalBatallasGanadas() {
         return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
-    }
-
-    private Command desplegarFlota(String lugar) {
-        return new Command("desplegarFlota", lugar);
-    }
-
-    private Command librarBatalla(String lugar) {
-        return new Command("librarBatalla", lugar);
     }
 
     private Command botonParaAccederALaBatalla() {

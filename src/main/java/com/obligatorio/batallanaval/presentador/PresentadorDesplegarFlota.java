@@ -26,7 +26,7 @@ import com.obligatorio.batallanaval.utilidad.Utilidad;
 public class PresentadorDesplegarFlota {
 
     private final int POSICION_PREDETERMINADA = 0;
-    private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
+    private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/ubicarBarco";
     private final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
     private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
     private Fachada fachada;
@@ -42,7 +42,7 @@ public class PresentadorDesplegarFlota {
             throws IngresoInvalidoException {
         batalla = fachada.getBatalla(lugar);
         if (Utilidad.contieneNulosOVacios(batalla)) {
-            return Commands.create(volverAPresentadorSalaOperaciones(URL_SALA_OPERACIONES));
+            return Commands.create(batallaInvalida(URL_SALA_OPERACIONES));
         }
         Commands respuesta = comandosIniciales(orientacion);
         agregarCeldasConBarcos(respuesta);
@@ -55,7 +55,7 @@ public class PresentadorDesplegarFlota {
         return Commands.create(leyendaDeAccion(orientacion));
     }
 
-    @PostMapping("/clickEnAguasHumano")
+    @PostMapping("/ubicarBarco")
     public Commands ubicarBarco(@RequestParam int y, @RequestParam int x,
             @RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
@@ -68,7 +68,7 @@ public class PresentadorDesplegarFlota {
     }
 
     @PostMapping("/clickEnAguasMaquina")
-    public void clickEnAguasEnemigas()
+    public void clickEnAguasMaquina()
             throws IngresoInvalidoException {
         throw new IngresoInvalidoException("No puede ubicar barcos en aguas enemigas");
     }
@@ -107,8 +107,8 @@ public class PresentadorDesplegarFlota {
         return new Command("orientacion", orientacion.name());
     }
 
-    private Command volverAPresentadorSalaOperaciones(String urlDestino) {
-        return new Command("volverAPresentadorSalaOperaciones", urlDestino);
+    private Command batallaInvalida(String urlDestino) {
+        return new Command("batallaInvalida", urlDestino);
     }
 
     private Command titulo() {

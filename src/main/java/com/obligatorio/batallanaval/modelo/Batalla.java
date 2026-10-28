@@ -133,10 +133,6 @@ public class Batalla {
         estadoBatalla.finalizarComoPerdida();
     }
 
-    public boolean enPreparacion() {
-        return estadoBatalla.getNombre() == NombreEstadoBatalla.PREPARACION;
-    }
-
     public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
         return estadoBatalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
     }
