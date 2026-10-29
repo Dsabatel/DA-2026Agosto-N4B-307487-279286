@@ -1,0 +1,53 @@
+.mensaje-modal {
+  width: min(440px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid #c9c9c4;
+  border-radius: 8px;
+  color: #1a2b39;
+  background: #f5f2eb;
+  box-shadow: 0 18px 40px rgba(3, 15, 23, 0.35);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.mensaje-modal::backdrop {
+  background: rgba(8, 24, 35, 0.68);
+}
+
+.mensaje-modal h2 {
+  margin: 0;
+  padding: 16px 20px;
+  color: #f6f4ef;
+  background: linear-gradient(#304c5d, #233d4e);
+  font-size: 19px;
+}
+
+.mensaje-modal p {
+  margin: 0;
+  padding: 22px 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.mensaje-modal__cerrar {
+  display: block;
+  min-width: 100px;
+  margin: 0 20px 18px auto;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: linear-gradient(#397aa5, #225a80);
+  box-shadow: 0 2px 0 #174364;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mensaje-modal__cerrar:hover {
+  filter: brightness(1.08);
+}
+
+.mensaje-modal__cerrar:focus-visible {
+  outline: 3px solid #e6b95c;
+  outline-offset: 3px;
+}

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
-import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class BatallaSalaOperacionesDto {
 

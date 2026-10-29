@@ -1,7 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
 import java.util.List;
-import java.util.Random;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 

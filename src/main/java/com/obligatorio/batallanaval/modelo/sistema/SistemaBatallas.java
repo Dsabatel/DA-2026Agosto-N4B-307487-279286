@@ -32,11 +32,8 @@ public class SistemaBatallas {
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota)
             throws IngresoInvalidoException {
-
         String lugarAsignado = resolverLugar(lugar);
-
         Batalla nueva = new Batalla(lugarAsignado, categoriaTactica, x, y, categoriasBarcoFlota);
-
         nueva.validar();
         batallas.add(nueva);
         return nueva;

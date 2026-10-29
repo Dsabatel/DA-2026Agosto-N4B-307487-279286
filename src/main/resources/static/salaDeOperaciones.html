@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#10283a">
     <title>Sala de operaciones | Batalla Naval</title>
     <link rel="stylesheet" href="/salaDeOperaciones.css">
+    <link rel="stylesheet" href="/mensajeModal.css">
   </head>
   <body>
     <header class="masthead">
@@ -45,7 +46,7 @@
             </p>
           </div>
         </article>
-        <button class="button button--new" type="button">
+        <button id="iniciar-nueva-batalla" class="button button--new" type="button">
           <span aria-hidden="true">＋</span>
           Iniciar nueva batalla
         </button>
@@ -85,9 +86,22 @@
 
     <script type="module">
       import CommandDispatcher from '/CommandDispatcher.js';
+      import { mostrarMensajeModal } from '/mensajeModal.js';
+
+      const mostrarError = (mensaje) => {
+        mostrarMensajeModal(mensaje);
+      };
 
       const view = CommandDispatcher.registerView('SalaOperaciones', {
-        urlInicio: '/salaOperaciones/iniciar'
+        urlInicio: '/salaOperaciones/iniciar',
+        onException: mostrarError,
+        onError: (status, texto) => {
+          mostrarError(texto || `Error de comunicación (${status}).`);
+        }
+      });
+
+      document.getElementById('iniciar-nueva-batalla').addEventListener('click', () => {
+        window.location.assign('/nuevaBatalla.html');
       });
 
       view.handler('totalBatallasGanadas', (total) => {
@@ -149,6 +163,17 @@
           entrar.className = 'button button--enter';
           entrar.type = 'button';
           entrar.textContent = 'Entrar  ›';
+          entrar.addEventListener('click', () => {
+            const paginasPorEstado = {
+              PREPARACION: '/desplegarFlota.html',
+              COMBATE: '/librarBatalla.html',
+              GANADA: '/librarBatalla.html',
+              PERDIDA: '/librarBatalla.html'
+            };
+            const pagina = paginasPorEstado[batalla.estado] || '/librarBatalla.html';
+            const parametros = new URLSearchParams({ lugar: batalla.lugarDelCombate });
+            window.location.assign(`${pagina}?${parametros.toString()}`);
+          });
           acciones.append(entrar);
 
           fila.append(lugar, dimensiones, estado, flotaPropia, flotaEnemiga, acciones);
