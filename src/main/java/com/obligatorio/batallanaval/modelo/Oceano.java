@@ -2,6 +2,8 @@ package com.obligatorio.batallanaval.modelo;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
+import java.util.Random;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
@@ -11,11 +13,11 @@ public class Oceano {
     private final int MINIMO_CELDAS = 6;
     private Celda[][] tablero;
 
-    public Oceano(int x, int y) throws IngresoInvalidoException {
+    public Oceano(int x, int y) {
         setTablero(x, y);
     }
 
-    private void setTablero(int x, int y) throws IngresoInvalidoException {
+    private void setTablero(int x, int y) {
         if (x > 0 && y > 0) {
             tablero = new Celda[y][x];
             inicializarTablero();
@@ -24,7 +26,7 @@ public class Oceano {
         }
     }
 
-    private void inicializarTablero() throws IngresoInvalidoException {
+    private void inicializarTablero() {
         for (int i = 0; i < tablero.length; i++) {
             for (int j = 0; j < tablero[i].length; j++) {
                 tablero[i][j] = new Celda(i, j);
@@ -68,15 +70,15 @@ public class Oceano {
         }
     }
 
-    public int calcularAreaOceano() throws IngresoInvalidoException {
+    public int calcularAreaOceano() {
         return tablero.length * tablero[0].length;
     }
 
-    public int getAnchoOceano() throws IngresoInvalidoException {
+    public int getAnchoOceano() {
         return tablero[0].length;
     }
 
-    public int getAltoOceano() throws IngresoInvalidoException {
+    public int getAltoOceano() {
         return tablero.length;
     }
 
@@ -204,5 +206,81 @@ public class Oceano {
             }
         }
         return celdas;
+    }
+
+    public void desplegarFlotaAleatoriamente(List<Barco> barcos)
+            throws IngresoInvalidoException {
+        if (barcos == null || barcos.contains(null)) {
+            throw new IngresoInvalidoException(
+                    "No se puede desplegar la flota con datos inválidos");
+        }
+        if (!desplegarBarcosRecursivamente(barcos, 0)) {
+            throw new IngresoInvalidoException(
+                    "No existe una distribución válida para la flota en este océano");
+        }
+    }
+
+    private boolean desplegarBarcosRecursivamente(
+            List<Barco> barcos,
+            int indice) {
+        if (indice == barcos.size()) {
+            return true;
+        }
+        Barco barco = barcos.get(indice);
+        List<PosicionBarco> posiciones = generarPosiciones(barco);
+        Collections.shuffle(posiciones, new Random());
+        for (PosicionBarco posicion : posiciones) {
+            try {
+                desplegarProximoBarco(
+                        barco, posicion.y, posicion.x, posicion.orientacion);
+            } catch (IngresoInvalidoException posicionInvalida) {
+                continue;
+            }
+            if (desplegarBarcosRecursivamente(barcos, indice + 1)) {
+                return true;
+            }
+            retirarBarco(barco);
+        }
+        return false;
+    }
+
+    private List<PosicionBarco> generarPosiciones(Barco barco) {
+        List<PosicionBarco> posiciones = new ArrayList<>();
+        int tamanio = barco.getTamanio();
+        for (int y = 0; y < tablero.length; y++) {
+            for (int x = 0; x < tablero[0].length; x++) {
+                if (tamanio <= tablero[0].length - x) {
+                    posiciones.add(
+                            new PosicionBarco(y, x, Orientacion.HORIZONTAL));
+                }
+                if (tamanio > 1 && tamanio <= tablero.length - y) {
+                    posiciones.add(
+                            new PosicionBarco(y, x, Orientacion.VERTICAL));
+                }
+            }
+        }
+        return posiciones;
+    }
+
+    private void retirarBarco(Barco barco) {
+        for (Celda[] fila : tablero) {
+            for (Celda celda : fila) {
+                if (celda.getBarco() == barco) {
+                    celda.setBarco(null);
+                }
+            }
+        }
+    }
+
+    private static class PosicionBarco {
+        private final int y;
+        private final int x;
+        private final Orientacion orientacion;
+
+        private PosicionBarco(int y, int x, Orientacion orientacion) {
+            this.y = y;
+            this.x = x;
+            this.orientacion = orientacion;
+        }
     }
 }

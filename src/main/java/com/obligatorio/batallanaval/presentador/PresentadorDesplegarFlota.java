@@ -27,8 +27,8 @@ public class PresentadorDesplegarFlota {
     private final int POSICION_PREDETERMINADA = 0;
     private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/ubicarBarco";
     private final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
-    private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
-    private static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
+    private final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    private final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
     private Fachada fachada;
     private Batalla batalla;
 
@@ -89,7 +89,7 @@ public class PresentadorDesplegarFlota {
         return new Command("botonParaIniciarLaBatalla", "Librar batalla");
     }
 
-    private Command inicializarTablero() throws IngresoInvalidoException {
+    private Command inicializarTablero() {
         return new Command("inicializar",
                 new InicializarDto(batalla.getAltoOceano(), batalla.getAnchoOceano(), ENDPOINT_ESCUCHADOR_AGUAS_HUMANO,
                         ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA));
@@ -139,8 +139,7 @@ public class PresentadorDesplegarFlota {
 
     // --------------------- Métodos accesorios Command ------------------------
 
-    private void agregarCeldasConBarcos(Commands comandos)
-            throws IngresoInvalidoException {
+    private void agregarCeldasConBarcos(Commands comandos) {
         List<Celda> celdasOcupadas = batalla.getCeldasConBarcosHumanos();
         for (Celda celda : celdasOcupadas) {
             ValorDto valor = new ValorDto(

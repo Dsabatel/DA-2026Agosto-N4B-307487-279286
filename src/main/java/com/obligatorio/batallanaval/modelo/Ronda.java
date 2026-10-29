@@ -5,12 +5,10 @@ public class Ronda {
     private Disparo disparoMaquina;
 
     public Disparo getDisparoHumano() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getDisparoHumano'");
+        return disparoHumano;
     }
 
     public Disparo getDisparoMaquina() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getDisparoMaquina'");
+        return disparoMaquina;
     }
 }

@@ -33,7 +33,7 @@ public abstract class Jugador {
             throw new IngresoInvalidoException("Jugador inválido, la flota supera la capacidad tolerada por el oceáno");
     }
 
-    private double calcularDensidadDeOcupacion() throws IngresoInvalidoException {
+    private double calcularDensidadDeOcupacion() {
         return flota.calcularTamanioTotalFlota() / (double) oceano.calcularAreaOceano();
     }
 
@@ -49,15 +49,15 @@ public abstract class Jugador {
         oceano.validar();
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+    public int calcularTamanioTotalFlota() {
         return flota.calcularTamanioTotalFlota();
     }
 
-    public int getAnchoOceano() throws IngresoInvalidoException {
+    public int getAnchoOceano() {
         return oceano.getAnchoOceano();
     }
 
-    public int getAltoOceano() throws IngresoInvalidoException {
+    public int getAltoOceano() {
         return oceano.getAltoOceano();
     }
 

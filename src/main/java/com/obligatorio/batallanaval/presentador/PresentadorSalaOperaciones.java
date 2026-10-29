@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
-import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 
@@ -24,7 +23,7 @@ public class PresentadorSalaOperaciones {
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar() throws IngresoInvalidoException {
+    public Commands iniciar() {
         return Commands.create(totalBatallasGanadas(),
                 totalBatallasPerdidas(),
                 exitoDeLaCampania(),
@@ -33,7 +32,7 @@ public class PresentadorSalaOperaciones {
                 botonParaAccederALaBatalla());
     }
 
-    private Command batallas() throws IngresoInvalidoException {
+    private Command batallas() {
         List<Batalla> batallas = fachada.getBatallas();
         if (batallas == null || batallas.contains(null)) {
             return new Command("batallas", new ArrayList<>());

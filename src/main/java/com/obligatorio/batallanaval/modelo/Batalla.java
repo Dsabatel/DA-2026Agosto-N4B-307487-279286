@@ -31,11 +31,11 @@ public class Batalla {
         return estadoBatalla.getNombre();
     }
 
-    public int getAnchoOceano() throws IngresoInvalidoException {
+    public int getAnchoOceano() {
         return jugadorMaquina.getAnchoOceano();
     }
 
-    public int getAltoOceano() throws IngresoInvalidoException {
+    public int getAltoOceano() {
         return jugadorMaquina.getAltoOceano();
     }
 
@@ -90,15 +90,15 @@ public class Batalla {
         return true;
     }
 
-    public int calcularPartesSanasFlotaHumana() throws IngresoInvalidoException {
+    public int calcularPartesSanasFlotaHumana() {
         return jugadorHumano.calcularTamanioTotalFlota() - contarImpactos(true);
     }
 
-    public int calcularPartesSanasFlotaMaquina() throws IngresoInvalidoException {
+    public int calcularPartesSanasFlotaMaquina() {
         return jugadorMaquina.calcularTamanioTotalFlota() - contarImpactos(false);
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+    public int calcularTamanioTotalFlota() {
         return jugadorMaquina.calcularTamanioTotalFlota();
     }
 
@@ -115,18 +115,23 @@ public class Batalla {
         return impactos;
     }
 
-    public List<Celda> getCeldasConBarcosHumanos() throws IngresoInvalidoException {
+    public List<Celda> getCeldasConBarcosHumanos() {
         return jugadorHumano.getCeldasDeOceanoConBarco();
     }
 
     public void librarBatalla() throws IngresoInvalidoException {
+        batallaEnCondicionParaIniciar();
+        enCombate();
+    }
+
+    private void batallaEnCondicionParaIniciar() throws IngresoInvalidoException {
         if (quedanBarcosPorDesplegarHumano()) {
             throw new IngresoInvalidoException("Debe posicionar todos sus barcos primero");
         }
+        jugadorMaquina.desplegarFlota();
         if (quedanBarcosPorDesplegarMaquina()) {
             throw new IngresoInvalidoException("Error al posicionar los barcos de la máquina");
         }
-        enCombate();
     }
 
     private boolean quedanBarcosPorDesplegarHumano() {
@@ -160,8 +165,7 @@ public class Batalla {
         return estadoBatalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
     }
 
-    protected List<Barco> ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc()
-            throws IngresoInvalidoException {
+    protected List<Barco> ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() {
         return jugadorHumano.getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
     }
 
@@ -169,7 +173,7 @@ public class Batalla {
         return estadoBatalla.getProximoBarcoParaDesplegar();
     }
 
-    protected Barco ejecutarGetProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+    protected Barco ejecutarGetProximoBarcoParaDesplegar() {
         return jugadorHumano.getProximoBarcoParaDesplegar();
     }
 

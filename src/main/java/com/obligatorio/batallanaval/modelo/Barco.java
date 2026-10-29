@@ -25,11 +25,11 @@ public class Barco {
         categoriaBarco.validar();
     }
 
-    public String getNombreCategoria() throws IngresoInvalidoException {
+    public String getNombreCategoria() {
         return categoriaBarco.getNombre();
     }
 
-    public int getTamanio() throws IngresoInvalidoException {
+    public int getTamanio() {
         return categoriaBarco.getTamanio();
     }
 }

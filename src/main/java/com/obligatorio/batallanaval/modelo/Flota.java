@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+
 public class Flota {
 
     private final int CANTIDAD_BARCOS_POR_CATEGORIA = 6;
@@ -53,7 +54,7 @@ public class Flota {
         return contador;
     }
 
-    public List<CategoriaBarco> getCategoriasDeFlota() throws IngresoInvalidoException {
+    public List<CategoriaBarco> getCategoriasDeFlota() {
         List<CategoriaBarco> retorno = new ArrayList<>();
         for (Barco barco : barcos) {
             CategoriaBarco cb = barco.getCategoriaBarco();
@@ -72,7 +73,7 @@ public class Flota {
         }
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+    public int calcularTamanioTotalFlota() {
         int retorno = 0;
         for (Barco barco : barcos) {
             retorno += barco.getTamanio();

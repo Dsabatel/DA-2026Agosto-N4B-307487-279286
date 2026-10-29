@@ -1,8 +1,10 @@
 package com.obligatorio.batallanaval.modelo;
 
 import java.util.List;
+import java.util.Random;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+
 public class JugadorMaquina extends Jugador {
 
     private Tactica tactica;
@@ -22,6 +24,11 @@ public class JugadorMaquina extends Jugador {
     private void validarTactica() throws IngresoInvalidoException {
         if (tactica == null)
             throw new IngresoInvalidoException("Jugador Máquina inválido, táctica inválida");
+    }
+
+    public void desplegarFlota() throws IngresoInvalidoException {
+        getOceano().desplegarFlotaAleatoriamente(
+                getBarcosNoDesplegadosOrdenadosPorTamanioDesc());
     }
 
 }
