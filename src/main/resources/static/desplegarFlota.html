@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10283a">
+    <title>Desplegando la flota | Batalla Naval</title>
+    <link rel="stylesheet" href="/desplegarFlota.css">
+    <link rel="stylesheet" href="/mensajeModal.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="masthead__brand" href="/salaDeOperaciones.html" aria-label="Volver a la sala de operaciones">
+        <span class="masthead__icon" aria-hidden="true">⚓</span>
+        <span class="masthead__tagline">Supervisa. Planifica. Combate.</span>
+      </a>
+      <p class="masthead__motto">Cada batalla<br>nos acerca a la victoria</p>
+      <span class="masthead__ship" aria-hidden="true">🚢</span>
+    </header>
+
+    <main class="deployment">
+      <button id="volver-a-sala" class="back-link" type="button">
+        <span aria-hidden="true">‹</span>
+        <span id="texto-volver">Volver a la sala de operaciones</span>
+      </button>
+
+      <div class="deployment__layout">
+        <section class="battle" aria-labelledby="titulo">
+          <div class="battle__heading">
+            <span class="battle__symbol" aria-hidden="true">☸</span>
+            <div>
+              <h1 id="titulo">Desplegando la Flota</h1>
+              <p class="battle__location">
+                <span aria-hidden="true">⚑</span>
+                <strong>Lugar del combate:</strong>
+                <span id="lugar-combate"></span>
+              </p>
+            </div>
+          </div>
+          <div id="tablero" class="battle__board" aria-label="Océanos de la batalla"></div>
+        </section>
+
+        <aside class="controls" aria-label="Configuración del despliegue">
+          <section class="fleet">
+            <h2><span aria-hidden="true">▰</span> Barcos disponibles</h2>
+            <ol id="barcos-disponibles" class="fleet__list"></ol>
+          </section>
+
+          <fieldset class="orientation">
+            <legend><span aria-hidden="true">⟳</span> Orientación</legend>
+            <label>
+              <input type="radio" name="orientacion" value="HORIZONTAL" checked>
+              Horizontal
+            </label>
+            <label>
+              <input type="radio" name="orientacion" value="VERTICAL">
+              Vertical
+            </label>
+          </fieldset>
+
+          <p id="leyenda-accion" class="action-hint" aria-live="polite"></p>
+
+          <button id="librar-batalla" class="action-button" type="button">
+            <span aria-hidden="true">⚔</span>
+            <span id="texto-librar">Librar batalla</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>“Grandes mares forjan grandes estrategias.”</p>
+      <span aria-hidden="true"></span>
+    </footer>
+
+    <script type="module">
+      import CommandDispatcher from '/CommandDispatcher.js';
+      import BattleShipBoard from '/BattleShipBoard.js';
+      import { mostrarMensajeModal } from '/mensajeModal.js';
+
+      const parametros = new URLSearchParams(window.location.search);
+      const lugar = parametros.get('lugar');
+      const orientaciones = document.querySelectorAll('input[name="orientacion"]');
+      let orientacionActual = 'HORIZONTAL';
+
+      const view = CommandDispatcher.registerView('DesplegarFlota', {
+        urlInicio: '/desplegarFlota/iniciar',
+        dataInicio: { lugar, orientacion: orientacionActual },
+        onException: (mensaje) => mostrarMensajeModal(mensaje),
+        onError: (status, texto) => {
+          mostrarMensajeModal(texto || `Error de comunicación (${status}).`);
+        }
+      });
+
+      const dispatcherDelTablero = {
+        mapFunctions: (...argumentos) => CommandDispatcher.mapFunctions(...argumentos),
+        submit: (endpoint, datos = {}) => {
+          // Adapta las rutas y coordenadas del tablero al contrato del presentador.
+          if (endpoint.endsWith('/ubicarBarco')) {
+            return CommandDispatcher.submit('/desplegarFlota/ubicarBarco', {
+              y: datos.coordenadaVertical,
+              x: datos.coordenadaHorizontal,
+              orientacion: orientacionActual
+            });
+          }
+
+          if (endpoint.endsWith('/clickEnAguasMaquina')) {
+            return CommandDispatcher.submit('/desplegarFlota/clickEnAguasMaquina', datos);
+          }
+
+          return CommandDispatcher.submit(endpoint, datos);
+        }
+      };
+
+      new BattleShipBoard(
+        document.getElementById('tablero'),
+        dispatcherDelTablero,
+        { anchoMaximo: 920, altoMaximo: 560, tamanoFuente: 13, tamanoIcono: 23 }
+      );
+
+      view.handler('titulo', (titulo) => {
+        document.getElementById('titulo').textContent = titulo;
+        document.title = `${titulo} | Batalla Naval`;
+      });
+
+      view.handler('lugarDeCombate', (nombre) => {
+        document.getElementById('lugar-combate').textContent = nombre;
+      });
+
+      view.handler('barcosDisponibles', (barcos) => {
+        const lista = document.getElementById('barcos-disponibles');
+        lista.replaceChildren();
+
+        barcos.forEach((barco, indice) => {
+          const elemento = document.createElement('li');
+          elemento.className = 'fleet__item';
+          elemento.dataset.indice = String(indice);
+          if (indice === 0) {
+            elemento.classList.add('fleet__item--selected');
+            elemento.setAttribute('aria-current', 'true');
+          }
+
+          const numero = document.createElement('span');
+          numero.className = 'fleet__number';
+          numero.textContent = String(indice + 1);
+
+          const icono = document.createElement('span');
+          icono.className = 'fleet__ship';
+          icono.setAttribute('aria-hidden', 'true');
+          icono.textContent = '🚢';
+
+          const nombre = document.createElement('span');
+          nombre.className = 'fleet__name';
+          nombre.textContent = barco.texto;
+
+          elemento.append(numero, icono, nombre);
+          lista.append(elemento);
+        });
+      });
+
+      view.handler('barcoSeleccionado', (indiceSeleccionado) => {
+        document.querySelectorAll('.fleet__item').forEach((elemento) => {
+          const seleccionado = Number(elemento.dataset.indice) === indiceSeleccionado;
+          elemento.classList.toggle('fleet__item--selected', seleccionado);
+          if (seleccionado) {
+            elemento.setAttribute('aria-current', 'true');
+          } else {
+            elemento.removeAttribute('aria-current');
+          }
+        });
+      });
+
+      view.handler('orientacion', (orientacion) => {
+        orientacionActual = orientacion;
+        orientaciones.forEach((control) => {
+          control.checked = control.value === orientacion;
+        });
+      });
+
+      view.handler('leyendaDeAccion', (texto) => {
+        document.getElementById('leyenda-accion').textContent = texto;
+      });
+
+      view.handler('botonParaIniciarLaBatalla', (texto) => {
+        document.getElementById('texto-librar').textContent = texto;
+      });
+
+      view.handler('botonParaVolverASalaDeOperaciones', (texto) => {
+        document.getElementById('texto-volver').textContent = texto;
+      });
+
+      view.handler('redirigir', (url) => {
+        window.location.assign(url);
+      });
+
+      orientaciones.forEach((control) => {
+        control.addEventListener('change', () => {
+          orientacionActual = control.value;
+          CommandDispatcher.submit('/desplegarFlota/cambiarOrientacion', {
+            orientacion: orientacionActual
+          });
+        });
+      });
+
+      document.getElementById('librar-batalla').addEventListener('click', () => {
+        CommandDispatcher.submit('/desplegarFlota/librarBatalla');
+      });
+
+      document.getElementById('volver-a-sala').addEventListener('click', () => {
+        window.location.assign('/salaDeOperaciones.html');
+      });
+
+      CommandDispatcher.startView(view);
+    </script>
+  </body>
+</html>

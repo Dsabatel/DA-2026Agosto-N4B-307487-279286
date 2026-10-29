@@ -14,7 +14,7 @@ public class DatosPrueba {
         Fachada fachada = Fachada.getInstancia();
 
         // Carga de categorías de barcos
-        CategoriaBarco portaaviones = fachada.agregarCategoriaBarco("Portaaviones", 5);
+        CategoriaBarco portaviones = fachada.agregarCategoriaBarco("Portaviones", 5);
         CategoriaBarco acorazado = fachada.agregarCategoriaBarco("Acorazado", 4);
         CategoriaBarco crucero = fachada.agregarCategoriaBarco("Crucero", 3);
         CategoriaBarco submarino = fachada.agregarCategoriaBarco("Submarino", 2);
@@ -30,7 +30,7 @@ public class DatosPrueba {
         // 1
 
         List<CategoriaBarco> categoriasBarcoFlota1 = new ArrayList<>();
-        categoriasBarcoFlota1.add(portaaviones);
+        categoriasBarcoFlota1.add(portaviones);
         categoriasBarcoFlota1.add(acorazado);
 
         fachada.agregarBatalla("Bahía del trueno", cazaAtaque, 6, 12, categoriasBarcoFlota1);
@@ -38,7 +38,7 @@ public class DatosPrueba {
         // 2
 
         List<CategoriaBarco> categoriasBarcoFlota2 = new ArrayList<>();
-        categoriasBarcoFlota2.add(portaaviones);
+        categoriasBarcoFlota2.add(portaviones);
         categoriasBarcoFlota2.add(acorazado);
         categoriasBarcoFlota2.add(acorazado);
 
@@ -57,7 +57,7 @@ public class DatosPrueba {
         // 4
 
         List<CategoriaBarco> categoriasBarcoFlota4 = new ArrayList<>();
-        categoriasBarcoFlota4.add(portaaviones);
+        categoriasBarcoFlota4.add(portaviones);
         categoriasBarcoFlota4.add(submarino);
 
         fachada.agregarBatalla("Mar de cristal", cazaAtaque, 12, 8, categoriasBarcoFlota4);

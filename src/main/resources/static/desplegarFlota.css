@@ -1,0 +1,474 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1a2b39;
+  background: #10283a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --navy: #10283a;
+  --navy-light: #294556;
+  --paper: #f5f2eb;
+  --line: #d8d7d1;
+  --blue: #28638a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px clamp(12px, 4vw, 56px) 20px;
+  background:
+    linear-gradient(180deg, rgba(11, 32, 46, 0.1), rgba(11, 32, 46, 0.72)),
+    radial-gradient(ellipse at 50% 25%, #819eaa 0, #416578 46%, #142c3c 100%);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0.35;
+  background:
+    repeating-linear-gradient(172deg, transparent 0 34px, rgba(211, 224, 221, 0.13) 35px 36px),
+    linear-gradient(90deg, rgba(9, 27, 38, 0.58), transparent 18% 82%, rgba(9, 27, 38, 0.58));
+}
+
+.masthead {
+  position: relative;
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  padding: 12px clamp(16px, 3vw, 36px);
+  border: 1px solid rgba(204, 217, 219, 0.25);
+  border-radius: 9px 9px 0 0;
+  color: #f6f4ef;
+  background: linear-gradient(105deg, rgba(12, 31, 45, 0.98), rgba(27, 53, 69, 0.94));
+  box-shadow: 0 12px 26px rgba(3, 15, 23, 0.2);
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead__icon {
+  color: #dce6e6;
+  font-size: 45px;
+  line-height: 1;
+}
+
+.masthead__tagline,
+.masthead__motto {
+  color: #afc0c8;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.masthead__motto {
+  margin: 0 95px 0 auto;
+  line-height: 1.5;
+}
+
+.masthead__ship {
+  position: absolute;
+  right: 24px;
+  bottom: -16px;
+  color: #dce6e6;
+  font-size: 76px;
+  opacity: 0.72;
+}
+
+.deployment {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: 16px clamp(14px, 2.5vw, 30px) 22px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px rgba(3, 15, 23, 0.35);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 12px;
+  padding: 2px 0;
+  border: 0;
+  color: var(--blue);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.back-link span:first-child {
+  font-size: 27px;
+  line-height: 0.8;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.back-link:focus-visible,
+.action-button:focus-visible,
+.orientation input:focus-visible {
+  outline: 3px solid #e6b95c;
+  outline-offset: 3px;
+}
+
+.deployment__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+  align-items: start;
+  gap: 16px;
+}
+
+.battle,
+.controls {
+  min-width: 0;
+  border: 1px solid #d8d7d1;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.battle {
+  padding: 14px;
+}
+
+.battle__heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 8px;
+}
+
+.battle__symbol {
+  color: #17364b;
+  font-size: 38px;
+}
+
+.battle h1 {
+  margin: 0;
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.battle__location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.battle__location > span:first-child {
+  color: #577b69;
+  font-size: 19px;
+}
+
+.battle__board {
+  display: flex;
+  min-height: 200px;
+  justify-content: center;
+  overflow: auto;
+  padding: 6px 0;
+  border-top: 1px solid #e0dfda;
+}
+
+.battle__board .battle-ship-board-set {
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.battle__board .battle-ship-board-panel {
+  padding: 0 3px;
+}
+
+.battle__board .battle-ship-board-title {
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.battle__board .battle-ship-board {
+  border-color: #b6c4ca;
+  box-shadow: 0 2px 7px rgba(16, 40, 58, 0.13);
+}
+
+.battle__board .battle-ship-board-cell {
+  border-color: rgba(53, 104, 143, 0.28);
+  background: #8dbcea;
+}
+
+.battle__board .battle-ship-board-cell:hover,
+.battle__board .battle-ship-board-cell.battle-ship-board-cell-hovered {
+  background: #72abe0;
+}
+
+.battle__board .battle-ship-board-index {
+  background: #858b8c;
+}
+
+.battle__board .battle-ship-board-bajas {
+  border-radius: 0 0 4px 4px;
+  background: #a7cfad;
+}
+
+.controls {
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+}
+
+.fleet h2,
+.orientation legend {
+  margin: 0;
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.fleet h2 span,
+.orientation legend span {
+  margin-right: 5px;
+  color: #23465d;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 21px;
+}
+
+.fleet__list {
+  max-height: min(42vh, 390px);
+  overflow: auto;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid #d8d7d1;
+  border-radius: 5px;
+  list-style: none;
+}
+
+.fleet__item {
+  display: grid;
+  min-height: 37px;
+  grid-template-columns: 32px 1fr 1.3fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px;
+  border-bottom: 1px solid #e0dfda;
+  font-size: 13px;
+}
+
+.fleet__item:last-child {
+  border-bottom: 0;
+}
+
+.fleet__item--selected {
+  background: #c4def5;
+}
+
+.fleet__number {
+  color: #435765;
+  text-align: center;
+}
+
+.fleet__ship {
+  color: #17364b;
+  font-size: 23px;
+  line-height: 1;
+  text-align: center;
+}
+
+.fleet__name {
+  overflow-wrap: anywhere;
+}
+
+.orientation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 10px 11px;
+  border: 1px solid #d8d7d1;
+  border-radius: 5px;
+}
+
+.orientation legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.orientation label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.orientation input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #28638a;
+}
+
+.action-hint {
+  min-height: 42px;
+  margin: 0;
+  padding: 11px;
+  border: 1px solid #c1d9e7;
+  border-radius: 4px;
+  color: #24465b;
+  background: #dcebf4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.action-button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: linear-gradient(#44875e, #286443);
+  box-shadow: 0 2px 0 #184b31, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  filter: brightness(1.08);
+}
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding-top: 19px;
+  color: #d2dce0;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.footer span {
+  width: 112px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8c9ce, transparent);
+}
+
+@media (max-width: 980px) {
+  .deployment__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .fleet {
+    grid-row: span 3;
+  }
+
+  .fleet__list {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 10px 8px 16px;
+  }
+
+  .masthead {
+    min-height: 65px;
+    padding: 10px 13px;
+  }
+
+  .masthead__brand {
+    gap: 10px;
+  }
+
+  .masthead__icon {
+    font-size: 34px;
+  }
+
+  .masthead__tagline {
+    max-width: 170px;
+    font-size: 9px;
+  }
+
+  .masthead__motto,
+  .masthead__ship {
+    display: none;
+  }
+
+  .deployment {
+    padding: 12px 9px 15px;
+  }
+
+  .battle {
+    padding: 9px 5px;
+  }
+
+  .battle__heading {
+    gap: 8px;
+  }
+
+  .battle__symbol {
+    font-size: 29px;
+  }
+
+  .battle__location {
+    font-size: 13px;
+  }
+
+  .battle__board {
+    justify-content: flex-start;
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fleet {
+    grid-row: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
