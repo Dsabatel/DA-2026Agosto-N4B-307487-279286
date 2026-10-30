@@ -12,7 +12,6 @@ import org.springframework.web.context.annotation.SessionScope;
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.Celda;
-import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;

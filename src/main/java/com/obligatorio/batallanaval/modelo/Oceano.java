@@ -82,7 +82,6 @@ public class Oceano {
         return tablero.length;
     }
 
-    // TODO deberia devolver una lista de celdas?
     public List<Barco> getBarcosDesplegados() {
         List<Barco> barcosDesplegados = new ArrayList<>();
         for (Celda[] fila : tablero) {
@@ -187,11 +186,9 @@ public class Oceano {
             int x,
             int tamanio,
             boolean horizontal) {
-
         for (int i = 0; i < tamanio; i++) {
             int fila = horizontal ? y : y + i;
             int columna = horizontal ? x + i : x;
-
             tablero[fila][columna].setBarco(barco);
         }
     }
