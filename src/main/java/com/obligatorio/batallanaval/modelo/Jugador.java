@@ -34,11 +34,14 @@ public abstract class Jugador {
         validarDensidadOcupacion();
     }
 
+    // CU02 parte 1 (flujo alternativo del paso 3): la flota debe ocupar menos del 25% del océano.
+    // Lo valida el Jugador porque es quien conoce a la vez su flota y su océano (Experto).
     private void validarDensidadOcupacion() throws IngresoInvalidoException {
         if (calcularDensidadDeOcupacion() >= MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA)
             throw new IngresoInvalidoException("Jugador inválido, la flota supera la capacidad tolerada por el oceáno");
     }
 
+    // CU02 parte 1: celdas de la flota / celdas del océano.
     private double calcularDensidadDeOcupacion() throws IngresoInvalidoException {
         return flota.calcularTamanioTotalFlota() / (double) oceano.calcularAreaOceano();
     }

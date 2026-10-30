@@ -4,12 +4,22 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Oceano {
 
-    private final int MAXIMO_CELDAS = 12;
-    private final int MINIMO_CELDAS = 6;
+    private static final int MAXIMO_CELDAS = 12;
+    private static final int MINIMO_CELDAS = 6;
     private Celda[][] tablero;
 
     public Oceano(int x, int y) throws IngresoInvalidoException {
         setTablero(x, y);
+    }
+
+    // CU02 parte 1 (paso 2): límites del océano para mostrar en el formulario.
+    // Son static porque es una regla de todos los océanos, no de uno en particular.
+    public static int getMaximoCeldas() {
+        return MAXIMO_CELDAS;
+    }
+
+    public static int getMinimoCeldas() {
+        return MINIMO_CELDAS;
     }
 
     private void setTablero(int x, int y) throws IngresoInvalidoException {
@@ -35,6 +45,7 @@ public class Oceano {
         validarDimensiones();
     }
 
+    // CU02 parte 1 (flujo alternativo del paso 3): ancho y alto deben estar entre 6 y 12.
     private void validarDimensiones() throws IngresoInvalidoException {
         int filas = tablero.length;
         int columnas = tablero[0].length;
@@ -67,6 +78,7 @@ public class Oceano {
         }
     }
 
+    // CU02 parte 1: cantidad total de celdas, se usa para calcular la densidad de ocupación.
     public int calcularAreaOceano() throws IngresoInvalidoException {
         validar();
         return tablero.length * tablero[0].length;

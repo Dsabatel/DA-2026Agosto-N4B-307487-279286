@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparar una nueva batalla</title>
+  <link rel="stylesheet" href="nuevaBatalla.css">
+</head>
+
+<body>
+  <header class="encabezado">
+    <div class="marca">
+      <span class="ancla">⚓</span>
+      <span>SUPERVISA. PLANIFICA. COMBATE.</span>
+    </div>
+    <div class="lema">CADA BATALLA<br>NOS ACERCA<br>A LA VICTORIA</div>
+  </header>
+
+  <main class="contenido">
+    <section class="tarjeta">
+      <a class="volver" href="/">&lt; Volver a la sala de operaciones</a>
+
+      <h1 class="titulo">☸ Preparar una nueva batalla</h1>
+      <p class="subtitulo">Configura el escenario, tu flota y la táctica del oponente. Luego podrás desplegar tus
+        barcos en el tablero.</p>
+
+      <div class="paneles">
+        <!-- Lugar del combate -->
+        <div class="panel">
+          <div class="panel-encabezado">
+            <span class="panel-icono">⛰️</span>
+            <div>
+              <h2>Lugar del combate</h2>
+              <p>Cada batalla tiene su propia historia.</p>
+            </div>
+          </div>
+          <label class="campo">Nombre del combate
+            <input id="lugar" type="text">
+          </label>
+          <label class="campo">Táctica de juego del oponente
+            <select id="tactica"></select>
+          </label>
+        </div>
+
+        <!-- Océano -->
+        <div class="panel">
+          <div class="panel-encabezado">
+            <span class="panel-icono">🌊</span>
+            <div>
+              <h2>Océano</h2>
+              <p>Define el tamaño del campo de batalla.</p>
+            </div>
+          </div>
+          <label class="campo">Celdas horizontales (ancho)
+            <input id="ancho" type="number" value="10">
+            <span class="ayuda limites-celdas"></span>
+          </label>
+          <label class="campo">Celdas verticales (alto)
+            <input id="alto" type="number" value="10">
+            <span class="ayuda limites-celdas"></span>
+          </label>
+        </div>
+
+        <!-- Flota -->
+        <div class="panel">
+          <div class="panel-encabezado">
+            <span class="panel-icono">🚢</span>
+            <div>
+              <h2>Flota</h2>
+              <p>Define la cantidad de barcos de cada tipo.</p>
+            </div>
+          </div>
+          <table class="tabla-flota">
+            <thead>
+              <tr>
+                <th>Tipo de barco</th>
+                <th class="centrado">Tamaño<br>(celdas)</th>
+                <th class="centrado">Cantidad<br><span id="rangoCantidad"></span></th>
+              </tr>
+            </thead>
+            <tbody id="flota"></tbody>
+          </table>
+          <div class="info" id="textoCantidad"></div>
+          <div class="error" id="mensajeError"></div>
+          <div class="acciones">
+            <button class="boton-continuar" id="continuar">Continuar &gt;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">"Grandes mares forjan grandes estrategas."</footer>
+
+  <script type="module">
+    import CommandDispatcher from '/CommandDispatcher.js';
+
+    const mensajeError = document.getElementById('mensajeError');
+
+    const vista = CommandDispatcher.registerView('NuevaBatalla', {
+      urlInicio: '/nuevaBatalla/vistaConectada',
+      onException: (mensaje) => mensajeError.textContent = mensaje,
+      onError: (status, texto) => mensajeError.textContent = 'Error ' + status + ': ' + texto
+    });
+
+    // Comando "formularioNuevaBatalla": dibuja el formulario con los datos del presentador.
+    vista.handler('formularioNuevaBatalla', (formulario) => {
+      mostrarTacticas(formulario.tacticas);
+      mostrarLimites(formulario);
+      mostrarTiposBarco(formulario.tiposBarco);
+    });
+
+    // Comando "irADesplegarFlota": la batalla se creó, pasa a "Desplegando la flota".
+    vista.handler('irADesplegarFlota', (lugar) => {
+      window.location.href = '/desplegarFlota.html?lugar=' + encodeURIComponent(lugar);
+    });
+
+    function mostrarTacticas(tacticas) {
+      const select = document.getElementById('tactica');
+      select.innerHTML = '';
+      tacticas.forEach(nombre => {
+        const opcion = document.createElement('option');
+        opcion.value = nombre;
+        opcion.textContent = nombre;
+        select.appendChild(opcion);
+      });
+    }
+
+    function mostrarLimites(formulario) {
+      document.querySelectorAll('.limites-celdas').forEach(ayuda =>
+        ayuda.textContent = 'Mínimo: ' + formulario.celdasMinimas + ' - Máximo: ' + formulario.celdasMaximas);
+      document.getElementById('rangoCantidad').textContent =
+        '(' + formulario.cantidadMinima + ' - ' + formulario.cantidadMaxima + ')';
+      document.getElementById('textoCantidad').textContent =
+        'ℹ️ Ingrese una cantidad entre ' + formulario.cantidadMinima + ' y ' + formulario.cantidadMaxima +
+        ' para cada tipo de barco.';
+    }
+
+    function mostrarTiposBarco(tiposBarco) {
+      const cuerpo = document.getElementById('flota');
+      cuerpo.innerHTML = '';
+      tiposBarco.forEach(tipo => {
+        const fila = document.createElement('tr');
+        fila.innerHTML = `
+          <td><div class="tipo"><img src="img/barco.svg" alt=""><span></span></div></td>
+          <td class="centrado"></td>
+          <td class="centrado"><input type="number" class="cantidad" value="0"></td>`;
+        fila.querySelector('.tipo span').textContent = tipo.nombre;
+        fila.children[1].textContent = tipo.tamanio;
+        fila.querySelector('.cantidad').dataset.nombre = tipo.nombre;
+        cuerpo.appendChild(fila);
+      });
+    }
+
+    // Evento del usuario: envía los datos ingresados al presentador, sin validarlos.
+    document.getElementById('continuar').addEventListener('click', () => {
+      mensajeError.textContent = '';
+      const cantidades = [...document.querySelectorAll('.cantidad')];
+      CommandDispatcher.submit('/nuevaBatalla/continuar', {
+        lugar: document.getElementById('lugar').value,
+        tactica: document.getElementById('tactica').value,
+        ancho: document.getElementById('ancho').value,
+        alto: document.getElementById('alto').value,
+        nombresBarco: cantidades.map(input => input.dataset.nombre),
+        cantidades: cantidades.map(input => input.value === '' ? 0 : input.value)
+      });
+    });
+
+    CommandDispatcher.startView(vista);
+  </script>
+</body>
+
+</html>

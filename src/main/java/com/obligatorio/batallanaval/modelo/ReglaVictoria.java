@@ -2,9 +2,16 @@ package com.obligatorio.batallanaval.modelo;
 
 public class ReglaVictoria {
 
-    public static ReglaVictoria getInstancia() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getInstancia'");
+    private static ReglaVictoria instancia;
+
+    private ReglaVictoria() {
+    }
+
+    public static synchronized ReglaVictoria getInstancia() {
+        if (instancia == null) {
+            instancia = new ReglaVictoria();
+        }
+        return instancia;
     }
 
 }
