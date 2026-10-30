@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
-import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class BatallaSalaOperacionesDto {
 
@@ -16,11 +15,11 @@ public class BatallaSalaOperacionesDto {
     private int partesSanasMaquina;
     private int partesSanasHumano;
 
-    public BatallaSalaOperacionesDto(Batalla batalla) throws IngresoInvalidoException {
+    public BatallaSalaOperacionesDto(Batalla batalla) {
         this.lugarDelCombate = batalla.getLugar();
         this.anchoOceano = batalla.getAnchoOceano();
         this.altoOceano = batalla.getAltoOceano();
-        this.estado = batalla.getEstadoBatalla().toString();
+        this.estado = batalla.getEstadoBatalla().name();
         this.tamanioTotalFlota = batalla.calcularTamanioTotalFlota();
         this.partesSanasMaquina = batalla.calcularPartesSanasFlotaMaquina();
         this.partesSanasHumano = batalla.calcularPartesSanasFlotaHumana();
@@ -54,7 +53,7 @@ public class BatallaSalaOperacionesDto {
         return partesSanasHumano;
     }
 
-    public static List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) throws IngresoInvalidoException {
+    public static List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) {
         List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
         for (Batalla batalla : batallas) {
             dtos.add(new BatallaSalaOperacionesDto(batalla));

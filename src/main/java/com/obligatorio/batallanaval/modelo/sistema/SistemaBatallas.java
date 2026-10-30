@@ -9,13 +9,12 @@ import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class SistemaBatallas {
     private List<Batalla> batallas = new ArrayList<>();
 
     public Batalla getBatalla(String lugar) {
-        if (!Utilidad.contieneNulosOVacios(lugar, batallas)) {
+        if (lugar != null && !lugar.isBlank() && batallas != null && !batallas.contains(null) && !batallas.isEmpty()) {
             String lugarBuscado = lugar.trim();
             for (Batalla batalla : batallas) {
                 if (batalla.getLugar().equalsIgnoreCase(lugarBuscado)) {
@@ -33,18 +32,15 @@ public class SistemaBatallas {
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
             List<CategoriaBarco> categoriasBarcoFlota)
             throws IngresoInvalidoException {
-
         String lugarAsignado = resolverLugar(lugar);
-
         Batalla nueva = new Batalla(lugarAsignado, categoriaTactica, x, y, categoriasBarcoFlota);
-
         nueva.validar();
         batallas.add(nueva);
         return nueva;
     }
 
     private String resolverLugar(String lugar) throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(lugar)) {
+        if (lugar == null || lugar.isBlank()) {
             String lugarGenerado;
             do {
                 lugarGenerado = generarLugarAleatorio();

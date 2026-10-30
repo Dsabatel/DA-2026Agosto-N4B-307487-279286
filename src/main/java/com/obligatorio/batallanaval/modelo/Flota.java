@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Flota {
 
@@ -15,13 +14,16 @@ public class Flota {
         setBarcos(categoriasBarcoFlota);
     }
 
+    public List<Barco> getBarcos() {
+        return barcos;
+    }
+
     private void setBarcos(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         if (categoriasBarcoFlota.isEmpty())
             throw new IngresoInvalidoException(
                     "Flota inválida, no se puede crear una flota sin barcos");
         for (CategoriaBarco categoriaBarco : categoriasBarcoFlota) {
             Barco barco = new Barco(categoriaBarco);
-            barco.validar();
             this.barcos.add(barco);
         }
     }
@@ -31,7 +33,6 @@ public class Flota {
         validarCantidadBarcosXCategoria();
     }
 
-    // TODO Se podría mejorar la eficiencia, actualmente es O(N²)
     private void validarCantidadBarcosXCategoria() throws IngresoInvalidoException {
         List<CategoriaBarco> cb = getCategoriasDeFlota();
         for (CategoriaBarco categoria : cb) {
@@ -55,18 +56,16 @@ public class Flota {
 
     public List<CategoriaBarco> getCategoriasDeFlota() {
         List<CategoriaBarco> retorno = new ArrayList<>();
-        if (!Utilidad.contieneNulosOVacios(barcos)) {
-            for (Barco barco : barcos) {
-                CategoriaBarco cb = barco.getCategoriaBarco();
-                if (!retorno.contains(cb))
-                    retorno.add(cb);
-            }
+        for (Barco barco : barcos) {
+            CategoriaBarco cb = barco.getCategoriaBarco();
+            if (!retorno.contains(cb))
+                retorno.add(cb);
         }
         return retorno;
     }
 
     private void validarBarcos() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(barcos)) {
+        if (barcos == null || barcos.contains(null)) {
             throw new IngresoInvalidoException("Flota inválida, la lista de barcos es null o contiene nulls.");
         }
         for (Barco barco : barcos) {
@@ -74,8 +73,7 @@ public class Flota {
         }
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
-        validarBarcos();
+    public int calcularTamanioTotalFlota() {
         int retorno = 0;
         for (Barco barco : barcos) {
             retorno += barco.getTamanio();

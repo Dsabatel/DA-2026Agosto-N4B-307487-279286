@@ -18,8 +18,8 @@ public class Batalla {
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoEnPreparacion(this);
-        setJugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        setJugadorHumano(x, y, categoriasBarcoFlota);
+        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
+        jugadorHumano = new JugadorHumano(x, y, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
 
@@ -27,26 +27,16 @@ public class Batalla {
         return lugar;
     }
 
-    public int getAnchoOceano() throws IngresoInvalidoException {
+    public NombreEstadoBatalla getEstadoBatalla() {
+        return estadoBatalla.getNombre();
+    }
+
+    public int getAnchoOceano() {
         return jugadorMaquina.getAnchoOceano();
     }
 
-    public int getAltoOceano() throws IngresoInvalidoException {
+    public int getAltoOceano() {
         return jugadorMaquina.getAltoOceano();
-    }
-
-    private void setJugadorMaquina(CategoriaTactica categoriaTactica, int x, int y,
-            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        JugadorMaquina jm = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        jm.validar();
-        this.jugadorMaquina = jm;
-    }
-
-    private void setJugadorHumano(int x, int y, List<CategoriaBarco> categoriasBarcoFlota)
-            throws IngresoInvalidoException {
-        JugadorHumano jh = new JugadorHumano(x, y, categoriasBarcoFlota);
-        jh.validar();
-        this.jugadorHumano = jh;
     }
 
     public void validar() throws IngresoInvalidoException {
@@ -56,21 +46,21 @@ public class Batalla {
     }
 
     private void validarJugadorHumano() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(jugadorMaquina)) {
+        if (jugadorHumano == null) {
             throw new IngresoInvalidoException("Batalla inválida, jugador humano null");
         }
         jugadorHumano.validar();
     }
 
     private void validarJugadorMaquina() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(jugadorMaquina)) {
+        if (jugadorMaquina == null) {
             throw new IngresoInvalidoException("Batalla inválida, jugador máquina null");
         }
         jugadorMaquina.validar();
     }
 
     private void validarLugar() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(lugar)) {
+        if (lugar == null || lugar.isBlank()) {
             throw new IngresoInvalidoException("Batalla inválida, lugar es null, vacío o espacio en blanco");
         }
     }
@@ -100,38 +90,99 @@ public class Batalla {
         return true;
     }
 
-    public int calcularPartesSanasFlotaHumana() throws IngresoInvalidoException {
-        return jugadorHumano.calcularPartesSanasFlota();
+    public int calcularPartesSanasFlotaHumana() {
+        return jugadorHumano.calcularTamanioTotalFlota() - contarImpactos(true);
     }
 
-    public int calcularPartesSanasFlotaMaquina() throws IngresoInvalidoException {
-        return jugadorMaquina.calcularPartesSanasFlota();
+    public int calcularPartesSanasFlotaMaquina() {
+        return jugadorMaquina.calcularTamanioTotalFlota() - contarImpactos(false);
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+    public int calcularTamanioTotalFlota() {
         return jugadorMaquina.calcularTamanioTotalFlota();
     }
 
-    // ******************* Métodos relacionados con el estado *********************
-
-    public NombreEstadoBatalla getEstadoBatalla() {
-        return estadoBatalla.getNombre();
+    private int contarImpactos(boolean disparosHumanos) {
+        int impactos = 0;
+        for (Ronda ronda : rondas) {
+            Disparo disparo = disparosHumanos
+                    ? ronda.getDisparoHumano()
+                    : ronda.getDisparoMaquina();
+            if (disparo.esImpacto()) {
+                impactos++;
+            }
+        }
+        return impactos;
     }
+
+    public List<Celda> getCeldasConBarcosHumanos() {
+        return jugadorHumano.getCeldasDeOceanoConBarco();
+    }
+
+    public void librarBatalla() throws IngresoInvalidoException {
+        batallaEnCondicionParaIniciar();
+        enCombate();
+    }
+
+    private void batallaEnCondicionParaIniciar() throws IngresoInvalidoException {
+        if (quedanBarcosPorDesplegarHumano()) {
+            throw new IngresoInvalidoException("Debe posicionar todos sus barcos primero");
+        }
+        jugadorMaquina.desplegarFlota();
+        if (quedanBarcosPorDesplegarMaquina()) {
+            throw new IngresoInvalidoException("Error al posicionar los barcos de la máquina");
+        }
+    }
+
+    private boolean quedanBarcosPorDesplegarHumano() {
+        return jugadorHumano.quedanBarcosPorDesplegar();
+    }
+
+    private boolean quedanBarcosPorDesplegarMaquina() {
+        return jugadorMaquina.quedanBarcosPorDesplegar();
+    }
+
+    // ******************* Métodos relacionados con los estados
+    // *********************
 
     protected void cambiarEstado(EstadoBatalla estadoBatalla) {
         this.estadoBatalla = estadoBatalla;
     }
 
-    public void enCombate() throws IngresoInvalidoException {
+    private void enCombate() throws IngresoInvalidoException {
         estadoBatalla.enCombate();
     }
 
-    public void finalizarComoGanada() throws IngresoInvalidoException {
+    private void finalizarComoGanada() throws IngresoInvalidoException {
         estadoBatalla.finalizarComoGanada();
     }
 
-    public void finalizarComoPerdida() throws IngresoInvalidoException {
+    private void finalizarComoPerdida() throws IngresoInvalidoException {
         estadoBatalla.finalizarComoPerdida();
     }
 
+    public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
+        return estadoBatalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    protected List<Barco> ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() {
+        return jugadorHumano.getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
+    }
+
+    public Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException {
+        return estadoBatalla.getProximoBarcoParaDesplegar();
+    }
+
+    protected Barco ejecutarGetProximoBarcoParaDesplegar() {
+        return jugadorHumano.getProximoBarcoParaDesplegar();
+    }
+
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        return estadoBatalla.ubicarProximoBarcoHumano(y, x, orientacion);
+    }
+
+    protected Barco ejecutarUbicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        return jugadorHumano.ubicarProximoBarcoHumano(y, x, orientacion);
+    }
 }

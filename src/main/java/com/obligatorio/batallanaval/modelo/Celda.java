@@ -1,7 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Celda {
 
@@ -23,6 +22,14 @@ public class Celda {
         return y;
     }
 
+    Barco getBarco() {
+        return barco;
+    }
+
+    void setBarco(Barco barco) {
+        this.barco = barco;
+    }
+
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }
@@ -33,8 +40,8 @@ public class Celda {
         }
     }
 
-    public boolean tieneBarcoImpactado() {
-        return !Utilidad.contieneNulosOVacios(barco, disparo) && disparo.esImpacto();
+    public void vincularDisparo(Disparo disparo2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'vincularDisparo'");
     }
-
 }

@@ -20,7 +20,7 @@ public class CategoriaTactica {
     }
 
     private void validarNombre() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(nombre))
+        if (nombre == null || nombre.isBlank())
             throw new IngresoInvalidoException("Categoría de táctica inválida, nombre inválido.");
     }
 

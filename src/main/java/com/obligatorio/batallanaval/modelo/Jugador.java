@@ -1,32 +1,26 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public abstract class Jugador {
 
     private final double MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA = 0.25;
+    private final int INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC = 0;
     private Oceano oceano;
     private Flota flota;
 
     protected Jugador(int x, int y, List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        setOceano(x, y);
-        setFlota(categoriasBarcoFlota);
+        oceano = new Oceano(x, y);
+        flota = new Flota(categoriasBarcoFlota);
     }
 
-    private void setOceano(int x, int y) throws IngresoInvalidoException {
-        Oceano o = new Oceano(x, y);
-        o.validar();
-        this.oceano = o;
-    }
-
-    private void setFlota(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        Flota f = new Flota(categoriasBarcoFlota);
-        f.validar();
-        this.flota = f;
-    }
+    protected Oceano getOceano() {
+        return oceano;
+    };
 
     public void validar() throws IngresoInvalidoException {
         validarOceano();
@@ -39,35 +33,67 @@ public abstract class Jugador {
             throw new IngresoInvalidoException("Jugador inválido, la flota supera la capacidad tolerada por el oceáno");
     }
 
-    private double calcularDensidadDeOcupacion() throws IngresoInvalidoException {
+    private double calcularDensidadDeOcupacion() {
         return flota.calcularTamanioTotalFlota() / (double) oceano.calcularAreaOceano();
     }
 
     private void validarFlota() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(flota))
+        if (flota == null)
             throw new IngresoInvalidoException("Jugador inválido, flota es null");
         flota.validar();
     }
 
     private void validarOceano() throws IngresoInvalidoException {
-        if (Utilidad.contieneNulosOVacios(oceano))
+        if (oceano == null)
             throw new IngresoInvalidoException("Jugador inválido, oceano es null");
         oceano.validar();
     }
 
-    public int calcularTamanioTotalFlota() throws IngresoInvalidoException {
+    public int calcularTamanioTotalFlota() {
         return flota.calcularTamanioTotalFlota();
     }
 
-    public int calcularPartesSanasFlota() throws IngresoInvalidoException {
-        return flota.calcularTamanioTotalFlota() - oceano.calcularPartesImpactadas();
-    }
-
-    public int getAnchoOceano() throws IngresoInvalidoException {
+    public int getAnchoOceano() {
         return oceano.getAnchoOceano();
     }
 
-    public int getAltoOceano() throws IngresoInvalidoException {
+    public int getAltoOceano() {
         return oceano.getAltoOceano();
+    }
+
+    public List<Barco> getBarcosNoDesplegados() {
+        List<Barco> desplegados = oceano.getBarcosDesplegados();
+        List<Barco> barcosFlota = flota.getBarcos();
+        List<Barco> noDesplegados = new ArrayList<>();
+        for (Barco barco : barcosFlota) {
+            if (!desplegados.contains(barco)) {
+                noDesplegados.add(barco);
+            }
+        }
+        return noDesplegados;
+    }
+
+    public List<Barco> getBarcosNoDesplegadosOrdenadosPorTamanioDesc() {
+        List<Barco> noDesplegados = getBarcosNoDesplegados();
+        noDesplegados.sort(
+                Comparator.comparingInt(
+                        (Barco barco) -> barco.getCategoriaBarco().getTamanio()).reversed());
+        return noDesplegados;
+    }
+
+    public Barco getProximoBarcoParaDesplegar() {
+        List<Barco> barcos = getBarcosNoDesplegadosOrdenadosPorTamanioDesc();
+        if (barcos.isEmpty()) {
+            return null;
+        }
+        return barcos.get(INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC);
+    }
+
+    public List<Celda> getCeldasDeOceanoConBarco() {
+        return oceano.getCeldasConBarcos();
+    }
+
+    public boolean quedanBarcosPorDesplegar() {
+        return getProximoBarcoParaDesplegar() != null;
     }
 }

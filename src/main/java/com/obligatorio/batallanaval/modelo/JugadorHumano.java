@@ -10,4 +10,11 @@ public class JugadorHumano extends Jugador {
         super(x, y, categoriasBarcoFlota);
     }
 
+    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
+        Barco proximoBarcoParaDesplegar = getProximoBarcoParaDesplegar();
+        if (proximoBarcoParaDesplegar == null) {
+            throw new IngresoInvalidoException("No hay mas barcos para desplegar");
+        }
+        return getOceano().desplegarProximoBarco(proximoBarcoParaDesplegar, y, x, orientacion);
+    }
 }

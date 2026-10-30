@@ -9,10 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
-import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 @RestController
 @RequestMapping("/salaOperaciones")
@@ -25,13 +23,18 @@ public class PresentadorSalaOperaciones {
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar() throws IngresoInvalidoException {
-        return Commands.create(totalBatallasGanadas(), totalBatallasPerdidas(), exitoDeLaCampania(), batallas());
+    public Commands iniciar() {
+        return Commands.create(totalBatallasGanadas(),
+                totalBatallasPerdidas(),
+                exitoDeLaCampania(),
+                batallas(),
+                botonParaIniciarNuevaBatalla(),
+                botonParaAccederALaBatalla());
     }
 
-    private Command batallas() throws IngresoInvalidoException {
+    private Command batallas() {
         List<Batalla> batallas = fachada.getBatallas();
-        if (Utilidad.contieneNulosOVacios(batallas)) {
+        if (batallas == null || batallas.contains(null)) {
             return new Command("batallas", new ArrayList<>());
         }
         return new Command("batallas", BatallaSalaOperacionesDto.listaDtos(batallas));
@@ -47,5 +50,13 @@ public class PresentadorSalaOperaciones {
 
     private Command totalBatallasGanadas() {
         return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
+    }
+
+    private Command botonParaAccederALaBatalla() {
+        return new Command("botonParaAccederALaBatalla", "Entrar");
+    }
+
+    private Command botonParaIniciarNuevaBatalla() {
+        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
     }
 }
