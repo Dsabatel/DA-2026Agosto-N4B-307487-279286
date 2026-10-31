@@ -9,8 +9,8 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Oceano {
 
-    private final int MAXIMO_CELDAS = 12;
-    private final int MINIMO_CELDAS = 6;
+    public static final int MAXIMO_CELDAS = 12;
+    public static final int MINIMO_CELDAS = 6;
     private Celda[][] tablero;
 
     public Oceano(int x, int y) {

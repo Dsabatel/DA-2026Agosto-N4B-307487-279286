@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10283a" />
+    <title>Preparar una nueva batalla | Batalla Naval</title>
+    <link rel="stylesheet" href="/prepararBatalla.css" />
+    <link rel="stylesheet" href="/mensajeModal.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a
+        class="masthead__brand"
+        href="/salaDeOperaciones.html"
+        aria-label="Volver a la sala de operaciones"
+      >
+        <span class="masthead__icon" aria-hidden="true">⚓</span>
+        <span class="masthead__tagline">Supervisa. Planifica. Combate.</span>
+      </a>
+      <p class="masthead__motto">Cada batalla<br />nos acerca a la victoria</p>
+      <span class="masthead__ship" aria-hidden="true">🚢</span>
+    </header>
+
+    <main class="preparation">
+      <button id="volver-a-sala" class="back-link" type="button">
+        <span aria-hidden="true">‹</span>
+        <span id="texto-volver">Volver a la sala de operaciones</span>
+      </button>
+
+      <section class="page-heading" aria-labelledby="titulo">
+        <span class="page-heading__icon" aria-hidden="true">☸</span>
+        <div>
+          <h1 id="titulo">Preparar una nueva batalla</h1>
+          <p>Configura el escenario, tu flota y la táctica del oponente.</p>
+        </div>
+      </section>
+
+      <form id="configuracion-batalla" class="configuration" novalidate>
+        <section
+          class="configuration-card location-card"
+          aria-labelledby="lugar-titulo"
+        >
+          <div class="card-heading">
+            <span class="card-heading__icon" aria-hidden="true">🏞️</span>
+            <div>
+              <h2 id="lugar-titulo">Lugar del combate</h2>
+              <p>Cada batalla tiene su propia historia.</p>
+            </div>
+          </div>
+
+          <label for="lugar">Nombre del combate</label>
+          <input id="lugar" name="lugar" type="text" autocomplete="off" />
+
+          <label for="tactica">Táctica de juego del oponente</label>
+          <select id="tactica" name="tactica"></select>
+        </section>
+
+        <section
+          class="configuration-card ocean-card"
+          aria-labelledby="oceano-titulo"
+        >
+          <div class="card-heading">
+            <span class="card-heading__icon" aria-hidden="true">🌊</span>
+            <div>
+              <h2 id="oceano-titulo">Océano</h2>
+              <p>Define el tamaño del campo de batalla.</p>
+            </div>
+          </div>
+
+          <label for="ancho">Celdas horizontales (ancho)</label>
+          <input id="ancho" name="x" type="number" step="1" />
+          <small id="minimo-ancho"></small>
+
+          <label for="alto">Celdas verticales (alto)</label>
+          <input id="alto" name="y" type="number" step="1" />
+          <small id="minimo-alto"></small>
+        </section>
+
+        <section
+          class="configuration-card fleet-card"
+          aria-labelledby="flota-titulo"
+        >
+          <div class="card-heading">
+            <span class="card-heading__icon" aria-hidden="true">🚢</span>
+            <div>
+              <h2 id="flota-titulo">Flota</h2>
+              <p>Define la cantidad de barcos de cada tipo.</p>
+            </div>
+          </div>
+
+          <div class="fleet-table-wrap">
+            <table class="fleet-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de barco</th>
+                  <th scope="col">Tamaño<br />(celdas)</th>
+                  <th scope="col">
+                    Cantidad<br />(<span id="minimo-cantidad">0</span> -
+                    <span id="maximo-cantidad">6</span>)
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="categorias-barco"></tbody>
+            </table>
+          </div>
+
+          <p id="leyenda-accion" class="action-hint" aria-live="polite"></p>
+          <button id="continuar" class="action-button" type="button">
+            <span id="texto-continuar">Continuar</span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </section>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>“Grandes mares forjan grandes estrategias.”</p>
+      <span aria-hidden="true"></span>
+    </footer>
+
+    <script type="module">
+      import CommandDispatcher from "/CommandDispatcher.js";
+      import { mostrarMensajeModal } from "/mensajeModal.js";
+
+      const formulario = document.getElementById("configuracion-batalla");
+      const vista = CommandDispatcher.registerView("PrepararBatalla", {
+        urlInicio: "/nuevaBatalla/iniciar",
+        onException: (mensaje) => mostrarMensajeModal(mensaje),
+        onError: (status, texto) => {
+          mostrarMensajeModal(texto || `Error de comunicación (${status}).`);
+        },
+      });
+
+      vista.handler("titulo", (titulo) => {
+        document.getElementById("titulo").textContent = titulo;
+        document.title = `${titulo} | Batalla Naval`;
+      });
+
+      vista.handler("leyendaDeAccion", (texto) => {
+        document.getElementById("leyenda-accion").textContent = texto;
+      });
+
+      vista.handler("categoriasTactica", (tacticas) => {
+        const selector = document.getElementById("tactica");
+        selector.replaceChildren();
+
+        tacticas.forEach((tactica, indice) => {
+          const opcion = document.createElement("option");
+          opcion.value = String(indice);
+          opcion.textContent = tactica.nombre;
+          selector.append(opcion);
+        });
+      });
+
+      vista.handler("categoriasBarco", (categorias) => {
+        const cuerpo = document.getElementById("categorias-barco");
+        cuerpo.replaceChildren();
+
+        categorias.forEach((categoria, indice) => {
+          const fila = document.createElement("tr");
+          const tipo = document.createElement("th");
+          const icono = document.createElement("span");
+          icono.className = "fleet-table__ship";
+          icono.setAttribute("aria-hidden", "true");
+          icono.textContent = "🚢";
+
+          const nombre = document.createElement("span");
+          nombre.className = "fleet-table__name";
+          nombre.textContent = categoria.nombre;
+          tipo.scope = "row";
+          tipo.append(icono, nombre);
+
+          const tamanio = document.createElement("td");
+          tamanio.textContent = categoria.tamanio;
+
+          const cantidadCelda = document.createElement("td");
+          const nombreBarco = document.createElement("input");
+          nombreBarco.type = "hidden";
+          nombreBarco.name = `listaCantidades[${indice}].nombre`;
+          nombreBarco.value = categoria.nombre;
+
+          const cantidad = document.createElement("input");
+          cantidad.className = "fleet-table__quantity";
+          cantidad.type = "number";
+          cantidad.step = "1";
+          cantidad.name = `listaCantidades[${indice}].cantidad`;
+
+          cantidadCelda.append(nombreBarco, cantidad);
+          fila.append(tipo, tamanio, cantidadCelda);
+          cuerpo.append(fila);
+        });
+      });
+
+      vista.handler("minimoDeCeldas", (minimo) => {
+        ["ancho", "alto"].forEach((id) => {
+          document.getElementById(id).min = minimo;
+        });
+        document.getElementById("minimo-ancho").textContent =
+          `Mínimo: ${minimo}`;
+        document.getElementById("minimo-alto").textContent =
+          `Mínimo: ${minimo}`;
+      });
+
+      vista.handler("maximoDeCeldas", (maximo) => {
+        ["ancho", "alto"].forEach((id) => {
+          document.getElementById(id).max = maximo;
+        });
+      });
+
+      vista.handler("minimoDeBarcosPorCategoria", (minimo) => {
+        document.getElementById("minimo-cantidad").textContent = minimo;
+        formulario
+          .querySelectorAll(".fleet-table__quantity")
+          .forEach((cantidad) => {
+            cantidad.min = minimo;
+            cantidad.value = String(minimo);
+          });
+      });
+
+      vista.handler("maximoDeBarcosPorCategoria", (maximo) => {
+        document.getElementById("maximo-cantidad").textContent = maximo;
+        formulario
+          .querySelectorAll(".fleet-table__quantity")
+          .forEach((cantidad) => {
+            cantidad.max = maximo;
+          });
+      });
+
+      vista.handler("botonParaVolverASalaDeOperaciones", (texto) => {
+        document.getElementById("texto-volver").textContent = texto;
+      });
+
+      vista.handler("botonParaContiuarADesplegar", (texto) => {
+        document.getElementById("texto-continuar").textContent = texto;
+      });
+
+      vista.handler("lugarParaDesplegarFlota", (lugar) => {
+        const parametros = new URLSearchParams({ lugar });
+        window.location.assign(`/desplegarFlota.html?${parametros.toString()}`);
+      });
+
+      document.getElementById("volver-a-sala").addEventListener("click", () => {
+        window.location.assign("/salaDeOperaciones.html");
+      });
+
+      document.getElementById("continuar").addEventListener("click", () => {
+        const datos = Object.fromEntries(new FormData(formulario));
+        datos.x = datos.x;
+        datos.y = datos.y;
+
+        CommandDispatcher.submit("/nuevaBatalla/desplegarFlota", datos);
+      });
+
+      CommandDispatcher.startView(vista);
+    </script>
+  </body>
+</html>

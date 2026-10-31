@@ -1,6 +1,7 @@
 package com.obligatorio.batallanaval.modelo.sistema;
 
 import java.util.List;
+import java.util.Map;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
@@ -51,5 +52,18 @@ public class Fachada {
 
     public Batalla getBatalla(String lugar) {
         return sBatalla.getBatalla(lugar);
+    }
+
+    public List<CategoriaBarco> getCategoriasBarco() {
+        return sCatalogos.getCategoriasBarco();
+    }
+
+    public List<CategoriaTactica> getCategoriasTactica() {
+        return sCatalogos.getCategoriasTactica();
+    }
+
+    public List<CategoriaBarco> getCategoriasBarcoPorCantidad(Map<String, Integer> map)
+            throws IngresoInvalidoException {
+        return sCatalogos.getCategoriasBarcoPorCantidad(map);
     }
 }

@@ -20,8 +20,8 @@ import com.obligatorio.batallanaval.modelo.Celda;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
+import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
-import com.obligatorio.batallanaval.presentador.dtos.TextoDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
 
 class PresentadorDesplegarFlotaTest {
@@ -61,8 +61,8 @@ class PresentadorDesplegarFlotaTest {
 
         List<?> barcos = (List<?>) parametro(respuesta, "barcosDisponibles");
         assertEquals(2, barcos.size());
-        assertEquals("Portaaviones", ((TextoDto) barcos.get(0)).getTexto());
-        assertEquals("Destructor", ((TextoDto) barcos.get(1)).getTexto());
+        assertEquals("Portaaviones", ((CategoriaBarcoDto) barcos.get(0)).getNombre());
+        assertEquals("Destructor", ((CategoriaBarcoDto) barcos.get(1)).getNombre());
 
         InicializarDto inicializar = (InicializarDto) parametro(respuesta, "inicializar");
         assertEquals(6, inicializar.getNumeroCeldasVerticales());

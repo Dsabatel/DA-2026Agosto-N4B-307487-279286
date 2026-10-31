@@ -7,7 +7,8 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Flota {
 
-    private final int CANTIDAD_BARCOS_POR_CATEGORIA = 6;
+    public static final int MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA = 6;
+    public static final int MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA = 0;
     private List<Barco> barcos = new ArrayList<>();
 
     public Flota(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
@@ -37,9 +38,9 @@ public class Flota {
         List<CategoriaBarco> cb = getCategoriasDeFlota();
         for (CategoriaBarco categoria : cb) {
             int cantidad = contarBarcosDeCategoria(categoria);
-            if (cantidad > CANTIDAD_BARCOS_POR_CATEGORIA) {
+            if (cantidad > MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA) {
                 throw new IngresoInvalidoException("Flota inválida, no puede haber mas de "
-                        + CANTIDAD_BARCOS_POR_CATEGORIA + " barcos de la misma categoría");
+                        + MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA + " barcos de la misma categoría");
             }
         }
     }

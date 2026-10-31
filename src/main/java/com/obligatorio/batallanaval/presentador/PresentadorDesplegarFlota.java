@@ -15,8 +15,8 @@ import com.obligatorio.batallanaval.modelo.Celda;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
-import com.obligatorio.batallanaval.presentador.dtos.TextoDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
+import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 
 @RestController
@@ -24,11 +24,11 @@ import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 @RequestMapping("/desplegarFlota")
 public class PresentadorDesplegarFlota {
 
-    private final int POSICION_PREDETERMINADA = 0;
-    private final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/ubicarBarco";
-    private final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
-    private final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
-    private final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
+    private static final int POSICION_PREDETERMINADA_BARCO_SELECCIONADO = 0;
+    private static final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/ubicarBarco";
+    private static final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
+    private static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    private static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
     private Fachada fachada;
     private Batalla batalla;
 
@@ -126,15 +126,11 @@ public class PresentadorDesplegarFlota {
     }
 
     private Command barcosDisponibles() throws IngresoInvalidoException {
-        ArrayList<TextoDto> lista = new ArrayList<>();
         List<Barco> barcos = batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
         if (barcos == null || barcos.contains(null)) {
             return new Command("barcosDisponibles", new ArrayList<>());
         }
-        for (Barco barco : barcos) {
-            lista.add(new TextoDto(barco.getNombreCategoria()));
-        }
-        return new Command("barcosDisponibles", lista);
+        return new Command("barcosDisponibles", CategoriaBarcoDto.barcoAlistaDtos(barcos));
     }
 
     // --------------------- Métodos accesorios Command ------------------------
@@ -157,7 +153,7 @@ public class PresentadorDesplegarFlota {
                 lugarDeCombate(),
                 barcosDisponibles(),
                 orientacion(orientacion),
-                barcoSeleccionado(POSICION_PREDETERMINADA),
+                barcoSeleccionado(POSICION_PREDETERMINADA_BARCO_SELECCIONADO),
                 leyendaDeAccion(orientacion),
                 inicializarTablero(),
                 botonParaIniciarLaBatalla(),
