@@ -8,8 +8,8 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public abstract class Jugador {
 
-    private final double MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA = 0.25;
-    private final int INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC = 0;
+    private static final double MAXIMA_DENSIDAD_DE_OCUPACION_TOLERADA = 0.25;
+    private static final int INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC = 0;
     private Oceano oceano;
     private Flota flota;
 

@@ -32,6 +32,8 @@ public class PresentadorSalaOperaciones {
                 botonParaAccederALaBatalla());
     }
 
+    // ============================== Command ================================
+
     private Command batallas() {
         List<Batalla> batallas = fachada.getBatallas();
         if (batallas == null || batallas.contains(null)) {
