@@ -67,7 +67,7 @@ class PresentadorDesplegarFlotaTest {
         InicializarDto inicializar = (InicializarDto) parametro(respuesta, "inicializar");
         assertEquals(6, inicializar.getNumeroCeldasVerticales());
         assertEquals(8, inicializar.getNumeroCeldasHorizontales());
-        assertEquals("/ubicarBarco", inicializar.getEscuchadorOceanoPropio());
+        assertEquals("/clickEnAguasHumano", inicializar.getEscuchadorOceanoPropio());
         assertEquals("/clickEnAguasMaquina", inicializar.getEscuchadorOceanoEnemigo());
     }
 
@@ -95,7 +95,7 @@ class PresentadorDesplegarFlotaTest {
     void ubicarBarcoDelegaLaUbicacionYActualizaLosComandos()
             throws IngresoInvalidoException {
         presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
-        List<Celda> celdasOcupadas = List.of(new Celda(1, 2));
+        List<Celda> celdasOcupadas = new ArrayList<>(List.of(new Celda(1, 2)));
         when(batalla.getCeldasConBarcosHumanos()).thenReturn(celdasOcupadas);
         when(batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc())
                 .thenReturn(new ArrayList<>());

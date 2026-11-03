@@ -49,7 +49,7 @@ class PresentadorSalaOperacionesTest {
         List<?> batallas = (List<?>) parametro(respuesta, "batallas");
         BatallaSalaOperacionesDto batallaDto = (BatallaSalaOperacionesDto) batallas.get(0);
         assertAll(
-                () -> assertEquals(6, respuesta.getCommands().size()),
+                () -> assertEquals(7, respuesta.getCommands().size()),
                 () -> assertEquals(2, parametro(respuesta, "totalBatallasGanadas")),
                 () -> assertEquals(1, parametro(respuesta, "totalBatallasPerdidas")),
                 () -> assertEquals(66, parametro(respuesta, "exitoDeLaCampania")),

@@ -58,14 +58,14 @@ public class CazaAtaque extends Tactica {
     private boolean hayDosImpactosAlineados() {
         Celda primero = impactosPendientes.get(0);
         Celda segundo = impactosPendientes.get(1);
-        return primero.getX() == segundo.getX() || primero.getY() == segundo.getY();
+        return primero.getFila() == segundo.getFila() || primero.getColumna() == segundo.getColumna();
     }
 
     private Celda disparoEnLinea(Oceano oceano) throws IngresoInvalidoException {
         Celda primero = impactosPendientes.get(0);
         Celda segundo = impactosPendientes.get(1);
-        int df = Integer.signum(segundo.getX() - primero.getX());
-        int dc = Integer.signum(segundo.getY() - primero.getY());
+        int df = Integer.signum(segundo.getFila() - primero.getFila());
+        int dc = Integer.signum(segundo.getColumna() - primero.getColumna());
         for (Celda impacto : impactosPendientes) {
             Celda adelante = celdaSinDispararEn(oceano, impacto, df, dc);
             if (adelante != null) {
@@ -81,8 +81,8 @@ public class CazaAtaque extends Tactica {
 
     private Celda celdaSinDispararEn(Oceano oceano, Celda origen, int df, int dc)
             throws IngresoInvalidoException {
-        int fila = origen.getX() + df;
-        int columna = origen.getY() + dc;
+        int fila = origen.getFila() + df;
+        int columna = origen.getColumna() + dc;
         if (!oceano.estaDentro(fila, columna)) {
             return null;
         }

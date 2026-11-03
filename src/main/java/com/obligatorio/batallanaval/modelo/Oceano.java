@@ -13,13 +13,13 @@ public class Oceano {
     public static final int MINIMO_CELDAS = 6;
     private Celda[][] tablero;
 
-    public Oceano(int x, int y) {
-        setTablero(x, y);
+    public Oceano(int columnas, int filas) {
+        setTablero(columnas, filas);
     }
 
-    private void setTablero(int x, int y) {
-        if (x > 0 && y > 0) {
-            tablero = new Celda[y][x];
+    private void setTablero(int columnas, int filas) {
+        if (columnas > 0 && filas > 0) {
+            tablero = new Celda[filas][columnas];
             inicializarTablero();
         } else {
             tablero = null;
@@ -62,7 +62,7 @@ public class Oceano {
                 if (celda == null) {
                     throw new IngresoInvalidoException("Océano inválido, el tablero contiene celdas null");
                 }
-                if (celda.getX() != i || celda.getY() != j) {
+                if (celda.getFila() != i || celda.getColumna() != j) {
                     throw new IngresoInvalidoException(
                             "Océano inválido, las coordenadas de una celda no coinciden con su posición en el tablero");
                 }
@@ -95,16 +95,16 @@ public class Oceano {
         return barcosDesplegados;
     }
 
-    public Barco desplegarProximoBarco(Barco barco, int y, int x, Orientacion orientacion)
+    public Barco desplegarProximoBarco(Barco barco, int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
         validarBarcoParaDesplegar(barco);
         validarOrientacion(orientacion);
         int tamanio = barco.getTamanio();
         boolean horizontal = orientacion == Orientacion.HORIZONTAL;
-        validarPosicionDentroOceano(y, x, tamanio, horizontal);
-        validarSinSuperposicion(y, x, tamanio, horizontal);
-        validarSinAdyacencia(y, x, tamanio, horizontal);
-        ocuparCeldas(barco, y, x, tamanio, horizontal);
+        validarPosicionDentroOceano(fila, columna, tamanio, horizontal);
+        validarSinSuperposicion(fila, columna, tamanio, horizontal);
+        validarSinAdyacencia(fila, columna, tamanio, horizontal);
+        ocuparCeldas(barco, fila, columna, tamanio, horizontal);
         return barco;
     }
 
@@ -125,42 +125,42 @@ public class Oceano {
         }
     }
 
-    public boolean estaDentro(int y, int x) {
-        return y >= 0 && y < getAltoOceano() && x >= 0 && x < getAnchoOceano();
+    public boolean estaDentro(int fila, int columna) {
+        return fila >= 0 && fila < getAltoOceano() && columna >= 0 && columna < getAnchoOceano();
     }
 
-    private void validarCoordenadas(int y, int x) throws IngresoInvalidoException {
-        if (!estaDentro(y, x)) {
+    private void validarCoordenadas(int fila, int columna) throws IngresoInvalidoException {
+        if (!estaDentro(fila, columna)) {
             throw new IngresoInvalidoException(
                     "Coordenadas fuera de los límites del océano");
         }
     }
 
     private void validarPosicionDentroOceano(
-            int y,
-            int x,
+            int fila,
+            int columna,
             int tamanio,
             boolean horizontal) throws IngresoInvalidoException {
-        validarCoordenadas(y, x);
-        if (horizontal && tamanio > tablero[0].length - x) {
+        validarCoordenadas(fila, columna);
+        if (horizontal && tamanio > tablero[0].length - columna) {
             throw new IngresoInvalidoException(
                     "El barco no puede ubicarse fuera de los límites del océano, ancho insuficiente");
         }
-        if (!horizontal && tamanio > tablero.length - y) {
+        if (!horizontal && tamanio > tablero.length - fila) {
             throw new IngresoInvalidoException(
                     "El barco no puede ubicarse fuera de los límites del océano, alto insuficiente");
         }
     }
 
     private void validarSinSuperposicion(
-            int y,
-            int x,
+            int fila,
+            int columna,
             int tamanio,
             boolean horizontal) throws IngresoInvalidoException {
         for (int i = 0; i < tamanio; i++) {
-            int fila = horizontal ? y : y + i;
-            int columna = horizontal ? x + i : x;
-            if (tablero[fila][columna].getBarco() != null) {
+            int celdaFila = horizontal ? fila : fila + i;
+            int celdaColumna = horizontal ? columna + i : columna;
+            if (tablero[celdaFila][celdaColumna].getBarco() != null) {
                 throw new IngresoInvalidoException(
                         "El barco no puede superponerse con otro barco");
             }
@@ -168,19 +168,20 @@ public class Oceano {
     }
 
     private void validarSinAdyacencia(
-            int y,
-            int x,
+            int fila,
+            int columna,
             int tamanio,
             boolean horizontal) throws IngresoInvalidoException {
-        int ultimaFila = horizontal ? y : y + tamanio - 1;
-        int ultimaColumna = horizontal ? x + tamanio - 1 : x;
-        int primeraFilaARevisar = Math.max(0, y - 1);
+        int ultimaFila = horizontal ? fila : fila + tamanio - 1;
+        int ultimaColumna = horizontal ? columna + tamanio - 1 : columna;
+        int primeraFilaARevisar = Math.max(0, fila - 1);
         int ultimaFilaARevisar = Math.min(tablero.length - 1, ultimaFila + 1);
-        int primeraColumnaARevisar = Math.max(0, x - 1);
+        int primeraColumnaARevisar = Math.max(0, columna - 1);
         int ultimaColumnaARevisar = Math.min(tablero[0].length - 1, ultimaColumna + 1);
-        for (int fila = primeraFilaARevisar; fila <= ultimaFilaARevisar; fila++) {
-            for (int columna = primeraColumnaARevisar; columna <= ultimaColumnaARevisar; columna++) {
-                if (tablero[fila][columna].getBarco() != null) {
+        for (int filaRevisada = primeraFilaARevisar; filaRevisada <= ultimaFilaARevisar; filaRevisada++) {
+            for (int columnaRevisada = primeraColumnaARevisar; columnaRevisada <= ultimaColumnaARevisar;
+                    columnaRevisada++) {
+                if (tablero[filaRevisada][columnaRevisada].getBarco() != null) {
                     throw new IngresoInvalidoException(
                             "El barco no puede tocar otro barco, ni siquiera en diagonal");
                 }
@@ -190,14 +191,14 @@ public class Oceano {
 
     private void ocuparCeldas(
             Barco barco,
-            int y,
-            int x,
+            int fila,
+            int columna,
             int tamanio,
             boolean horizontal) {
         for (int i = 0; i < tamanio; i++) {
-            int fila = horizontal ? y : y + i;
-            int columna = horizontal ? x + i : x;
-            tablero[fila][columna].ubicarBarco(barco);
+            int celdaFila = horizontal ? fila : fila + i;
+            int celdaColumna = horizontal ? columna + i : columna;
+            tablero[celdaFila][celdaColumna].ubicarBarco(barco);
         }
     }
 
@@ -237,7 +238,7 @@ public class Oceano {
         for (PosicionBarco posicion : posiciones) {
             try {
                 desplegarProximoBarco(
-                        barco, posicion.y, posicion.x, posicion.orientacion);
+                        barco, posicion.fila, posicion.columna, posicion.orientacion);
             } catch (IngresoInvalidoException posicionInvalida) {
                 continue;
             }
@@ -252,15 +253,15 @@ public class Oceano {
     private List<PosicionBarco> generarPosiciones(Barco barco) {
         List<PosicionBarco> posiciones = new ArrayList<>();
         int tamanio = barco.getTamanio();
-        for (int y = 0; y < tablero.length; y++) {
-            for (int x = 0; x < tablero[0].length; x++) {
-                if (tamanio <= tablero[0].length - x) {
+        for (int fila = 0; fila < tablero.length; fila++) {
+            for (int columna = 0; columna < tablero[0].length; columna++) {
+                if (tamanio <= tablero[0].length - columna) {
                     posiciones.add(
-                            new PosicionBarco(y, x, Orientacion.HORIZONTAL));
+                            new PosicionBarco(fila, columna, Orientacion.HORIZONTAL));
                 }
-                if (tamanio > 1 && tamanio <= tablero.length - y) {
+                if (tamanio > 1 && tamanio <= tablero.length - fila) {
                     posiciones.add(
-                            new PosicionBarco(y, x, Orientacion.VERTICAL));
+                            new PosicionBarco(fila, columna, Orientacion.VERTICAL));
                 }
             }
         }
@@ -278,13 +279,13 @@ public class Oceano {
     }
 
     private static class PosicionBarco {
-        private final int y;
-        private final int x;
+        private final int fila;
+        private final int columna;
         private final Orientacion orientacion;
 
-        private PosicionBarco(int y, int x, Orientacion orientacion) {
-            this.y = y;
-            this.x = x;
+        private PosicionBarco(int fila, int columna, Orientacion orientacion) {
+            this.fila = fila;
+            this.columna = columna;
             this.orientacion = orientacion;
         }
     }
@@ -313,8 +314,8 @@ public class Oceano {
         return celdas;
     }
 
-    public Celda getCelda(int y, int x) throws IngresoInvalidoException {
-        validarCoordenadas(y, x);
-        return tablero[y][x];
+    public Celda getCelda(int fila, int columna) throws IngresoInvalidoException {
+        validarCoordenadas(fila, columna);
+        return tablero[fila][columna];
     }
 }

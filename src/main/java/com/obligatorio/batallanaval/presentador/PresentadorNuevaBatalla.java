@@ -58,8 +58,8 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
         Batalla nuevaBatalla = fachada.agregarBatalla(
                 datos.getLugar(),
                 categoriaTactica,
-                datos.getX(),
-                datos.getY(),
+                datos.getColumnas(),
+                datos.getFilas(),
                 categoriasBarco);
         return Commands.create(lugarDeCombate(nuevaBatalla));
     }
@@ -122,16 +122,16 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
 
     private void validarDatos(NuevaBatallaDto datos, List<CategoriaTactica> ct) throws IngresoInvalidoException {
         validarTactica(datos.getTactica(), ct);
-        validarDimensiones(datos.getX(), datos.getY());
+        validarDimensiones(datos.getColumnas(), datos.getFilas());
     }
 
-    private void validarDimensiones(Integer x, Integer y) throws IngresoInvalidoException {
-        if (x == null) {
+    private void validarDimensiones(Integer columnas, Integer filas) throws IngresoInvalidoException {
+        if (columnas == null) {
             throw new IngresoInvalidoException(
                     "Debe indicar la cantidad de celdas horizontales");
         }
 
-        if (y == null) {
+        if (filas == null) {
             throw new IngresoInvalidoException(
                     "Debe indicar la cantidad de celdas verticales");
         }

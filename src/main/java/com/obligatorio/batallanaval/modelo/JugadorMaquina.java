@@ -8,9 +8,9 @@ public class JugadorMaquina extends Jugador {
 
     private Tactica tactica;
 
-    public JugadorMaquina(CategoriaTactica categoriaTactica, int x, int y, List<CategoriaBarco> categoriasBarcoFlota)
-            throws IngresoInvalidoException {
-        super(x, y, categoriasBarcoFlota);
+    public JugadorMaquina(CategoriaTactica categoriaTactica, int columnas, int filas,
+            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+        super(columnas, filas, categoriasBarcoFlota);
         tactica = FabricaTactica.crearTactica(categoriaTactica);
     }
 

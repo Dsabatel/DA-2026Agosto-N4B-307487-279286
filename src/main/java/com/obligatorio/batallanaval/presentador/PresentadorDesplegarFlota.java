@@ -49,10 +49,10 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
     }
 
     @PostMapping("/clickEnAguasHumano")
-    public Commands ubicarBarco(@RequestParam int y, @RequestParam int x,
+    public Commands ubicarBarco(@RequestParam int fila, @RequestParam int columna,
             @RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
-        batalla.ubicarProximoBarcoHumano(y, x, orientacion);
+        batalla.ubicarProximoBarcoHumano(fila, columna, orientacion);
         Commands respuesta = Commands.create();
         agregarComandosConValorDto(respuesta, batalla.getCeldasConBarcosHumanos(), ICONO_BARCO, AGUAS_PROPIAS);
         respuesta.add(barcosDisponibles());

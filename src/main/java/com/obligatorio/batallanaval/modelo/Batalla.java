@@ -16,12 +16,12 @@ public class Batalla {
     private JugadorHumano jugadorHumano;
     private ReglaVictoria reglaVictoria;
 
-    public Batalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
+    public Batalla(String lugar, CategoriaTactica categoriaTactica, int columnas, int filas,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoEnPreparacion(this);
-        jugadorMaquina = new JugadorMaquina(categoriaTactica, x, y, categoriasBarcoFlota);
-        jugadorHumano = new JugadorHumano(x, y, categoriasBarcoFlota);
+        jugadorMaquina = new JugadorMaquina(categoriaTactica, columnas, filas, categoriasBarcoFlota);
+        jugadorHumano = new JugadorHumano(columnas, filas, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
 
@@ -161,8 +161,8 @@ public class Batalla {
         return bajas;
     }
 
-    private Celda getCeldaDeOceanoMaquina(int y, int x) throws IngresoInvalidoException {
-        return jugadorMaquina.getCeldaDeOceano(y, x);
+    private Celda getCeldaDeOceanoMaquina(int fila, int columna) throws IngresoInvalidoException {
+        return jugadorMaquina.getCeldaDeOceano(fila, columna);
     }
 
     private Ronda agregarRonda(Celda celdaMaquina) throws IngresoInvalidoException {
@@ -226,13 +226,14 @@ public class Batalla {
         return jugadorHumano.getProximoBarcoParaDesplegar();
     }
 
-    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
-        return estadoBatalla.ubicarProximoBarcoHumano(y, x, orientacion);
+    public Barco ubicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        return estadoBatalla.ubicarProximoBarcoHumano(fila, columna, orientacion);
     }
 
-    protected Barco ejecutarUbicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
+    protected Barco ejecutarUbicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
-        return jugadorHumano.ubicarProximoBarcoHumano(y, x, orientacion);
+        return jugadorHumano.ubicarProximoBarcoHumano(fila, columna, orientacion);
     }
 
     public void librarBatalla() throws IngresoInvalidoException {
@@ -252,12 +253,12 @@ public class Batalla {
         return jugadorMaquina.getCeldasDeOceanoConBarcoSano();
     }
 
-    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
-        estadoBatalla.gestionarRonda(y, x);
+    public void gestionarRonda(int fila, int columna) throws IngresoInvalidoException {
+        estadoBatalla.gestionarRonda(fila, columna);
     }
 
-    public void ejecutarGestionarRonda(int y, int x) throws IngresoInvalidoException {
-        Celda celdaMaquina = getCeldaDeOceanoMaquina(y, x);
+    public void ejecutarGestionarRonda(int fila, int columna) throws IngresoInvalidoException {
+        Celda celdaMaquina = getCeldaDeOceanoMaquina(fila, columna);
         Celda ultimaPosicionMaquina = getUltimaPosicionDisparadaMaquina();
         Ronda rondaNueva = agregarRonda(celdaMaquina);
         if (finalizarSiHayGanador()) {

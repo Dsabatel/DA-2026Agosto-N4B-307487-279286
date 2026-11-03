@@ -4,22 +4,22 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class Celda {
 
-    private int x;
-    private int y;
+    private int fila;
+    private int columna;
     private Barco barco;
     private Disparo disparo;
 
-    public Celda(int x, int y) {
-        this.x = x;
-        this.y = y;
+    public Celda(int fila, int columna) {
+        this.fila = fila;
+        this.columna = columna;
     }
 
-    public int getX() {
-        return x;
+    public int getFila() {
+        return fila;
     }
 
-    public int getY() {
-        return y;
+    public int getColumna() {
+        return columna;
     }
 
     Barco getBarco() {
@@ -43,12 +43,12 @@ public class Celda {
     }
 
     public void validar() throws IngresoInvalidoException {
-        validarXY();
+        validarFilaColumna();
     }
 
-    private void validarXY() throws IngresoInvalidoException {
-        if (x < 0 || y < 0) {
-            throw new IngresoInvalidoException("Celda inválida, x e y no pueden ser menores a 0");
+    private void validarFilaColumna() throws IngresoInvalidoException {
+        if (fila < 0 || columna < 0) {
+            throw new IngresoInvalidoException("Celda inválida, fila y columna no pueden ser menores a 0");
         }
     }
 

@@ -55,7 +55,7 @@ public abstract class PresentadorBase {
             throw new IngresoInvalidoException("Error al poblar los oceanos");
         }
         for (Celda celda : celdas) {
-            ValorDto valor = new ValorDto(celda.getX(), celda.getY(), icono);
+            ValorDto valor = new ValorDto(celda.getFila(), celda.getColumna(), icono);
             comandos.add(new Command(comando, valor));
         }
     }

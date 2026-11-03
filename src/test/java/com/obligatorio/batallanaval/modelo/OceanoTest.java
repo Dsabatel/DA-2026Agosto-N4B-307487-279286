@@ -175,8 +175,8 @@ class OceanoTest {
             for (int j = i + 1; j < celdasConBarcos.size(); j++) {
                 Celda segunda = celdasConBarcos.get(j);
                 if (primera.getBarco() != segunda.getBarco()) {
-                    int diferenciaFilas = Math.abs(primera.getX() - segunda.getX());
-                    int diferenciaColumnas = Math.abs(primera.getY() - segunda.getY());
+                    int diferenciaFilas = Math.abs(primera.getFila() - segunda.getFila());
+                    int diferenciaColumnas = Math.abs(primera.getColumna() - segunda.getColumna());
                     assertTrue(diferenciaFilas > 1 || diferenciaColumnas > 1,
                             "Dos barcos distintos no deben ocupar celdas adyacentes");
                 }

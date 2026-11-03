@@ -13,8 +13,9 @@ public abstract class Jugador {
     private Oceano oceano;
     private Flota flota;
 
-    protected Jugador(int x, int y, List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        oceano = new Oceano(x, y);
+    protected Jugador(int columnas, int filas, List<CategoriaBarco> categoriasBarcoFlota)
+            throws IngresoInvalidoException {
+        oceano = new Oceano(columnas, filas);
         flota = new Flota(categoriasBarcoFlota);
     }
 
@@ -113,7 +114,7 @@ public abstract class Jugador {
         return oceano.getCeldasConAgua();
     }
 
-    public Celda getCeldaDeOceano(int y, int x) throws IngresoInvalidoException {
-        return oceano.getCelda(y, x);
+    public Celda getCeldaDeOceano(int fila, int columna) throws IngresoInvalidoException {
+        return oceano.getCelda(fila, columna);
     }
 }

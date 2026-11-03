@@ -49,9 +49,9 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     }
 
     @PostMapping("/clickEnAguasMaquina")
-    public Commands disparar(@RequestParam int y, @RequestParam int x)
+    public Commands disparar(@RequestParam int fila, @RequestParam int columna)
             throws IngresoInvalidoException {
-        batalla.gestionarRonda(y, x);
+        batalla.gestionarRonda(fila, columna);
         Commands respuesta = Commands.create(ronda(), estadoBatalla());
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);

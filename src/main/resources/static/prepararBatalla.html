@@ -69,11 +69,11 @@
           </div>
 
           <label for="ancho">Celdas horizontales (ancho)</label>
-          <input id="ancho" name="x" type="number" step="1" />
+          <input id="ancho" name="columnas" type="number" step="1" />
           <small id="minimo-ancho"></small>
 
           <label for="alto">Celdas verticales (alto)</label>
-          <input id="alto" name="y" type="number" step="1" />
+          <input id="alto" name="filas" type="number" step="1" />
           <small id="minimo-alto"></small>
         </section>
 
@@ -246,8 +246,6 @@
 
       document.getElementById("continuar").addEventListener("click", () => {
         const datos = Object.fromEntries(new FormData(formulario));
-        datos.x = datos.x;
-        datos.y = datos.y;
 
         CommandDispatcher.submit("/nuevaBatalla/desplegarFlota", datos);
       });

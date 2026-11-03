@@ -10,8 +10,8 @@ public class Secuencial extends Tactica {
         if (ultimaPosicion == null) {
             return oceanoObjetivo.getCelda(0, 0);
         }
-        int fila = ultimaPosicion.getX();
-        int columna = ultimaPosicion.getY() + 1;
+        int fila = ultimaPosicion.getFila();
+        int columna = ultimaPosicion.getColumna() + 1;
         if (columna == oceanoObjetivo.getAnchoOceano()) {
             columna = 0;
             fila++;

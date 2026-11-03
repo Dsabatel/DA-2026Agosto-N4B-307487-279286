@@ -33,7 +33,7 @@ public abstract class EstadoBatalla {
 
     public abstract Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException;
 
-    public abstract Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
+    public abstract Barco ubicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException;
 
     public abstract void librarBatalla() throws IngresoInvalidoException;
@@ -42,5 +42,5 @@ public abstract class EstadoBatalla {
         return new ArrayList<>();
     }
 
-    public abstract void gestionarRonda(int y, int x) throws IngresoInvalidoException;
+    public abstract void gestionarRonda(int fila, int columna) throws IngresoInvalidoException;
 }

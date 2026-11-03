@@ -100,8 +100,8 @@ class PresentadorNuevaBatallaTest {
                 MockMvcRequestBuilders.post("/nuevaBatalla/desplegarFlota")
                         .param("lugar", LUGAR)
                         .param("tactica", "0")
-                        .param("x", "8")
-                        .param("y", "8")
+                        .param("columnas", "8")
+                        .param("filas", "8")
                         .param("listaCantidades[0].nombre", "Destructor")
                         .param("listaCantidades[0].cantidad", "1")
                         .param("listaCantidades[1].nombre", "Destructor")
@@ -112,7 +112,7 @@ class PresentadorNuevaBatallaTest {
 
         verify(fachada).getCategoriasBarcoPorCantidad(Map.of("Destructor", 3));
         verify(fachada).agregarBatalla(LUGAR, tactica, 8, 8, List.of(destructor));
-        assertTrue(respuesta.contains("lugarParaDesplegarFlota"));
+        assertTrue(respuesta.contains("lugarDeCombate"));
         assertTrue(respuesta.contains(LUGAR));
     }
 
@@ -149,8 +149,8 @@ class PresentadorNuevaBatallaTest {
         NuevaBatallaDto datos = new NuevaBatallaDto();
         datos.setLugar(LUGAR);
         datos.setTactica(tactica);
-        datos.setX(8);
-        datos.setY(8);
+        datos.setColumnas(8);
+        datos.setFilas(8);
         datos.setListaCantidades(List.of(new BarcoCantidadesDto("Destructor", 1)));
         return datos;
     }
