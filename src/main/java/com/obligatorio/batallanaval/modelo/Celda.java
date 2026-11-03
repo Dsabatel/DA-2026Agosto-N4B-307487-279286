@@ -26,10 +26,6 @@ public class Celda {
         return barco;
     }
 
-    void setBarco(Barco barco) {
-        this.barco = barco;
-    }
-
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }
@@ -40,8 +36,35 @@ public class Celda {
         }
     }
 
-    public void vincularDisparo(Disparo disparo2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'vincularDisparo'");
+    void ubicarBarco(Barco barco) {
+        this.barco = barco;
+        barco.agregarCelda(this);
+    }
+
+    void quitarBarco() {
+        if (barco != null) {
+            barco.quitarCelda(this);
+            barco = null;
+        }
+    }
+
+    public boolean tieneBarco() {
+        return barco != null;
+    }
+
+    public boolean fueDisparada() {
+        return disparo != null;
+    }
+
+    public boolean esAgua() {
+        return fueDisparada() && !tieneBarco();
+    }
+
+    public boolean esImpacto() {
+        return fueDisparada() && tieneBarco();
+    }
+
+    public boolean esBarcoSano() {
+        return !fueDisparada() && tieneBarco();
     }
 }

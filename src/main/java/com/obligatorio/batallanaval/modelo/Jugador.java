@@ -96,4 +96,20 @@ public abstract class Jugador {
     public boolean quedanBarcosPorDesplegar() {
         return getProximoBarcoParaDesplegar() != null;
     }
+
+    public int calcularPartesSanasFlota() {
+        return flota.calcularPartesSanas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConImpacto() {
+        return flota.getCeldasImpactadas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConBarcoSano() {
+        return flota.getCeldasSanas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConAgua() {
+        return oceano.getCeldasConAgua();
+    }
 }

@@ -14,7 +14,7 @@ import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 
 @RestController
 @RequestMapping("/salaOperaciones")
-public class PresentadorSalaOperaciones {
+public class PresentadorSalaOperaciones extends PresentadorBase {
 
     private Fachada fachada;
 
@@ -28,8 +28,9 @@ public class PresentadorSalaOperaciones {
                 totalBatallasPerdidas(),
                 exitoDeLaCampania(),
                 batallas(),
-                botonParaIniciarNuevaBatalla(),
-                botonParaAccederALaBatalla());
+                boton("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla"),
+                boton("botonParaAccederALaBatalla", "Entrar"),
+                titulo("Sala de operaciones"));
     }
 
     // ============================== Command ================================
@@ -52,13 +53,5 @@ public class PresentadorSalaOperaciones {
 
     private Command totalBatallasGanadas() {
         return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
-    }
-
-    private Command botonParaAccederALaBatalla() {
-        return new Command("botonParaAccederALaBatalla", "Entrar");
-    }
-
-    private Command botonParaIniciarNuevaBatalla() {
-        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
     }
 }

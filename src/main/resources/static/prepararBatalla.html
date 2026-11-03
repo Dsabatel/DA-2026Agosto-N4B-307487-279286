@@ -235,7 +235,7 @@
         document.getElementById("texto-continuar").textContent = texto;
       });
 
-      vista.handler("lugarParaDesplegarFlota", (lugar) => {
+      vista.handler("lugarDeCombate", (lugar) => {
         const parametros = new URLSearchParams({ lugar });
         window.location.assign(`/desplegarFlota.html?${parametros.toString()}`);
       });

@@ -1,0 +1,58 @@
+package com.obligatorio.batallanaval.presentador;
+
+import java.util.List;
+
+import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.Celda;
+import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
+import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
+
+public abstract class PresentadorBase {
+    protected static final String AGUAS_PROPIAS = "mostrarAguasPropias";
+    protected static final String AGUAS_ENEMIGAS = "mostrarAguasEnemigas";
+    protected static final String ICONO_AGUA = "agua";
+    protected static final String ICONO_IMPACTO = "impacto";
+    protected static final String ICONO_BARCO = "barco";
+    protected static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    protected static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
+    private static final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
+    private static final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
+
+    protected Command redirigir(String urlDestino) {
+        return new Command("redirigir", urlDestino);
+    }
+
+    protected Commands volverASalaOperaciones() {
+        return Commands.create(redirigir(URL_SALA_OPERACIONES));
+    }
+
+    protected Command inicializarTablero(Batalla batalla) {
+        return new Command("inicializar",
+                new InicializarDto(batalla.getAltoOceano(), batalla.getAnchoOceano(), ENDPOINT_ESCUCHADOR_AGUAS_HUMANO,
+                        ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA));
+    }
+
+    protected Command boton(String id, String leyenda) {
+        return new Command(id, leyenda);
+    }
+
+    protected Command titulo(String texto) {
+        return new Command("titulo", texto);
+    }
+
+    protected Command leyendaDeAccion(String texto) {
+        return new Command("leyendaDeAccion", texto);
+    }
+
+    protected Command lugarDeCombate(Batalla batalla) {
+        return new Command("lugarDeCombate", batalla.getLugar());
+    }
+
+    protected void agregarComandosConValorDto(Commands comandos, List<Celda> celdas, String icono,
+            String comando) {
+        for (Celda celda : celdas) {
+            ValorDto valor = new ValorDto(celda.getX(), celda.getY(), icono);
+            comandos.add(new Command(comando, valor));
+        }
+    }
+}

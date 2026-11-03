@@ -23,7 +23,7 @@ import com.obligatorio.batallanaval.presentador.dtos.NuevaBatallaDto;
 
 @RestController
 @RequestMapping("/nuevaBatalla")
-public class PresentadorNuevaBatalla {
+public class PresentadorNuevaBatalla extends PresentadorBase {
 
     private Fachada fachada;
 
@@ -35,14 +35,15 @@ public class PresentadorNuevaBatalla {
     public Commands iniciar() {
         return Commands.create(categoriasTactica(),
                 categoriasBarco(),
-                titulo(),
+                titulo("Preparar una nueva batalla"),
                 leyendaDeAccion(),
                 maximoDeCeldas(),
                 minimoDeCeldas(),
                 maximoDeBarcosPorCategoria(),
                 minimoDeBarcosPorCategoria(),
-                botonParaVolverASalaDeOperaciones(),
-                botonParaContiuarADesplegar());
+                boton("botonParaVolverASalaDeOperaciones",
+                        "Volver a la sala de operaciones"),
+                boton("botonParaContiuarADesplegar", "Continuar"));
     }
 
     @PostMapping("/desplegarFlota")
@@ -60,14 +61,10 @@ public class PresentadorNuevaBatalla {
                 datos.getX(),
                 datos.getY(),
                 categoriasBarco);
-        return Commands.create(lugarParaDesplegarFlota(nuevaBatalla.getLugar()));
+        return Commands.create(lugarDeCombate(nuevaBatalla));
     }
 
     // ============================== Command ================================
-
-    private Command lugarParaDesplegarFlota(String lugar) {
-        return new Command("lugarParaDesplegarFlota", lugar);
-    }
 
     private Command minimoDeBarcosPorCategoria() {
         return new Command("minimoDeBarcosPorCategoria", Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA);
@@ -75,14 +72,6 @@ public class PresentadorNuevaBatalla {
 
     private Command maximoDeBarcosPorCategoria() {
         return new Command("maximoDeBarcosPorCategoria", Flota.MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA);
-    }
-
-    private Command botonParaContiuarADesplegar() {
-        return new Command("botonParaContiuarADesplegar", "Continuar");
-    }
-
-    private Command botonParaVolverASalaDeOperaciones() {
-        return new Command("botonParaVolverASalaDeOperaciones", "Volver a la sala de operaciones");
     }
 
     private Command minimoDeCeldas() {
@@ -94,12 +83,8 @@ public class PresentadorNuevaBatalla {
     }
 
     private Command leyendaDeAccion() {
-        return new Command("leyendaDeAccion", "Ingrese una cantidad entre " + Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA
+        return leyendaDeAccion("Ingrese una cantidad entre " + Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA
                 + " y " + Flota.MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA + " para cada tipo de barco");
-    }
-
-    private Command titulo() {
-        return new Command("titulo", "Preparar una nueva batalla");
     }
 
     private Command categoriasBarco() {

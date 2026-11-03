@@ -1,5 +1,6 @@
 package com.obligatorio.batallanaval.modelo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -34,4 +35,10 @@ public abstract class EstadoBatalla {
 
     public abstract Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion)
             throws IngresoInvalidoException;
+
+    public abstract void librarBatalla() throws IngresoInvalidoException;
+
+    public List<Celda> getCeldasMaquinaReveladas() {
+        return new ArrayList<>();
+    }
 }

@@ -82,4 +82,28 @@ public class Flota {
         return retorno;
     }
 
+    public int calcularPartesSanas() {
+        int sanas = 0;
+        for (Barco barco : barcos) {
+            sanas += barco.getPartesSanas();
+        }
+        return sanas;
+    }
+
+    public List<Celda> getCeldasImpactadas() {
+        List<Celda> celdas = new ArrayList<>();
+        for (Barco barco : barcos) {
+            celdas.addAll(barco.getCeldasImpactadas());
+        }
+        return celdas;
+    }
+
+    public List<Celda> getCeldasSanas() {
+        List<Celda> celdas = new ArrayList<>();
+        for (Barco barco : barcos) {
+            celdas.addAll(barco.getCeldasSanas());
+        }
+        return celdas;
+    }
+
 }

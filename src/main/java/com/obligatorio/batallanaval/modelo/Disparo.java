@@ -1,11 +1,21 @@
 package com.obligatorio.batallanaval.modelo;
 
 public class Disparo {
+
     private Celda celda;
 
-    public boolean esImpacto() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'esImpacto'");
+    private Barco barcoHundido;// TODO boolean
+
+    void setBarcoHundido(Barco barco) {
+        this.barcoHundido = barco;
+    }
+
+    public boolean hundioBarco() {
+        return barcoHundido != null;
+    }
+
+    public Barco getBarcoHundido() {
+        return barcoHundido;
     }
 
 }

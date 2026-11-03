@@ -7,6 +7,8 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Batalla {
+
+    private static final int RONDA_INICIAL = 1;
     private String lugar;
     private List<Ronda> rondas = new ArrayList<>();
     private EstadoBatalla estadoBatalla;
@@ -91,37 +93,19 @@ public class Batalla {
     }
 
     public int calcularPartesSanasFlotaHumana() {
-        return jugadorHumano.calcularTamanioTotalFlota() - contarImpactos(true);
+        return jugadorHumano.calcularPartesSanasFlota();
     }
 
     public int calcularPartesSanasFlotaMaquina() {
-        return jugadorMaquina.calcularTamanioTotalFlota() - contarImpactos(false);
+        return jugadorMaquina.calcularPartesSanasFlota();
     }
 
     public int calcularTamanioTotalFlota() {
         return jugadorMaquina.calcularTamanioTotalFlota();
     }
 
-    private int contarImpactos(boolean disparosHumanos) {
-        int impactos = 0;
-        for (Ronda ronda : rondas) {
-            Disparo disparo = disparosHumanos
-                    ? ronda.getDisparoHumano()
-                    : ronda.getDisparoMaquina();
-            if (disparo.esImpacto()) {
-                impactos++;
-            }
-        }
-        return impactos;
-    }
-
     public List<Celda> getCeldasConBarcosHumanos() {
         return jugadorHumano.getCeldasDeOceanoConBarco();
-    }
-
-    public void librarBatalla() throws IngresoInvalidoException {
-        batallaEnCondicionParaIniciar();
-        enCombate();
     }
 
     private void batallaEnCondicionParaIniciar() throws IngresoInvalidoException {
@@ -140,6 +124,45 @@ public class Batalla {
 
     private boolean quedanBarcosPorDesplegarMaquina() {
         return jugadorMaquina.quedanBarcosPorDesplegar();
+    }
+
+    public int ronda() {
+        return rondas.size() + RONDA_INICIAL;
+    }
+
+    public List<Celda> getCeldasConImpactoAguaMaquina() {
+        return jugadorMaquina.getCeldasDeOceanoConAgua();
+    }
+
+    public List<Celda> getCeldasConImpactoBarcoMaquina() {
+        return jugadorMaquina.getCeldasDeOceanoConImpacto();
+    }
+
+    public List<Celda> getCeldasConImpactoAguaHumano() {
+        return jugadorHumano.getCeldasDeOceanoConAgua();
+    }
+
+    public List<Celda> getCeldasConImpactoBarcoHumano() {
+        return jugadorHumano.getCeldasDeOceanoConImpacto();
+    }
+
+    public List<Celda> getCeldasConPartesSanasBarcoHumano() {
+        return jugadorHumano.getCeldasDeOceanoConBarcoSano();
+    }
+
+    public List<Integer> getBajasMaquina() {
+        List<Integer> bajas = new ArrayList<>();
+        for (Ronda ronda : rondas) {
+            Barco hundido = ronda.getBarcoHundidoPorHumano();// TODO cambiar para usar un boolean
+            if (hundido != null) {
+                bajas.add(hundido.getTamanio());
+            }
+        }
+        return bajas;
+    }
+
+    private void agregarRonda(Ronda ronda) {
+        rondas.add(ronda);
     }
 
     // ******************* Métodos relacionados con los estados
@@ -185,4 +208,22 @@ public class Batalla {
             throws IngresoInvalidoException {
         return jugadorHumano.ubicarProximoBarcoHumano(y, x, orientacion);
     }
+
+    public void librarBatalla() throws IngresoInvalidoException {
+        estadoBatalla.librarBatalla();
+    }
+
+    protected void ejecutarLibrarBatalla() throws IngresoInvalidoException {
+        batallaEnCondicionParaIniciar();
+        enCombate();
+    }
+
+    public List<Celda> getCeldasMaquinaReveladas() {
+        return estadoBatalla.getCeldasMaquinaReveladas();
+    }
+
+    protected List<Celda> ejecutarGetCeldasMaquinaReveladas() {
+        return jugadorMaquina.getCeldasDeOceanoConBarcoSano();
+    }
+
 }

@@ -40,4 +40,8 @@ public class EstadoEnCombate extends EstadoBatalla {
         throw new IngresoInvalidoException("Batalla en combate, no se puede ubicar el barco en el oceano");
     }
 
+    @Override
+    public void librarBatalla() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla ya está en combate");
+    }
 }

@@ -2,25 +2,67 @@ package com.obligatorio.batallanaval.presentador;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
 
-import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 @RestController
 @SessionScope
 @RequestMapping("/librarBatalla")
-public class PresentadorLibrarBatalla {
+public class PresentadorLibrarBatalla extends PresentadorBase {
 
     private Fachada fachada;
+    private Batalla batalla;
 
     public PresentadorLibrarBatalla(Fachada fachada) {
         this.fachada = fachada;
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("HOLA");
+    public Commands iniciar(@RequestParam String lugar) {
+        batalla = fachada.getBatalla(lugar);
+        if (batalla == null) {
+            return volverASalaOperaciones();
+        }
+        Commands respuesta = Commands.create(titulo(batalla.getLugar()),
+                ronda(),
+                estadoBatalla(),
+                bajasEnemigas(),
+                boton("botonParaVolverASalaDeOperaciones",
+                        "Volver a la sala de operaciones"),
+                inicializarTablero(batalla));
+        poblarOceanoHumano(respuesta);
+        poblarOceanoMaquina(respuesta);
+        return respuesta;
     }
+
+    private Command bajasEnemigas() {
+        return new Command("bajasEnemigas", batalla.getBajasMaquina());
+    }
+
+    private Command estadoBatalla() {
+        return new Command("estadoBatalla", batalla.getEstadoBatalla().name());
+    }
+
+    private Command ronda() {
+        return new Command("ronda", batalla.ronda());
+    }
+
+    // --------------------- Métodos accesorios Command ------------------------
+
+    private void poblarOceanoMaquina(Commands respuesta) {
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoAguaMaquina(), ICONO_AGUA, AGUAS_ENEMIGAS);
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoBarcoMaquina(), ICONO_IMPACTO, AGUAS_ENEMIGAS);
+        agregarComandosConValorDto(respuesta, batalla.getCeldasMaquinaReveladas(), ICONO_BARCO, AGUAS_ENEMIGAS);
+    }
+
+    private void poblarOceanoHumano(Commands respuesta) {
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoAguaHumano(), ICONO_AGUA, AGUAS_PROPIAS);
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoBarcoHumano(), ICONO_IMPACTO, AGUAS_PROPIAS);
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConPartesSanasBarcoHumano(), ICONO_BARCO, AGUAS_PROPIAS);
+    }
+
 }

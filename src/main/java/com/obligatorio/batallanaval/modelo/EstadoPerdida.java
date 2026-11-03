@@ -39,4 +39,9 @@ public class EstadoPerdida extends EstadoBatalla {
     public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Batalla perdida, no se puede ubicar el barco en el oceano");
     }
+
+    @Override
+    public void librarBatalla() throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("La batalla ya finalizó");
+    }
 }

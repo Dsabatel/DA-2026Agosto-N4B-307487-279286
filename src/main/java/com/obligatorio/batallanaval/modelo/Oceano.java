@@ -189,7 +189,7 @@ public class Oceano {
         for (int i = 0; i < tamanio; i++) {
             int fila = horizontal ? y : y + i;
             int columna = horizontal ? x + i : x;
-            tablero[fila][columna].setBarco(barco);
+            tablero[fila][columna].ubicarBarco(barco);
         }
     }
 
@@ -263,7 +263,7 @@ public class Oceano {
         for (Celda[] fila : tablero) {
             for (Celda celda : fila) {
                 if (celda.getBarco() == barco) {
-                    celda.setBarco(null);
+                    celda.quitarBarco();
                 }
             }
         }
@@ -279,5 +279,17 @@ public class Oceano {
             this.x = x;
             this.orientacion = orientacion;
         }
+    }
+
+    public List<Celda> getCeldasConAgua() {
+        List<Celda> celdas = new ArrayList<>();
+        for (Celda[] fila : tablero) {
+            for (Celda celda : fila) {
+                if (celda.esAgua()) {
+                    celdas.add(celda);
+                }
+            }
+        }
+        return celdas;
     }
 }
