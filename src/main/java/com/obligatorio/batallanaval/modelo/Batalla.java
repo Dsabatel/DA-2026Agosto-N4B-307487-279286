@@ -153,7 +153,7 @@ public class Batalla {
     public List<Integer> getBajasMaquina() {
         List<Integer> bajas = new ArrayList<>();
         for (Ronda ronda : rondas) {
-            Barco hundido = ronda.getBarcoHundidoPorHumano();// TODO cambiar para usar un boolean
+            Barco hundido = ronda.getBarcoHundidoPorHumano();// TODO comprobar si esta bien
             if (hundido != null) {
                 bajas.add(hundido.getTamanio());
             }
@@ -161,8 +161,34 @@ public class Batalla {
         return bajas;
     }
 
-    private void agregarRonda(Ronda ronda) {
-        rondas.add(ronda);
+    private Celda getCeldaDeOceanoMaquina(int y, int x) throws IngresoInvalidoException {
+        return jugadorMaquina.getCeldaDeOceano(y, x);
+    }
+
+    private Ronda agregarRonda(Celda celdaMaquina) throws IngresoInvalidoException {
+        Ronda rondaNueva = new Ronda(celdaMaquina);
+        rondaNueva.validar();
+        rondas.add(rondaNueva);
+        return rondaNueva;
+    }
+
+    private boolean finalizarSiHayGanador() throws IngresoInvalidoException {
+        NombreEstadoBatalla resultado = reglaVictoria.determinarEstado(
+                calcularPartesSanasFlotaHumana(),
+                calcularPartesSanasFlotaMaquina());
+        if (resultado == NombreEstadoBatalla.GANADA) {
+            finalizarComoGanada();
+        } else if (resultado == NombreEstadoBatalla.PERDIDA) {
+            finalizarComoPerdida();
+        }
+        return resultado != NombreEstadoBatalla.COMBATE;
+    }
+
+    private Celda getUltimaPosicionDisparadaMaquina() {
+        if (rondas.isEmpty()) {
+            return null;
+        }
+        return rondas.getLast().getPosicionDisparadaPorMaquina();
     }
 
     // ******************* Métodos relacionados con los estados
@@ -226,4 +252,17 @@ public class Batalla {
         return jugadorMaquina.getCeldasDeOceanoConBarcoSano();
     }
 
+    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
+        estadoBatalla.gestionarRonda(y, x);
+    }
+
+    public void ejecutarGestionarRonda(int y, int x) throws IngresoInvalidoException {
+        Celda celdaMaquina = getCeldaDeOceanoMaquina(y, x);
+        Ronda rondaNueva = agregarRonda(celdaMaquina);
+        if (finalizarSiHayGanador()) {
+            return;
+        }
+        rondaNueva.setDisparoMaquina(jugadorMaquina.obtenerPosicionProximoDisparo(getUltimaPosicionDisparadaMaquina()));
+        finalizarSiHayGanador();
+    }
 }

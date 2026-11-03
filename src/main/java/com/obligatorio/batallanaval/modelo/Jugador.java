@@ -112,4 +112,8 @@ public abstract class Jugador {
     public List<Celda> getCeldasDeOceanoConAgua() {
         return oceano.getCeldasConAgua();
     }
+
+    public Celda getCeldaDeOceano(int y, int x) throws IngresoInvalidoException {
+        return oceano.getCelda(y, x);
+    }
 }

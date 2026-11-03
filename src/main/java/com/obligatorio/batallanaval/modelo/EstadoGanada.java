@@ -49,4 +49,9 @@ public class EstadoGanada extends EstadoBatalla {
     public List<Celda> getCeldasMaquinaReveladas() {
         return getBatalla().ejecutarGetCeldasMaquinaReveladas();
     }
+
+    @Override
+    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla ganada, no es posible disparar");
+    }
 }

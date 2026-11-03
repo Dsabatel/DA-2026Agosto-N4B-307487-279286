@@ -26,6 +26,22 @@ public class Celda {
         return barco;
     }
 
+    public void setDisparo(Disparo disparo) throws IngresoInvalidoException {
+        if (fueDisparada()) {
+            throw new IngresoInvalidoException("La celda ya fue disparada");
+        }
+        this.disparo = disparo;
+        if (tieneBarco()) {
+            resolverSiSeHundioElBarco();
+        }
+    }
+
+    private void resolverSiSeHundioElBarco() {
+        if (barco.estaHundido()) {
+            disparo.setBarcoHundido(barco);
+        }
+    }
+
     public void validar() throws IngresoInvalidoException {
         validarXY();
     }
@@ -67,4 +83,5 @@ public class Celda {
     public boolean esBarcoSano() {
         return !fueDisparada() && tieneBarco();
     }
+
 }

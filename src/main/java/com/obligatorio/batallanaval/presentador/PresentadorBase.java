@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.Celda;
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
 
@@ -49,7 +50,10 @@ public abstract class PresentadorBase {
     }
 
     protected void agregarComandosConValorDto(Commands comandos, List<Celda> celdas, String icono,
-            String comando) {
+            String comando) throws IngresoInvalidoException {
+        if (comandos == null || celdas == null || celdas.contains(null) || icono == null || comando == null) {
+            throw new IngresoInvalidoException("Error al poblar los oceanos");
+        }
         for (Celda celda : celdas) {
             ValorDto valor = new ValorDto(celda.getX(), celda.getY(), icono);
             comandos.add(new Command(comando, valor));

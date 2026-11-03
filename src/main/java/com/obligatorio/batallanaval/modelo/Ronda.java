@@ -1,24 +1,43 @@
 package com.obligatorio.batallanaval.modelo;
 
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+
 public class Ronda {
 
     private Disparo disparoHumano;
     private Disparo disparoMaquina;
 
-    public Ronda(Disparo disparoHumano, Disparo disparoMaquina) {
-        this.disparoHumano = disparoHumano;
-        this.disparoMaquina = disparoMaquina;
+    public Ronda(Celda celdaMaquina) throws IngresoInvalidoException {
+        setDisparoHumano(celdaMaquina);
     }
 
-    public Disparo getDisparoHumano() {
-        return disparoHumano;
+    private void setDisparoHumano(Celda celdaMaquina) throws IngresoInvalidoException {
+        Disparo disparo = new Disparo(celdaMaquina);
+        disparo.validar();
+        disparoHumano = disparo;
     }
 
-    public Disparo getDisparoMaquina() {
-        return disparoMaquina;
+    public void setDisparoMaquina(Celda celdaHumano) throws IngresoInvalidoException {
+        Disparo disparo = new Disparo(celdaHumano);
+        disparo.validar();
+        disparoMaquina = disparo;
+    }
+
+    public Celda getPosicionDisparadaPorMaquina() {
+        return disparoMaquina == null ? null : disparoMaquina.getCelda();
     }
 
     public Barco getBarcoHundidoPorHumano() {
         return disparoHumano.getBarcoHundido();
+    }
+
+    public void validar() throws IngresoInvalidoException {
+        validarDisparoHumano();
+    }
+
+    private void validarDisparoHumano() throws IngresoInvalidoException {
+        if (disparoHumano == null) {
+            throw new IngresoInvalidoException("Ronda inválida, disparo humano es null");
+        }
     }
 }

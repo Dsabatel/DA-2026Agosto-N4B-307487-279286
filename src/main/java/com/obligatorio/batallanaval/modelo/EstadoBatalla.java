@@ -41,4 +41,6 @@ public abstract class EstadoBatalla {
     public List<Celda> getCeldasMaquinaReveladas() {
         return new ArrayList<>();
     }
+
+    public abstract void gestionarRonda(int y, int x) throws IngresoInvalidoException;
 }

@@ -44,4 +44,9 @@ public class EstadoPerdida extends EstadoBatalla {
     public void librarBatalla() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("La batalla ya finalizó");
     }
+
+    @Override
+    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla perdida, no es posible disparar");
+    }
 }

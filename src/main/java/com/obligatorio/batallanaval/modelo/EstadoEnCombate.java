@@ -44,4 +44,9 @@ public class EstadoEnCombate extends EstadoBatalla {
     public void librarBatalla() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("La batalla ya está en combate");
     }
+
+    @Override
+    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
+        getBatalla().ejecutarGestionarRonda(y, x);
+    }
 }

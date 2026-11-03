@@ -44,4 +44,9 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     public void librarBatalla() throws IngresoInvalidoException {
         getBatalla().ejecutarLibrarBatalla();
     }
+
+    @Override
+    public void gestionarRonda(int y, int x) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en preparación, no es posible disparar");
+    }
 }

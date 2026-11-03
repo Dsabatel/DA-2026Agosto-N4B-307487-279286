@@ -20,6 +20,10 @@ public class JugadorMaquina extends Jugador {
         validarTactica();
     }
 
+    public Celda obtenerPosicionProximoDisparo(Celda celda) {
+        return tactica.obtenerPosicionProximoDisparo(celda);
+    }
+
     private void validarTactica() throws IngresoInvalidoException {
         if (tactica == null)
             throw new IngresoInvalidoException("Jugador Máquina inválido, táctica inválida");

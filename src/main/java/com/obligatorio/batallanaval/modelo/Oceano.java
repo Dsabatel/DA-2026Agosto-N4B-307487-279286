@@ -125,15 +125,19 @@ public class Oceano {
         }
     }
 
+    private void validarCoordenadas(int y, int x) throws IngresoInvalidoException {
+        if (y < 0 || y >= getAltoOceano() || x < 0 || x >= getAnchoOceano()) {
+            throw new IngresoInvalidoException(
+                    "Coordenadas fuera de los límites del océano");
+        }
+    }
+
     private void validarPosicionDentroOceano(
             int y,
             int x,
             int tamanio,
             boolean horizontal) throws IngresoInvalidoException {
-        if (y < 0 || y >= tablero.length || x < 0 || x >= tablero[0].length) {
-            throw new IngresoInvalidoException(
-                    "El barco no puede ubicarse fuera de los límites del océano");
-        }
+        validarCoordenadas(y, x);
         if (horizontal && tamanio > tablero[0].length - x) {
             throw new IngresoInvalidoException(
                     "El barco no puede ubicarse fuera de los límites del océano, ancho insuficiente");
@@ -291,5 +295,10 @@ public class Oceano {
             }
         }
         return celdas;
+    }
+
+    public Celda getCelda(int y, int x) throws IngresoInvalidoException {
+        validarCoordenadas(y, x);
+        return tablero[y][x];
     }
 }

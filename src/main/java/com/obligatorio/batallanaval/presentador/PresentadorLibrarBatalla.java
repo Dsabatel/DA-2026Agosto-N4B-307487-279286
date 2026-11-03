@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.Orientacion;
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 @RestController
@@ -22,7 +24,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam String lugar) {
+    public Commands iniciar(@RequestParam String lugar) throws IngresoInvalidoException {
         batalla = fachada.getBatalla(lugar);
         if (batalla == null) {
             return volverASalaOperaciones();
@@ -34,6 +36,22 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
                 boton("botonParaVolverASalaDeOperaciones",
                         "Volver a la sala de operaciones"),
                 inicializarTablero(batalla));
+        poblarOceanoHumano(respuesta);
+        poblarOceanoMaquina(respuesta);
+        return respuesta;
+    }
+
+    @PostMapping("/clickEnAguasHumano")
+    public void ubicarBarco()
+            throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("No puede disparar en aguas propias");
+    }
+
+    @PostMapping("/clickEnAguasMaquina")
+    public Commands disparar(@RequestParam int y, @RequestParam int x)
+            throws IngresoInvalidoException {
+        batalla.gestionarRonda(y, x);
+        Commands respuesta = Commands.create(ronda(), estadoBatalla(), bajasEnemigas());
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);
         return respuesta;
@@ -53,13 +71,13 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
 
     // --------------------- Métodos accesorios Command ------------------------
 
-    private void poblarOceanoMaquina(Commands respuesta) {
+    private void poblarOceanoMaquina(Commands respuesta) throws IngresoInvalidoException {
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoAguaMaquina(), ICONO_AGUA, AGUAS_ENEMIGAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoBarcoMaquina(), ICONO_IMPACTO, AGUAS_ENEMIGAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasMaquinaReveladas(), ICONO_BARCO, AGUAS_ENEMIGAS);
     }
 
-    private void poblarOceanoHumano(Commands respuesta) {
+    private void poblarOceanoHumano(Commands respuesta) throws IngresoInvalidoException {
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoAguaHumano(), ICONO_AGUA, AGUAS_PROPIAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoBarcoHumano(), ICONO_IMPACTO, AGUAS_PROPIAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConPartesSanasBarcoHumano(), ICONO_BARCO, AGUAS_PROPIAS);
