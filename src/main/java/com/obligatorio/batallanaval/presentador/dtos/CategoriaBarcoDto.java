@@ -25,16 +25,8 @@ public class CategoriaBarcoDto {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public int getTamanio() {
         return tamanio;
-    }
-
-    public void setTamanio(int tamanio) {
-        this.tamanio = tamanio;
     }
 
     public static List<CategoriaBarcoDto> categoriaBarcoAlistaDtos(List<CategoriaBarco> categoriasBarco) {

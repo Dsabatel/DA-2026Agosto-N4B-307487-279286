@@ -9,9 +9,14 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 public class DatosPrueba {
-    public static void cargar() throws IngresoInvalidoException {
 
-        Fachada fachada = Fachada.getInstancia();
+    private static Fachada fachada;
+
+    public DatosPrueba(Fachada fachada) {
+        this.fachada = fachada;
+    }
+
+    public static void cargar() throws IngresoInvalidoException {
 
         // Carga de categorías de barcos
         CategoriaBarco portaviones = fachada.agregarCategoriaBarco("Portaviones", 5);

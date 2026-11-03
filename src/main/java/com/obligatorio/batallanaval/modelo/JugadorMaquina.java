@@ -20,8 +20,9 @@ public class JugadorMaquina extends Jugador {
         validarTactica();
     }
 
-    public Celda obtenerPosicionProximoDisparo(Celda celda) {
-        return tactica.obtenerPosicionProximoDisparo(celda);
+    public Celda obtenerPosicionProximoDisparo(Oceano oceanoObjetivo, Celda ultimaPosicion)
+            throws IngresoInvalidoException {
+        return tactica.obtenerPosicionProximoDisparo(oceanoObjetivo, ultimaPosicion);
     }
 
     private void validarTactica() throws IngresoInvalidoException {

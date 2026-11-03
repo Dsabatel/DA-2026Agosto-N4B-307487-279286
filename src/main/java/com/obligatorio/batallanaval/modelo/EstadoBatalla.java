@@ -15,7 +15,7 @@ public abstract class EstadoBatalla {
         this.nombre = nombre;
     }
 
-    public Batalla getBatalla() {
+    protected Batalla getBatalla() {
         return batalla;
     }
 

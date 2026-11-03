@@ -153,7 +153,7 @@ public class Batalla {
     public List<Integer> getBajasMaquina() {
         List<Integer> bajas = new ArrayList<>();
         for (Ronda ronda : rondas) {
-            Barco hundido = ronda.getBarcoHundidoPorHumano();// TODO comprobar si esta bien
+            Barco hundido = ronda.getBarcoHundidoPorHumano();
             if (hundido != null) {
                 bajas.add(hundido.getTamanio());
             }
@@ -258,11 +258,13 @@ public class Batalla {
 
     public void ejecutarGestionarRonda(int y, int x) throws IngresoInvalidoException {
         Celda celdaMaquina = getCeldaDeOceanoMaquina(y, x);
+        Celda ultimaPosicionMaquina = getUltimaPosicionDisparadaMaquina();
         Ronda rondaNueva = agregarRonda(celdaMaquina);
         if (finalizarSiHayGanador()) {
             return;
         }
-        rondaNueva.setDisparoMaquina(jugadorMaquina.obtenerPosicionProximoDisparo(getUltimaPosicionDisparadaMaquina()));
+        rondaNueva.setDisparoMaquina(
+                jugadorMaquina.obtenerPosicionProximoDisparo(jugadorHumano.getOceano(), ultimaPosicionMaquina));
         finalizarSiHayGanador();
     }
 }

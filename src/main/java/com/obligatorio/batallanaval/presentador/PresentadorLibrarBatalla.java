@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.presentador;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -7,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
-import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
@@ -32,17 +33,17 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         Commands respuesta = Commands.create(titulo(batalla.getLugar()),
                 ronda(),
                 estadoBatalla(),
-                bajasEnemigas(),
                 boton("botonParaVolverASalaDeOperaciones",
                         "Volver a la sala de operaciones"),
                 inicializarTablero(batalla));
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);
+        resolverEnvioDeComandoBajasMaquina(respuesta);
         return respuesta;
     }
 
     @PostMapping("/clickEnAguasHumano")
-    public void ubicarBarco()
+    public void clickEnAguasHumano()
             throws IngresoInvalidoException {
         throw new IngresoInvalidoException("No puede disparar en aguas propias");
     }
@@ -51,14 +52,11 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     public Commands disparar(@RequestParam int y, @RequestParam int x)
             throws IngresoInvalidoException {
         batalla.gestionarRonda(y, x);
-        Commands respuesta = Commands.create(ronda(), estadoBatalla(), bajasEnemigas());
+        Commands respuesta = Commands.create(ronda(), estadoBatalla());
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);
+        resolverEnvioDeComandoBajasMaquina(respuesta);
         return respuesta;
-    }
-
-    private Command bajasEnemigas() {
-        return new Command("bajasEnemigas", batalla.getBajasMaquina());
     }
 
     private Command estadoBatalla() {
@@ -81,6 +79,18 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoAguaHumano(), ICONO_AGUA, AGUAS_PROPIAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConImpactoBarcoHumano(), ICONO_IMPACTO, AGUAS_PROPIAS);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConPartesSanasBarcoHumano(), ICONO_BARCO, AGUAS_PROPIAS);
+    }
+
+    private void resolverEnvioDeComandoBajasMaquina(Commands respuesta) {
+        List<Integer> tamanios = batalla.getBajasMaquina();
+        if (tamanios == null || tamanios.isEmpty()) {
+            return;
+        }
+        String bajas = "";
+        for (Integer integer : tamanios) {
+            bajas += "{ " + integer + " }";
+        }
+        respuesta.add(new Command("bajasEnemigas", bajas));
     }
 
 }

@@ -18,7 +18,7 @@ public class Fachada {
     private Fachada() {
     }
 
-    public static synchronized Fachada getInstancia() {
+    public static Fachada getInstancia() {
         if (instancia == null) {
             instancia = new Fachada();
         }

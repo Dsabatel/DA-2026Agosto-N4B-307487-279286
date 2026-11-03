@@ -125,8 +125,12 @@ public class Oceano {
         }
     }
 
+    public boolean estaDentro(int y, int x) {
+        return y >= 0 && y < getAltoOceano() && x >= 0 && x < getAnchoOceano();
+    }
+
     private void validarCoordenadas(int y, int x) throws IngresoInvalidoException {
-        if (y < 0 || y >= getAltoOceano() || x < 0 || x >= getAnchoOceano()) {
+        if (!estaDentro(y, x)) {
             throw new IngresoInvalidoException(
                     "Coordenadas fuera de los límites del océano");
         }
@@ -290,6 +294,18 @@ public class Oceano {
         for (Celda[] fila : tablero) {
             for (Celda celda : fila) {
                 if (celda.esAgua()) {
+                    celdas.add(celda);
+                }
+            }
+        }
+        return celdas;
+    }
+
+    public List<Celda> getCeldasSinDisparar() {
+        List<Celda> celdas = new ArrayList<>();
+        for (Celda[] fila : tablero) {
+            for (Celda celda : fila) {
+                if (!celda.fueDisparada()) {
                     celdas.add(celda);
                 }
             }
