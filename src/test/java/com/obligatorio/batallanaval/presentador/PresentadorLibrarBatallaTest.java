@@ -77,6 +77,16 @@ class PresentadorLibrarBatallaTest {
     }
 
     @Test
+    void iniciarRedirigeADesplegarFlotaSiLaBatallaEstaEnPreparacion() throws IngresoInvalidoException {
+        when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PREPARACION);
+
+        Commands respuesta = presentador.iniciar(LUGAR);
+
+        assertEquals("/desplegarFlota.html?lugar=Bahia+del+trueno", parametro(respuesta, "redirigir"));
+        assertEquals(1, respuesta.getCommands().size());
+    }
+
+    @Test
     void iniciarMuestraLasBajasEnemigasEnElOrdenEnQueFueronHundidas() throws IngresoInvalidoException {
         when(batalla.getBajasMaquina()).thenReturn(List.of(5, 2));
 

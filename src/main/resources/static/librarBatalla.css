@@ -75,21 +75,15 @@ body::before {
 }
 
 .masthead__motto {
-  margin: 0 95px 0 auto;
-  line-height: 1.5;
-}
-
-.masthead__ship {
-  position: absolute;
-  right: 24px;
-  bottom: -16px;
-  color: #dce6e6;
-  font-size: 76px;
-  opacity: 0.72;
+  margin: 0;
+  padding-right: 10px;
+  text-align: right;
+  line-height: 1.7;
 }
 
 .battle-page {
-  width: min(100%, 1100px);
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 22px clamp(14px, 2.5vw, 30px) 26px;
   border: 1px solid rgba(255, 255, 255, 0.65);
@@ -101,6 +95,7 @@ body::before {
 
 .battle-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   padding: 20px;
   border: 1px solid #d8d7d1;
@@ -109,41 +104,54 @@ body::before {
 }
 
 .battle-card__heading {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #d8d7d1;
 }
 
 .battle-card__title {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .battle-card__title h1 {
   margin: 0;
   color: #172e3f;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 3.5vw, 36px);
+  font-size: clamp(22px, 3vw, 30px);
   line-height: 1.1;
 }
 
 .battle-card__symbol {
   color: #17364b;
-  font-size: 32px;
+  font-size: 24px;
 }
 
 .battle-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   color: #24465b;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 16px;
+  font-size: 15px;
+}
+
+.battle-card__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.battle-card__item + .battle-card__item {
+  padding-left: 18px;
+  border-left: 1px solid #b8c4ca;
 }
 
 .badge {
@@ -157,25 +165,25 @@ body::before {
   font-weight: 650;
 }
 
-.status--ganada {
+.status--exito {
   border-color: #b6d1bd;
   color: #24583a;
   background: #d6e8d9;
 }
 
-.status--perdida {
+.status--peligro {
   border-color: #e0b4ae;
   color: #8f302b;
   background: #f0d2cd;
 }
 
-.status--combate {
+.status--alerta {
   border-color: #ddc98b;
   color: #745620;
   background: #f2e5bc;
 }
 
-.status--preparacion {
+.status--neutral {
   border-color: #cecfcb;
   color: #414b50;
   background: #e5e6e3;
@@ -183,9 +191,10 @@ body::before {
 
 .battle-card__board {
   display: flex;
+  width: 100%;
+  height: min(560px, 70vh);
   min-height: 200px;
   justify-content: center;
-  overflow: auto;
   padding: 6px 0;
   border-top: 1px solid #e0dfda;
 }
@@ -194,20 +203,59 @@ body::before {
   gap: clamp(12px, 2vw, 24px);
 }
 
+.battle-card__board .battle-ship-board-panel {
+  padding: 0 3px;
+}
+
+.battle-card__board .battle-ship-board-panel + .battle-ship-board-panel {
+  padding-left: clamp(12px, 2vw, 24px);
+  border-left: 1px solid #d8d7d1;
+}
+
+.battle-card__board .battle-ship-board-title {
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.battle-card__board .battle-ship-board {
+  border-color: #b6c4ca;
+  box-shadow: 0 2px 7px rgba(16, 40, 58, 0.13);
+}
+
+.battle-card__board .battle-ship-board-cell {
+  border-color: rgba(53, 104, 143, 0.28);
+  background: #8dbcea;
+}
+
+.battle-card__board .battle-ship-board-cell:hover,
+.battle-card__board .battle-ship-board-cell.battle-ship-board-cell-hovered {
+  background: #72abe0;
+}
+
+.battle-card__board .battle-ship-board-index {
+  background: #858b8c;
+}
+
+.battle-card__board .battle-ship-board-bajas {
+  border-radius: 0 0 4px 4px;
+  background: #a7cfad;
+}
+
 .action-button {
   display: flex;
   justify-self: start;
-  min-height: 58px;
+  min-height: 44px;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 8px;
+  padding: 10px 14px;
   border: 0;
   border-radius: 5px;
   color: #fff;
   background: linear-gradient(#44875e, #286443);
   box-shadow: 0 2px 0 #184b31, inset 0 1px 0 rgba(255, 255, 255, 0.25);
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 650;
   cursor: pointer;
   transition: filter 120ms ease, transform 120ms ease;
@@ -227,7 +275,7 @@ body::before {
 }
 
 .action-button span:first-child {
-  font-size: 22px;
+  font-size: 18px;
   line-height: 0.8;
 }
 

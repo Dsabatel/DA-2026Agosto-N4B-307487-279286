@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.presentador;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -25,8 +27,22 @@ public abstract class PresentadorBase {
         return new Command("redirigir", urlDestino);
     }
 
+    protected String urlConLugar(String pagina, String lugar) {
+        return pagina + "?lugar=" + URLEncoder.encode(lugar, StandardCharsets.UTF_8);
+    }
+
     protected Commands volverASalaOperaciones() {
         return Commands.create(redirigir(URL_SALA_OPERACIONES));
+    }
+
+    protected String paginaDeBatalla(Batalla batalla) {
+        return batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION
+                ? URL_DESPLEGAR_FLOTA
+                : URL_LIBRAR_BATALLA;
+    }
+
+    protected Commands redirigirABatalla(Batalla batalla) {
+        return Commands.create(redirigir(urlConLugar(paginaDeBatalla(batalla), batalla.getLugar())));
     }
 
     protected Command inicializarTablero(Batalla batalla) {
@@ -55,13 +71,13 @@ public abstract class PresentadorBase {
     protected String claseDeEstado(NombreEstadoBatalla estado) {
         switch (estado) {
             case PREPARACION:
-                return "status--preparacion";
+                return "status--neutral";
             case COMBATE:
-                return "status--combate";
+                return "status--alerta";
             case GANADA:
-                return "status--ganada";
+                return "status--exito";
             default:
-                return "status--perdida";
+                return "status--peligro";
         }
     }
 

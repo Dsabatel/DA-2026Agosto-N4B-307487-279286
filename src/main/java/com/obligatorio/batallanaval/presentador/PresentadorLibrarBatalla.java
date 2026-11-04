@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
@@ -29,6 +30,9 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         batalla = fachada.getBatalla(lugar);
         if (batalla == null) {
             return volverASalaOperaciones();
+        }
+        if (batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
+            return redirigirABatalla(batalla);
         }
         Commands respuesta = Commands.create(titulo(batalla.getLugar()),
                 ronda(),

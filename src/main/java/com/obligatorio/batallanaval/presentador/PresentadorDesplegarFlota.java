@@ -11,6 +11,7 @@ import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
+import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
@@ -36,6 +37,9 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
         batalla = fachada.getBatalla(lugar);
         if (batalla == null) {
             return volverASalaOperaciones();
+        }
+        if (batalla.getEstadoBatalla() != NombreEstadoBatalla.PREPARACION) {
+            return redirigirABatalla(batalla);
         }
         Commands respuesta = comandosIniciales(orientacion);
         agregarComandosConValorDto(respuesta, batalla.getCeldasConBarcosHumanos(), ICONO_BARCO, AGUAS_PROPIAS);
@@ -69,7 +73,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
     @PostMapping("/librarBatalla")
     public Commands librarBatalla() throws IngresoInvalidoException {
         batalla.librarBatalla();
-        return Commands.create(redirigir(URL_LIBRAR_BATALLA));
+        return Commands.create(redirigir(urlConLugar(URL_LIBRAR_BATALLA, batalla.getLugar())));
     }
 
     // ============================== Command ================================

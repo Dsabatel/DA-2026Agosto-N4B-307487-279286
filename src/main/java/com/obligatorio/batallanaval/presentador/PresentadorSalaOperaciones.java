@@ -1,7 +1,5 @@
 package com.obligatorio.batallanaval.presentador;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,10 +53,7 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
     }
 
     private String urlParaEntrar(Batalla batalla) {
-        String pagina = batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION
-                ? URL_DESPLEGAR_FLOTA
-                : URL_LIBRAR_BATALLA;
-        return pagina + "?lugar=" + URLEncoder.encode(batalla.getLugar(), StandardCharsets.UTF_8);
+        return urlConLugar(paginaDeBatalla(batalla), batalla.getLugar());
     }
 
     private Command exitoDeLaCampania() {

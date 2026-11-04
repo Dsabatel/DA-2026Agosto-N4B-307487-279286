@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10283a">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10283a" />
     <title>Sala de operaciones | Batalla Naval</title>
-    <link rel="stylesheet" href="/salaDeOperaciones.css">
-    <link rel="stylesheet" href="/mensajeModal.css">
+    <link rel="stylesheet" href="/salaDeOperaciones.css" />
+    <link rel="stylesheet" href="/mensajeModal.css" />
   </head>
   <body>
     <header class="masthead">
@@ -18,7 +18,7 @@
           <p class="masthead__subtitle">Supervisa. Planifica. Combate.</p>
         </div>
       </div>
-      <p class="masthead__motto">Cada batalla nos acerca<br>a la victoria</p>
+      <p class="masthead__motto">Cada batalla nos acerca<br />a la victoria</p>
     </header>
 
     <main class="operations">
@@ -27,26 +27,43 @@
           <span class="metric__icon" aria-hidden="true">🏆</span>
           <div>
             <h2>Total de batallas ganadas</h2>
-            <p id="total-batallas-ganadas" class="metric__value metric__value--won">—</p>
+            <p
+              id="total-batallas-ganadas"
+              class="metric__value metric__value--won"
+            >
+              —
+            </p>
           </div>
         </article>
         <article class="metric">
           <span class="metric__icon" aria-hidden="true">⚔</span>
           <div>
             <h2>Total de batallas perdidas</h2>
-            <p id="total-batallas-perdidas" class="metric__value metric__value--lost">—</p>
-          </div>
-        </article>
-        <article class="metric">
-          <span class="metric__icon metric__icon--bars" aria-hidden="true">▮▮▮</span>
-          <div>
-            <h2>Éxito de la campaña</h2>
-            <p class="metric__value metric__value--success">
-              <span id="exito-campania">—</span><span class="metric__percent">%</span>
+            <p
+              id="total-batallas-perdidas"
+              class="metric__value metric__value--lost"
+            >
+              —
             </p>
           </div>
         </article>
-        <button id="iniciar-nueva-batalla" class="button button--new" type="button">
+        <article class="metric">
+          <span class="metric__icon metric__icon--bars" aria-hidden="true"
+            >▮▮▮</span
+          >
+          <div>
+            <h2>Éxito de la campaña</h2>
+            <p class="metric__value metric__value--success">
+              <span id="exito-campania">—</span
+              ><span class="metric__percent">%</span>
+            </p>
+          </div>
+        </article>
+        <button
+          id="iniciar-nueva-batalla"
+          class="button button--new"
+          type="button"
+        >
           <span aria-hidden="true">＋</span>
           <span id="texto-iniciar-nueva-batalla"></span>
         </button>
@@ -71,7 +88,9 @@
             </thead>
             <tbody id="batallas">
               <tr>
-                <td class="table-message" colspan="6">Esperando las batallas del servidor…</td>
+                <td class="table-message" colspan="6">
+                  Esperando las batallas del servidor…
+                </td>
               </tr>
             </tbody>
           </table>
@@ -85,89 +104,98 @@
     </footer>
 
     <script type="module">
-      import CommandDispatcher from '/CommandDispatcher.js';
-      import { crearVista, mostrarTexto, irA } from '/vistaComun.js';
+      import CommandDispatcher from "/CommandDispatcher.js";
+      import { crearVista, mostrarTexto, irA } from "/vistaComun.js";
 
-      const view = crearVista('SalaOperaciones', {
-        urlInicio: '/salaOperaciones/iniciar'
+      const view = crearVista("SalaOperaciones", {
+        urlInicio: "/salaOperaciones/iniciar",
       });
 
-      document.getElementById('iniciar-nueva-batalla').addEventListener('click', () => {
-        irA('/prepararBatalla.html');
+      document
+        .getElementById("iniciar-nueva-batalla")
+        .addEventListener("click", () => {
+          irA("/prepararBatalla.html");
+        });
+
+      let textoBotonEntrar = "";
+
+      view.handler("botonParaIniciarNuevaBatalla", (texto) => {
+        mostrarTexto("texto-iniciar-nueva-batalla", texto);
       });
 
-      let textoBotonEntrar = '';
-
-      view.handler('botonParaIniciarNuevaBatalla', (texto) => {
-        mostrarTexto('texto-iniciar-nueva-batalla', texto);
-      });
-
-      view.handler('botonParaAccederALaBatalla', (texto) => {
+      view.handler("botonParaAccederALaBatalla", (texto) => {
         textoBotonEntrar = texto;
-        document.querySelectorAll('.button--enter').forEach((boton) => {
+        document.querySelectorAll(".button--enter").forEach((boton) => {
           boton.textContent = texto;
         });
       });
 
-      view.handler('totalBatallasGanadas', (total) => {
-        mostrarTexto('total-batallas-ganadas', total);
+      view.handler("totalBatallasGanadas", (total) => {
+        mostrarTexto("total-batallas-ganadas", total);
       });
 
-      view.handler('totalBatallasPerdidas', (total) => {
-        mostrarTexto('total-batallas-perdidas', total);
+      view.handler("totalBatallasPerdidas", (total) => {
+        mostrarTexto("total-batallas-perdidas", total);
       });
 
-      view.handler('exitoDeLaCampania', (porcentaje) => {
-        mostrarTexto('exito-campania', porcentaje);
+      view.handler("exitoDeLaCampania", (porcentaje) => {
+        mostrarTexto("exito-campania", porcentaje);
       });
 
-      view.handler('batallas', (batallas) => {
-        const cuerpo = document.getElementById('batallas');
+      view.handler("batallas", (batallas) => {
+        const cuerpo = document.getElementById("batallas");
         cuerpo.replaceChildren();
 
         if (batallas.length === 0) {
-          const fila = document.createElement('tr');
-          const celda = document.createElement('td');
+          const fila = document.createElement("tr");
+          const celda = document.createElement("td");
           celda.colSpan = 6;
-          celda.className = 'table-message';
-          celda.textContent = 'No hay batallas para mostrar.';
+          celda.className = "table-message";
+          celda.textContent = "No hay batallas para mostrar.";
           fila.append(celda);
           cuerpo.append(fila);
           return;
         }
 
         batallas.forEach((batalla) => {
-          const fila = document.createElement('tr');
-          const lugar = document.createElement('td');
-          lugar.className = 'battle-place';
+          const fila = document.createElement("tr");
+          const lugar = document.createElement("td");
+          lugar.className = "battle-place";
           lugar.textContent = batalla.lugarDelCombate;
 
-          const dimensiones = document.createElement('td');
+          const dimensiones = document.createElement("td");
           dimensiones.textContent = `${batalla.anchoOceano} × ${batalla.altoOceano}`;
 
-          const estado = document.createElement('td');
-          const etiquetaEstado = document.createElement('span');
+          const estado = document.createElement("td");
+          const etiquetaEstado = document.createElement("span");
           etiquetaEstado.className = `status ${batalla.claseEstado}`;
           etiquetaEstado.textContent = batalla.etiquetaEstado;
           estado.append(etiquetaEstado);
 
-          const flotaPropia = document.createElement('td');
-          flotaPropia.textContent = `${batalla.partesSanasHumano} / ${batalla.tamanioTotalFlota}`;
+          const flotaPropia = document.createElement("td");
+          flotaPropia.textContent = `${batalla.partesSanasMaquina} / ${batalla.tamanioTotalFlota}`;
 
-          const flotaEnemiga = document.createElement('td');
-          flotaEnemiga.textContent = `${batalla.partesSanasMaquina} / ${batalla.tamanioTotalFlota}`;
+          const flotaEnemiga = document.createElement("td");
+          flotaEnemiga.textContent = `${batalla.partesSanasHumano} / ${batalla.tamanioTotalFlota}`;
 
-          const acciones = document.createElement('td');
-          const entrar = document.createElement('button');
-          entrar.className = 'button button--enter';
-          entrar.type = 'button';
+          const acciones = document.createElement("td");
+          const entrar = document.createElement("button");
+          entrar.className = "button button--enter";
+          entrar.type = "button";
           entrar.textContent = textoBotonEntrar;
-          entrar.addEventListener('click', () => {
+          entrar.addEventListener("click", () => {
             irA(batalla.urlEntrar);
           });
           acciones.append(entrar);
 
-          fila.append(lugar, dimensiones, estado, flotaPropia, flotaEnemiga, acciones);
+          fila.append(
+            lugar,
+            dimensiones,
+            estado,
+            flotaPropia,
+            flotaEnemiga,
+            acciones,
+          );
           cuerpo.append(fila);
         });
       });

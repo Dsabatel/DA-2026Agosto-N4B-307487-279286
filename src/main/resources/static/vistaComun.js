@@ -8,8 +8,6 @@ export function crearTablero(idContenedor, enviar) {
     submit: enviar,
   };
   return new BattleShipBoard(document.getElementById(idContenedor), dispatcherDelTablero, {
-    anchoMaximo: 920,
-    altoMaximo: 560,
     tamanoFuente: 13,
     tamanoIcono: 23,
   });

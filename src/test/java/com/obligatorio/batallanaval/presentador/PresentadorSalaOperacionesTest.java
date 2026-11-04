@@ -60,7 +60,7 @@ class PresentadorSalaOperacionesTest {
                 () -> assertEquals(8, batallaDto.getAnchoOceano()),
                 () -> assertEquals(6, batallaDto.getAltoOceano()),
                 () -> assertEquals("En combate", batallaDto.getEtiquetaEstado()),
-                () -> assertEquals("status--combate", batallaDto.getClaseEstado()),
+                () -> assertEquals("status--alerta", batallaDto.getClaseEstado()),
                 () -> assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", batallaDto.getUrlEntrar()),
                 () -> assertEquals(10, batallaDto.getTamanioTotalFlota()),
                 () -> assertEquals(7, batallaDto.getPartesSanasMaquina()),

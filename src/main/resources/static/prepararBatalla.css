@@ -80,14 +80,6 @@ body::before {
   line-height: 1.5;
 }
 
-.masthead__ship {
-  position: absolute;
-  right: 24px;
-  bottom: -16px;
-  color: #dce6e6;
-  font-size: 76px;
-  opacity: 0.72;
-}
 
 .preparation {
   width: min(100%, 1500px);
@@ -403,8 +395,7 @@ select:focus-visible {
     font-size: 9px;
   }
 
-  .masthead__motto,
-  .masthead__ship {
+  .masthead__motto {
     display: none;
   }
 
