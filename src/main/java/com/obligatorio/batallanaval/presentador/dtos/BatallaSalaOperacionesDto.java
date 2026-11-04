@@ -1,8 +1,5 @@
 package com.obligatorio.batallanaval.presentador.dtos;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.obligatorio.batallanaval.modelo.Batalla;
 
 public class BatallaSalaOperacionesDto {
@@ -11,11 +8,15 @@ public class BatallaSalaOperacionesDto {
     private int anchoOceano;
     private int altoOceano;
     private String estado;
+    private String etiquetaEstado;
+    private String urlEntrar;
     private int tamanioTotalFlota;
     private int partesSanasMaquina;
     private int partesSanasHumano;
 
-    public BatallaSalaOperacionesDto(Batalla batalla) {
+    public BatallaSalaOperacionesDto(Batalla batalla, String etiquetaEstado, String urlEntrar) {
+        this.etiquetaEstado = etiquetaEstado;
+        this.urlEntrar = urlEntrar;
         this.lugarDelCombate = batalla.getLugar();
         this.anchoOceano = batalla.getAnchoOceano();
         this.altoOceano = batalla.getAltoOceano();
@@ -41,6 +42,14 @@ public class BatallaSalaOperacionesDto {
         return estado;
     }
 
+    public String getEtiquetaEstado() {
+        return etiquetaEstado;
+    }
+
+    public String getUrlEntrar() {
+        return urlEntrar;
+    }
+
     public int getTamanioTotalFlota() {
         return tamanioTotalFlota;
     }
@@ -51,14 +60,6 @@ public class BatallaSalaOperacionesDto {
 
     public int getPartesSanasHumano() {
         return partesSanasHumano;
-    }
-
-    public static List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) {
-        List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
-        for (Batalla batalla : batallas) {
-            dtos.add(new BatallaSalaOperacionesDto(batalla));
-        }
-        return dtos;
     }
 
 }

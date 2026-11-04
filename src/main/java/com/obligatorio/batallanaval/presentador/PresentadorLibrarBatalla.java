@@ -60,7 +60,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     }
 
     private Command estadoBatalla() {
-        return new Command("estadoBatalla", batalla.getEstadoBatalla().name());
+        return new Command("estadoBatalla", etiquetaDeEstado(batalla.getEstadoBatalla()));
     }
 
     private Command ronda() {
@@ -86,6 +86,10 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         if (tamanios == null || tamanios.isEmpty()) {
             return;
         }
+        respuesta.add(new Command("bajasEnemigas", generarTextoBajas(tamanios)));
+    }
+
+    private String generarTextoBajas(List<Integer> tamanios) {
         String bajas = "";
         boolean esPrimero = true;
         for (Integer integer : tamanios) {
@@ -95,7 +99,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
             bajas += "{" + integer + "}";
             esPrimero = false;
         }
-        respuesta.add(new Command("bajasEnemigas", bajas));
+        return bajas;
     }
 
 }

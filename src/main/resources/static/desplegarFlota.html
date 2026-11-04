@@ -90,7 +90,12 @@
     <script type="module">
       import CommandDispatcher from "/CommandDispatcher.js";
       import BattleShipBoard from "/BattleShipBoard.js";
-      import { mostrarMensajeModal } from "/mensajeModal.js";
+      import {
+        crearVista,
+        mostrarTexto,
+        establecerTitulo,
+        irA,
+      } from "/vistaComun.js";
 
       const parametros = new URLSearchParams(window.location.search);
       const lugar = parametros.get("lugar");
@@ -99,13 +104,9 @@
       );
       let orientacionActual = "HORIZONTAL";
 
-      const view = CommandDispatcher.registerView("DesplegarFlota", {
+      const view = crearVista("DesplegarFlota", {
         urlInicio: "/desplegarFlota/iniciar",
         dataInicio: { lugar, orientacion: orientacionActual },
-        onException: (mensaje) => mostrarMensajeModal(mensaje),
-        onError: (status, texto) => {
-          mostrarMensajeModal(texto || `Error de comunicación (${status}).`);
-        },
       });
 
       const dispatcherDelTablero = {
@@ -146,13 +147,10 @@
         },
       );
 
-      view.handler("titulo", (titulo) => {
-        document.getElementById("titulo").textContent = titulo;
-        document.title = `${titulo} | Batalla Naval`;
-      });
+      view.handler("titulo", establecerTitulo);
 
       view.handler("lugarDeCombate", (nombre) => {
-        document.getElementById("lugar-combate").textContent = nombre;
+        mostrarTexto("lugar-combate", nombre);
       });
 
       view.handler("barcosDisponibles", (barcos) => {
@@ -207,20 +205,18 @@
       });
 
       view.handler("leyendaDeAccion", (texto) => {
-        document.getElementById("leyenda-accion").textContent = texto;
+        mostrarTexto("leyenda-accion", texto);
       });
 
       view.handler("botonParaIniciarLaBatalla", (texto) => {
-        document.getElementById("texto-librar").textContent = texto;
+        mostrarTexto("texto-librar", texto);
       });
 
       view.handler("botonParaVolverASalaDeOperaciones", (texto) => {
-        document.getElementById("texto-volver").textContent = texto;
+        mostrarTexto("texto-volver", texto);
       });
 
-      view.handler("redirigir", (url) => {
-        window.location.assign(url);
-      });
+      view.handler("redirigir", irA);
 
       orientaciones.forEach((control) => {
         control.addEventListener("change", () => {
@@ -238,7 +234,7 @@
         });
 
       document.getElementById("volver-a-sala").addEventListener("click", () => {
-        window.location.assign("/salaDeOperaciones.html");
+        irA("/salaDeOperaciones.html");
       });
 
       CommandDispatcher.startView(view);

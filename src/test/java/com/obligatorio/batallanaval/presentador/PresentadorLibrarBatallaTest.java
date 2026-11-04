@@ -50,7 +50,7 @@ class PresentadorLibrarBatallaTest {
 
         assertEquals(LUGAR, parametro(respuesta, "titulo"));
         assertEquals(1, parametro(respuesta, "ronda"));
-        assertEquals("COMBATE", parametro(respuesta, "estadoBatalla"));
+        assertEquals("En combate", parametro(respuesta, "estadoBatalla"));
         assertEquals("Volver a la sala de operaciones",
                 parametro(respuesta, "botonParaVolverASalaDeOperaciones"));
     }
@@ -127,7 +127,7 @@ class PresentadorLibrarBatallaTest {
 
         Commands respuesta = presentador.iniciar(LUGAR);
 
-        assertEquals("PERDIDA", parametro(respuesta, "estadoBatalla"));
+        assertEquals("Perdida", parametro(respuesta, "estadoBatalla"));
         List<ValorDto> enemigas = valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS);
         assertEquals(1, enemigas.size());
         assertValor(enemigas.get(0), 4, 5, "barco");
@@ -140,7 +140,7 @@ class PresentadorLibrarBatallaTest {
 
         Commands respuesta = presentador.iniciar(LUGAR);
 
-        assertEquals("GANADA", parametro(respuesta, "estadoBatalla"));
+        assertEquals("Ganada", parametro(respuesta, "estadoBatalla"));
         assertEquals("{4} {3} {1}", parametro(respuesta, "bajasEnemigas"));
     }
 
@@ -154,7 +154,7 @@ class PresentadorLibrarBatallaTest {
 
         verify(batalla).gestionarRonda(2, 3);
         assertEquals(2, parametro(respuesta, "ronda"));
-        assertEquals("COMBATE", parametro(respuesta, "estadoBatalla"));
+        assertEquals("En combate", parametro(respuesta, "estadoBatalla"));
         List<ValorDto> enemigas = valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS);
         assertEquals(1, enemigas.size());
         assertValor(enemigas.get(0), 2, 3, "agua");
@@ -169,7 +169,7 @@ class PresentadorLibrarBatallaTest {
 
         Commands respuesta = presentador.disparar(1, 1);
 
-        assertEquals("GANADA", parametro(respuesta, "estadoBatalla"));
+        assertEquals("Ganada", parametro(respuesta, "estadoBatalla"));
         assertEquals("{2}", parametro(respuesta, "bajasEnemigas"));
     }
 
@@ -181,7 +181,7 @@ class PresentadorLibrarBatallaTest {
 
         Commands respuesta = presentador.disparar(1, 1);
 
-        assertEquals("PERDIDA", parametro(respuesta, "estadoBatalla"));
+        assertEquals("Perdida", parametro(respuesta, "estadoBatalla"));
         assertEquals(1, valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS).size());
     }
 

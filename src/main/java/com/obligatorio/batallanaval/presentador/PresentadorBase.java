@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.Celda;
+import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
@@ -15,6 +16,7 @@ public abstract class PresentadorBase {
     protected static final String ICONO_IMPACTO = "impacto";
     protected static final String ICONO_BARCO = "barco";
     protected static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    protected static final String URL_DESPLEGAR_FLOTA = "/desplegarFlota.html";
     protected static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
     private static final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
     private static final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
@@ -35,6 +37,19 @@ public abstract class PresentadorBase {
 
     protected Command boton(String id, String leyenda) {
         return new Command(id, leyenda);
+    }
+
+    protected String etiquetaDeEstado(NombreEstadoBatalla estado) {
+        switch (estado) {
+            case PREPARACION:
+                return "En preparación";
+            case COMBATE:
+                return "En combate";
+            case GANADA:
+                return "Ganada";
+            default:
+                return "Perdida";
+        }
     }
 
     protected Command titulo(String texto) {

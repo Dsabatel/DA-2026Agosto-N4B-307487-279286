@@ -1,5 +1,7 @@
 package com.obligatorio.batallanaval.presentador;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +31,7 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
                 exitoDeLaCampania(),
                 batallas(),
                 boton("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla"),
-                boton("botonParaAccederALaBatalla", "Entrar"),
+                boton("botonParaAccederALaBatalla", "Entrar >"),
                 titulo("Sala de operaciones"));
     }
 
@@ -40,7 +42,23 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
         if (batallas == null || batallas.contains(null)) {
             return new Command("batallas", new ArrayList<>());
         }
-        return new Command("batallas", BatallaSalaOperacionesDto.listaDtos(batallas));
+        return new Command("batallas", listaDtos(batallas));
+    }
+
+    private List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) {
+        List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
+        for (Batalla batalla : batallas) {
+            dtos.add(new BatallaSalaOperacionesDto(batalla, etiquetaDeEstado(batalla.getEstadoBatalla()),
+                    urlParaEntrar(batalla)));
+        }
+        return dtos;// TODO revisar
+    }
+
+    private String urlParaEntrar(Batalla batalla) {
+        String pagina = batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION
+                ? URL_DESPLEGAR_FLOTA
+                : URL_LIBRAR_BATALLA;
+        return pagina + "?lugar=" + URLEncoder.encode(batalla.getLugar(), StandardCharsets.UTF_8);
     }
 
     private Command exitoDeLaCampania() {

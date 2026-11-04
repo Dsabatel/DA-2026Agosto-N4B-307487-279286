@@ -48,7 +48,7 @@
         </article>
         <button id="iniciar-nueva-batalla" class="button button--new" type="button">
           <span aria-hidden="true">＋</span>
-          Iniciar nueva batalla
+          <span id="texto-iniciar-nueva-batalla"></span>
         </button>
       </section>
 
@@ -86,34 +86,39 @@
 
     <script type="module">
       import CommandDispatcher from '/CommandDispatcher.js';
-      import { mostrarMensajeModal } from '/mensajeModal.js';
+      import { crearVista, mostrarTexto, irA } from '/vistaComun.js';
 
-      const mostrarError = (mensaje) => {
-        mostrarMensajeModal(mensaje);
-      };
-
-      const view = CommandDispatcher.registerView('SalaOperaciones', {
-        urlInicio: '/salaOperaciones/iniciar',
-        onException: mostrarError,
-        onError: (status, texto) => {
-          mostrarError(texto || `Error de comunicación (${status}).`);
-        }
+      const view = crearVista('SalaOperaciones', {
+        urlInicio: '/salaOperaciones/iniciar'
       });
 
       document.getElementById('iniciar-nueva-batalla').addEventListener('click', () => {
-        window.location.assign('/prepararBatalla.html');
+        irA('/prepararBatalla.html');
+      });
+
+      let textoBotonEntrar = '';
+
+      view.handler('botonParaIniciarNuevaBatalla', (texto) => {
+        mostrarTexto('texto-iniciar-nueva-batalla', texto);
+      });
+
+      view.handler('botonParaAccederALaBatalla', (texto) => {
+        textoBotonEntrar = texto;
+        document.querySelectorAll('.button--enter').forEach((boton) => {
+          boton.textContent = texto;
+        });
       });
 
       view.handler('totalBatallasGanadas', (total) => {
-        document.getElementById('total-batallas-ganadas').textContent = total;
+        mostrarTexto('total-batallas-ganadas', total);
       });
 
       view.handler('totalBatallasPerdidas', (total) => {
-        document.getElementById('total-batallas-perdidas').textContent = total;
+        mostrarTexto('total-batallas-perdidas', total);
       });
 
       view.handler('exitoDeLaCampania', (porcentaje) => {
-        document.getElementById('exito-campania').textContent = porcentaje;
+        mostrarTexto('exito-campania', porcentaje);
       });
 
       view.handler('batallas', (batallas) => {
@@ -142,14 +147,8 @@
 
           const estado = document.createElement('td');
           const etiquetaEstado = document.createElement('span');
-          const etiquetasEstado = {
-            PREPARACION: 'En preparación',
-            COMBATE: 'En combate',
-            GANADA: 'Ganada',
-            PERDIDA: 'Perdida'
-          };
           etiquetaEstado.className = `status status--${batalla.estado.toLowerCase()}`;
-          etiquetaEstado.textContent = etiquetasEstado[batalla.estado] ?? batalla.estado;
+          etiquetaEstado.textContent = batalla.etiquetaEstado;
           estado.append(etiquetaEstado);
 
           const flotaPropia = document.createElement('td');
@@ -162,17 +161,9 @@
           const entrar = document.createElement('button');
           entrar.className = 'button button--enter';
           entrar.type = 'button';
-          entrar.textContent = 'Entrar  ›';
+          entrar.textContent = textoBotonEntrar;
           entrar.addEventListener('click', () => {
-            const paginasPorEstado = {
-              PREPARACION: '/desplegarFlota.html',
-              COMBATE: '/librarBatalla.html',
-              GANADA: '/librarBatalla.html',
-              PERDIDA: '/librarBatalla.html'
-            };
-            const pagina = paginasPorEstado[batalla.estado] || '/librarBatalla.html';
-            const parametros = new URLSearchParams({ lugar: batalla.lugarDelCombate });
-            window.location.assign(`${pagina}?${parametros.toString()}`);
+            irA(batalla.urlEntrar);
           });
           acciones.append(entrar);
 

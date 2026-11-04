@@ -43,7 +43,7 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
                 minimoDeBarcosPorCategoria(),
                 boton("botonParaVolverASalaDeOperaciones",
                         "Volver a la sala de operaciones"),
-                boton("botonParaContiuarADesplegar", "Continuar"));
+                boton("botonParaContinuarADesplegar", "Continuar"));
     }
 
     @PostMapping("/desplegarFlota")

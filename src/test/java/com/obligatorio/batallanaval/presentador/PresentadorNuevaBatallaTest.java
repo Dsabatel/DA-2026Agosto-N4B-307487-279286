@@ -61,7 +61,7 @@ class PresentadorNuevaBatallaTest {
 
         assertAll(
                 () -> assertEquals("Preparar una nueva batalla", parametro(respuesta, "titulo")),
-                () -> assertEquals("Continuar", parametro(respuesta, "botonParaContiuarADesplegar")),
+                () -> assertEquals("Continuar", parametro(respuesta, "botonParaContinuarADesplegar")),
                 () -> assertEquals("Secuencial",
                         ((CategoriaTacticaDto) tacticasDevueltas.get(0)).getNombre()),
                 () -> assertEquals("Destructor",
