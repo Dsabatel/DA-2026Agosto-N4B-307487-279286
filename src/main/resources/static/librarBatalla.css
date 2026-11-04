@@ -37,6 +37,7 @@ body::before {
 .masthead {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   min-height: 100px;
   align-items: center;
   justify-content: space-between;
@@ -158,6 +159,7 @@ body::before {
   display: inline-block;
   min-width: 92px;
   padding: 5px 10px;
+  text-align: center;
   border: 1px solid transparent;
   border-radius: 7px;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -192,27 +194,23 @@ body::before {
 .battle-card__board {
   display: flex;
   width: 100%;
-  height: min(560px, 70vh);
   min-height: 200px;
   justify-content: center;
-  padding: 6px 0;
-  border-top: 1px solid #e0dfda;
+  margin-inline: auto;
+  padding: 0;
 }
 
 .battle-card__board .battle-ship-board-set {
-  gap: clamp(12px, 2vw, 24px);
+  gap: 24px;
 }
 
 .battle-card__board .battle-ship-board-panel {
-  padding: 0 3px;
-}
-
-.battle-card__board .battle-ship-board-panel + .battle-ship-board-panel {
-  padding-left: clamp(12px, 2vw, 24px);
-  border-left: 1px solid #d8d7d1;
+  padding: 0;
+  gap: 0;
 }
 
 .battle-card__board .battle-ship-board-title {
+  height: 24px;
   color: #172e3f;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 16px;

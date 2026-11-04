@@ -2,15 +2,49 @@ import CommandDispatcher from '/CommandDispatcher.js';
 import BattleShipBoard from '/BattleShipBoard.js';
 import { mostrarMensajeModal } from '/mensajeModal.js';
 
+const ANCHO_MAXIMO_TABLERO = 720;
+const ALTO_MAXIMO_TABLERO = 420;
+const PROPORCION_MAXIMA_ALTO_VENTANA = 0.6;
+
+function anchoContenido(elemento) {
+  const estilo = getComputedStyle(elemento);
+  return (
+    elemento.clientWidth -
+    parseFloat(estilo.paddingLeft) -
+    parseFloat(estilo.paddingRight)
+  );
+}
+
+function crearOpcionesTablero(contenedorPadre) {
+  return {
+    tamanoFuente: 13,
+    tamanoIcono: 23,
+    get anchoMaximo() {
+      return Math.min(ANCHO_MAXIMO_TABLERO, anchoContenido(contenedorPadre));
+    },
+    get altoMaximo() {
+      return Math.min(
+        ALTO_MAXIMO_TABLERO,
+        window.innerHeight * PROPORCION_MAXIMA_ALTO_VENTANA
+      );
+    },
+  };
+}
+
 export function crearTablero(idContenedor, enviar) {
+  const contenedor = document.getElementById(idContenedor);
   const dispatcherDelTablero = {
     mapFunctions: (...argumentos) => CommandDispatcher.mapFunctions(...argumentos),
     submit: enviar,
   };
-  return new BattleShipBoard(document.getElementById(idContenedor), dispatcherDelTablero, {
-    tamanoFuente: 13,
-    tamanoIcono: 23,
-  });
+  const tablero = new BattleShipBoard(
+    contenedor,
+    dispatcherDelTablero,
+    crearOpcionesTablero(contenedor.parentElement)
+  );
+  // El tamaño del tablero no cambia al redimensionar la ventana, así que hay que pedir el recálculo.
+  window.addEventListener("resize", () => tablero._recalcularLayout());
+  return tablero;
 }
 
 export function crearVista(nombre, config = {}) {

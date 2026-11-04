@@ -38,6 +38,7 @@ body::before {
 .masthead {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   min-height: 100px;
   align-items: center;
   justify-content: space-between;
@@ -79,7 +80,6 @@ body::before {
   margin: 0 95px 0 auto;
   line-height: 1.5;
 }
-
 
 .preparation {
   width: min(100%, 1500px);

@@ -38,6 +38,7 @@ body::before {
 
 .masthead {
   display: flex;
+  flex-wrap: wrap;
   min-height: 100px;
   align-items: center;
   justify-content: space-between;
