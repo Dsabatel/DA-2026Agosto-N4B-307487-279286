@@ -13,8 +13,9 @@ public abstract class Jugador {
     private Oceano oceano;
     private Flota flota;
 
-    protected Jugador(int x, int y, List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        oceano = new Oceano(x, y);
+    protected Jugador(int columnas, int filas, List<CategoriaBarco> categoriasBarcoFlota)
+            throws IngresoInvalidoException {
+        oceano = new Oceano(columnas, filas);
         flota = new Flota(categoriasBarcoFlota);
     }
 
@@ -95,5 +96,25 @@ public abstract class Jugador {
 
     public boolean quedanBarcosPorDesplegar() {
         return getProximoBarcoParaDesplegar() != null;
+    }
+
+    public int calcularPartesSanasFlota() {
+        return flota.calcularPartesSanas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConImpacto() {
+        return flota.getCeldasImpactadas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConBarcoSano() {
+        return flota.getCeldasSanas();
+    }
+
+    public List<Celda> getCeldasDeOceanoConAgua() {
+        return oceano.getCeldasConAgua();
+    }
+
+    public Celda getCeldaDeOceano(int fila, int columna) throws IngresoInvalidoException {
+        return oceano.getCelda(fila, columna);
     }
 }

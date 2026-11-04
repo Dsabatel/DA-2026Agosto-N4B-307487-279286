@@ -38,6 +38,7 @@ body::before {
 
 .masthead {
   display: flex;
+  flex-wrap: wrap;
   min-height: 100px;
   align-items: center;
   justify-content: space-between;
@@ -194,19 +195,19 @@ body::before {
 
 .button--new {
   display: flex;
-  min-height: 58px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   align-self: center;
-  padding: 12px 16px;
+  padding: 10px 14px;
   background: linear-gradient(#44875e, #286443);
   box-shadow: 0 2px 0 #184b31, inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .button--new span {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 400;
   line-height: 0.8;
 }
@@ -296,25 +297,25 @@ tbody tr:hover {
   font-weight: 650;
 }
 
-.status--ganada {
+.status--exito {
   border-color: #b6d1bd;
   color: #24583a;
   background: #d6e8d9;
 }
 
-.status--perdida {
+.status--peligro {
   border-color: #e0b4ae;
   color: #8f302b;
   background: #f0d2cd;
 }
 
-.status--combate {
+.status--alerta {
   border-color: #ddc98b;
   color: #745620;
   background: #f2e5bc;
 }
 
-.status--preparacion {
+.status--neutral {
   border-color: #cecfcb;
   color: #414b50;
   background: #e5e6e3;
@@ -361,7 +362,7 @@ tbody tr:hover {
   }
 
   .button--new {
-    min-height: 70px;
+    min-height: 56px;
   }
 }
 
@@ -397,7 +398,7 @@ tbody tr:hover {
 
   .button--new {
     width: 100%;
-    min-height: 55px;
+    min-height: 46px;
   }
 
   .battle-list {

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10283a" />
+    <title>Librar batalla | Batalla Naval</title>
+    <link rel="stylesheet" href="/librarBatalla.css" />
+    <link rel="stylesheet" href="/mensajeModal.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a
+        class="masthead__brand"
+        href="/salaDeOperaciones.html"
+        aria-label="Volver a la sala de operaciones"
+      >
+        <span class="masthead__icon" aria-hidden="true">⚓</span>
+        <span class="masthead__tagline">Supervisa. Planifica. Combate.</span>
+      </a>
+      <p class="masthead__motto">Cada batalla<br />nos acerca a la victoria</p>
+    </header>
+
+    <main class="battle-page">
+      <section class="battle-card" aria-labelledby="titulo">
+        <div class="battle-card__heading">
+          <div class="battle-card__title">
+            <span class="battle-card__symbol" aria-hidden="true">☸</span>
+            <span class="battle-card__symbol" aria-hidden="true">⛰</span>
+            <h1 id="titulo"></h1>
+          </div>
+          <p class="battle-card__meta">
+            <span class="battle-card__item">
+              <span class="battle-card__symbol" aria-hidden="true">⚔</span>
+              <span id="ronda">Ronda #</span>
+            </span>
+            <span class="battle-card__item">
+              <span class="battle-card__symbol" aria-hidden="true">⌖</span>
+              <span>Estado:</span>
+              <span id="estado" class="badge" aria-live="polite"></span>
+            </span>
+          </p>
+        </div>
+
+        <div id="tablero" class="battle-card__board"></div>
+
+        <button id="volver-a-sala" class="action-button" type="button">
+          <span aria-hidden="true">‹</span>
+          <span id="texto-volver">Volver a la sala de operaciones</span>
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>“Grandes mares forjan grandes estrategias.”</p>
+    </footer>
+
+    <script type="module">
+      import CommandDispatcher from "/CommandDispatcher.js";
+      import {
+        crearVista,
+        crearTablero,
+        mostrarTexto,
+        establecerTitulo,
+        irA,
+      } from "/vistaComun.js";
+
+      const parametros = new URLSearchParams(window.location.search);
+      const lugar = parametros.get("lugar");
+
+      const view = crearVista("LibrarBatalla", {
+        urlInicio: "/librarBatalla/iniciar",
+        dataInicio: { lugar },
+      });
+
+      crearTablero("tablero", (endpoint, datos = {}) =>
+        // El tablero envía coordenadaVertical/coordenadaHorizontal; el presentador espera fila/columna.
+        CommandDispatcher.submit(`/librarBatalla${endpoint}`, {
+          fila: datos.coordenadaVertical,
+          columna: datos.coordenadaHorizontal,
+        }),
+      );
+
+      view.handler("titulo", establecerTitulo);
+
+      view.handler("ronda", (numero) => {
+        mostrarTexto("ronda", `Ronda #${numero}`);
+      });
+
+      view.handler("estadoBatalla", (estado) => {
+        mostrarTexto("estado", estado);
+      });
+
+      view.handler("claseEstadoBatalla", (clase) => {
+        document.getElementById("estado").className = `badge ${clase}`;
+      });
+
+      view.handler("botonParaVolverASalaDeOperaciones", (texto) => {
+        mostrarTexto("texto-volver", texto);
+      });
+
+      view.handler("redirigir", irA);
+
+      document.getElementById("volver-a-sala").addEventListener("click", () => {
+        irA("/salaDeOperaciones.html");
+      });
+
+      CommandDispatcher.startView(view);
+    </script>
+  </body>
+</html>

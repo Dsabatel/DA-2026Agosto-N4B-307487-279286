@@ -49,17 +49,19 @@ class PresentadorSalaOperacionesTest {
         List<?> batallas = (List<?>) parametro(respuesta, "batallas");
         BatallaSalaOperacionesDto batallaDto = (BatallaSalaOperacionesDto) batallas.get(0);
         assertAll(
-                () -> assertEquals(6, respuesta.getCommands().size()),
+                () -> assertEquals(7, respuesta.getCommands().size()),
                 () -> assertEquals(2, parametro(respuesta, "totalBatallasGanadas")),
                 () -> assertEquals(1, parametro(respuesta, "totalBatallasPerdidas")),
                 () -> assertEquals(66, parametro(respuesta, "exitoDeLaCampania")),
                 () -> assertEquals("Iniciar nueva batalla",
                         parametro(respuesta, "botonParaIniciarNuevaBatalla")),
-                () -> assertEquals("Entrar", parametro(respuesta, "botonParaAccederALaBatalla")),
+                () -> assertEquals("Entrar >", parametro(respuesta, "botonParaAccederALaBatalla")),
                 () -> assertEquals("Bahia del trueno", batallaDto.getLugarDelCombate()),
                 () -> assertEquals(8, batallaDto.getAnchoOceano()),
                 () -> assertEquals(6, batallaDto.getAltoOceano()),
-                () -> assertEquals("COMBATE", batallaDto.getEstado()),
+                () -> assertEquals("En combate", batallaDto.getEtiquetaEstado()),
+                () -> assertEquals("status--alerta", batallaDto.getClaseEstado()),
+                () -> assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", batallaDto.getUrlEntrar()),
                 () -> assertEquals(10, batallaDto.getTamanioTotalFlota()),
                 () -> assertEquals(7, batallaDto.getPartesSanasMaquina()),
                 () -> assertEquals(8, batallaDto.getPartesSanasHumano()));

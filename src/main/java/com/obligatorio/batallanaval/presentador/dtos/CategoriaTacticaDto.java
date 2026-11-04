@@ -17,10 +17,6 @@ public class CategoriaTacticaDto {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
     public static List<CategoriaTacticaDto> listaDtos(List<CategoriaTactica> categoriasTactica) {
         List<CategoriaTacticaDto> dtos = new ArrayList<>();
         for (CategoriaTactica ct : categoriasTactica) {

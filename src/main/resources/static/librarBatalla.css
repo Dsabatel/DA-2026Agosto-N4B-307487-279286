@@ -1,0 +1,344 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1a2b39;
+  background: #10283a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --navy: #10283a;
+  --paper: #f5f2eb;
+  --blue: #28638a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px clamp(16px, 5vw, 72px) 24px;
+  background:
+    linear-gradient(180deg, rgba(11, 32, 46, 0.28), rgba(11, 32, 46, 0.86)),
+    radial-gradient(ellipse at 50% 12%, #8ba2aa 0, #416578 42%, #142c3c 100%);
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0.42;
+  background:
+    repeating-linear-gradient(172deg, transparent 0 34px, rgba(211, 224, 221, 0.12) 35px 36px),
+    linear-gradient(90deg, rgba(9, 27, 38, 0.55), transparent 20% 80%, rgba(9, 27, 38, 0.55));
+}
+
+.masthead {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow: hidden;
+  padding: 17px 30px;
+  border: 1px solid rgba(204, 217, 219, 0.25);
+  border-radius: 9px 9px 0 0;
+  color: #f6f4ef;
+  background:
+    linear-gradient(105deg, rgba(12, 31, 45, 0.97), rgba(27, 53, 69, 0.94)),
+    var(--navy);
+  box-shadow: 0 12px 26px rgba(3, 15, 23, 0.2);
+}
+
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead__icon {
+  color: #dce6e6;
+  font-size: 52px;
+  line-height: 1;
+}
+
+.masthead__tagline,
+.masthead__motto {
+  color: #afc0c8;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.masthead__motto {
+  margin: 0;
+  padding-right: 10px;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.battle-page {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 22px clamp(14px, 2.5vw, 30px) 26px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px rgba(3, 15, 23, 0.35);
+}
+
+.battle-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid #d8d7d1;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.battle-card__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #d8d7d1;
+}
+
+.battle-card__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.battle-card__title h1 {
+  margin: 0;
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.1;
+}
+
+.battle-card__symbol {
+  color: #17364b;
+  font-size: 24px;
+}
+
+.battle-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #24465b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.battle-card__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.battle-card__item + .battle-card__item {
+  padding-left: 18px;
+  border-left: 1px solid #b8c4ca;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 92px;
+  padding: 5px 10px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.status--exito {
+  border-color: #b6d1bd;
+  color: #24583a;
+  background: #d6e8d9;
+}
+
+.status--peligro {
+  border-color: #e0b4ae;
+  color: #8f302b;
+  background: #f0d2cd;
+}
+
+.status--alerta {
+  border-color: #ddc98b;
+  color: #745620;
+  background: #f2e5bc;
+}
+
+.status--neutral {
+  border-color: #cecfcb;
+  color: #414b50;
+  background: #e5e6e3;
+}
+
+.battle-card__board {
+  display: flex;
+  width: 100%;
+  min-height: 200px;
+  justify-content: center;
+  margin-inline: auto;
+  padding: 0;
+}
+
+.battle-card__board .battle-ship-board-set {
+  gap: 24px;
+}
+
+.battle-card__board .battle-ship-board-panel {
+  padding: 0;
+  gap: 0;
+}
+
+.battle-card__board .battle-ship-board-title {
+  height: 24px;
+  color: #172e3f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.battle-card__board .battle-ship-board {
+  border-color: #b6c4ca;
+  box-shadow: 0 2px 7px rgba(16, 40, 58, 0.13);
+}
+
+.battle-card__board .battle-ship-board-cell {
+  border-color: rgba(53, 104, 143, 0.28);
+  background: #8dbcea;
+}
+
+.battle-card__board .battle-ship-board-cell:hover,
+.battle-card__board .battle-ship-board-cell.battle-ship-board-cell-hovered {
+  background: #72abe0;
+}
+
+.battle-card__board .battle-ship-board-index {
+  background: #858b8c;
+}
+
+.battle-card__board .battle-ship-board-bajas {
+  border-radius: 0 0 4px 4px;
+  background: #a7cfad;
+}
+
+.action-button {
+  display: flex;
+  justify-self: start;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: linear-gradient(#44875e, #286443);
+  box-shadow: 0 2px 0 #184b31, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.action-button:hover {
+  filter: brightness(1.08);
+}
+
+.action-button:active {
+  transform: translateY(1px);
+}
+
+.action-button:focus-visible {
+  outline: 3px solid #e6b95c;
+  outline-offset: 3px;
+}
+
+.action-button span:first-child {
+  font-size: 18px;
+  line-height: 0.8;
+}
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding-top: 19px;
+  color: #d2dce0;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.footer::after {
+  width: 112px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b8c9ce, transparent);
+  content: "";
+}
+
+@media (max-width: 700px) {
+  .masthead__motto {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 14px 10px 20px;
+  }
+
+  .masthead {
+    min-height: auto;
+    padding: 17px;
+  }
+
+  .masthead__brand {
+    gap: 12px;
+  }
+
+  .masthead__icon {
+    font-size: 38px;
+  }
+
+  .battle-page {
+    padding: 14px 10px 12px;
+  }
+
+  .action-button {
+    width: 100%;
+    min-height: 55px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -38,6 +38,7 @@ body::before {
 .masthead {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   min-height: 100px;
   align-items: center;
   justify-content: space-between;
@@ -78,15 +79,6 @@ body::before {
 .masthead__motto {
   margin: 0 95px 0 auto;
   line-height: 1.5;
-}
-
-.masthead__ship {
-  position: absolute;
-  right: 24px;
-  bottom: -16px;
-  color: #dce6e6;
-  font-size: 76px;
-  opacity: 0.72;
 }
 
 .preparation {
@@ -403,8 +395,7 @@ select:focus-visible {
     font-size: 9px;
   }
 
-  .masthead__motto,
-  .masthead__ship {
+  .masthead__motto {
     display: none;
   }
 

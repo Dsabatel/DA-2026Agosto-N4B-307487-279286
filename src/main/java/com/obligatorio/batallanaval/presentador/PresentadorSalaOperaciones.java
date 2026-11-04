@@ -14,7 +14,7 @@ import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 
 @RestController
 @RequestMapping("/salaOperaciones")
-public class PresentadorSalaOperaciones {
+public class PresentadorSalaOperaciones extends PresentadorBase {
 
     private Fachada fachada;
 
@@ -28,8 +28,9 @@ public class PresentadorSalaOperaciones {
                 totalBatallasPerdidas(),
                 exitoDeLaCampania(),
                 batallas(),
-                botonParaIniciarNuevaBatalla(),
-                botonParaAccederALaBatalla());
+                boton("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla"),
+                boton("botonParaAccederALaBatalla", "Entrar >"),
+                titulo("Sala de operaciones"));
     }
 
     // ============================== Command ================================
@@ -39,7 +40,20 @@ public class PresentadorSalaOperaciones {
         if (batallas == null || batallas.contains(null)) {
             return new Command("batallas", new ArrayList<>());
         }
-        return new Command("batallas", BatallaSalaOperacionesDto.listaDtos(batallas));
+        return new Command("batallas", listaDtos(batallas));
+    }
+
+    private List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) {
+        List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
+        for (Batalla batalla : batallas) {
+            dtos.add(new BatallaSalaOperacionesDto(batalla, etiquetaDeEstado(batalla.getEstadoBatalla()),
+                    claseDeEstado(batalla.getEstadoBatalla()), urlParaEntrar(batalla)));
+        }
+        return dtos;// TODO revisar
+    }
+
+    private String urlParaEntrar(Batalla batalla) {
+        return urlConLugar(paginaDeBatalla(batalla), batalla.getLugar());
     }
 
     private Command exitoDeLaCampania() {
@@ -52,13 +66,5 @@ public class PresentadorSalaOperaciones {
 
     private Command totalBatallasGanadas() {
         return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
-    }
-
-    private Command botonParaAccederALaBatalla() {
-        return new Command("botonParaAccederALaBatalla", "Entrar");
-    }
-
-    private Command botonParaIniciarNuevaBatalla() {
-        return new Command("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla");
     }
 }

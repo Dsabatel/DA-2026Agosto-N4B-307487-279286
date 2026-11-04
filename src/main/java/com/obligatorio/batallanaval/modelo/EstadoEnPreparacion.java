@@ -36,8 +36,17 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     }
 
     @Override
-    public Barco ubicarProximoBarcoHumano(int y, int x, Orientacion orientacion) throws IngresoInvalidoException {
-        return getBatalla().ejecutarUbicarProximoBarcoHumano(y, x, orientacion);
+    public Barco ubicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion) throws IngresoInvalidoException {
+        return getBatalla().ejecutarUbicarProximoBarcoHumano(fila, columna, orientacion);
     }
 
+    @Override
+    public void librarBatalla() throws IngresoInvalidoException {
+        getBatalla().ejecutarLibrarBatalla();
+    }
+
+    @Override
+    public void gestionarRonda(int fila, int columna) throws IngresoInvalidoException {
+        throw new IngresoInvalidoException("Batalla en preparación, no es posible disparar");
+    }
 }

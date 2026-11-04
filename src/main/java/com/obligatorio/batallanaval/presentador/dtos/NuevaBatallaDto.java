@@ -7,8 +7,8 @@ public class NuevaBatallaDto {
 
     private String lugar;
     private int tactica;
-    private Integer x;
-    private Integer y;
+    private Integer columnas;
+    private Integer filas;
     private List<BarcoCantidadesDto> listaCantidades = new ArrayList<>();
 
     public NuevaBatallaDto() {
@@ -30,20 +30,20 @@ public class NuevaBatallaDto {
         this.tactica = tactica;
     }
 
-    public Integer getX() {
-        return x;
+    public Integer getColumnas() {
+        return columnas;
     }
 
-    public void setX(Integer x) {
-        this.x = x;
+    public void setColumnas(Integer columnas) {
+        this.columnas = columnas;
     }
 
-    public Integer getY() {
-        return y;
+    public Integer getFilas() {
+        return filas;
     }
 
-    public void setY(Integer y) {
-        this.y = y;
+    public void setFilas(Integer filas) {
+        this.filas = filas;
     }
 
     public List<BarcoCantidadesDto> getListaCantidades() {

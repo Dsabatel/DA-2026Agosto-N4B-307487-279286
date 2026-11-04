@@ -7,7 +7,7 @@ public class ReglaVictoria {
     private ReglaVictoria() {
     }
 
-    public static synchronized ReglaVictoria getInstancia() {
+    public static ReglaVictoria getInstancia() {
         if (instancia == null) {
             instancia = new ReglaVictoria();
         }

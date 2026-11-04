@@ -19,7 +19,6 @@
         <span class="masthead__tagline">Supervisa. Planifica. Combate.</span>
       </a>
       <p class="masthead__motto">Cada batalla<br />nos acerca a la victoria</p>
-      <span class="masthead__ship" aria-hidden="true">🚢</span>
     </header>
 
     <main class="preparation">
@@ -69,11 +68,11 @@
           </div>
 
           <label for="ancho">Celdas horizontales (ancho)</label>
-          <input id="ancho" name="x" type="number" step="1" />
+          <input id="ancho" name="columnas" type="number" step="1" />
           <small id="minimo-ancho"></small>
 
           <label for="alto">Celdas verticales (alto)</label>
-          <input id="alto" name="y" type="number" step="1" />
+          <input id="alto" name="filas" type="number" step="1" />
           <small id="minimo-alto"></small>
         </section>
 
@@ -121,24 +120,22 @@
 
     <script type="module">
       import CommandDispatcher from "/CommandDispatcher.js";
-      import { mostrarMensajeModal } from "/mensajeModal.js";
+      import {
+        crearVista,
+        mostrarTexto,
+        establecerTitulo,
+        irA,
+      } from "/vistaComun.js";
 
       const formulario = document.getElementById("configuracion-batalla");
-      const vista = CommandDispatcher.registerView("PrepararBatalla", {
+      const vista = crearVista("PrepararBatalla", {
         urlInicio: "/nuevaBatalla/iniciar",
-        onException: (mensaje) => mostrarMensajeModal(mensaje),
-        onError: (status, texto) => {
-          mostrarMensajeModal(texto || `Error de comunicación (${status}).`);
-        },
       });
 
-      vista.handler("titulo", (titulo) => {
-        document.getElementById("titulo").textContent = titulo;
-        document.title = `${titulo} | Batalla Naval`;
-      });
+      vista.handler("titulo", establecerTitulo);
 
       vista.handler("leyendaDeAccion", (texto) => {
-        document.getElementById("leyenda-accion").textContent = texto;
+        mostrarTexto("leyenda-accion", texto);
       });
 
       vista.handler("categoriasTactica", (tacticas) => {
@@ -196,10 +193,8 @@
         ["ancho", "alto"].forEach((id) => {
           document.getElementById(id).min = minimo;
         });
-        document.getElementById("minimo-ancho").textContent =
-          `Mínimo: ${minimo}`;
-        document.getElementById("minimo-alto").textContent =
-          `Mínimo: ${minimo}`;
+        mostrarTexto("minimo-ancho", `Mínimo: ${minimo}`);
+        mostrarTexto("minimo-alto", `Mínimo: ${minimo}`);
       });
 
       vista.handler("maximoDeCeldas", (maximo) => {
@@ -228,26 +223,24 @@
       });
 
       vista.handler("botonParaVolverASalaDeOperaciones", (texto) => {
-        document.getElementById("texto-volver").textContent = texto;
+        mostrarTexto("texto-volver", texto);
       });
 
-      vista.handler("botonParaContiuarADesplegar", (texto) => {
-        document.getElementById("texto-continuar").textContent = texto;
+      vista.handler("botonParaContinuarADesplegar", (texto) => {
+        mostrarTexto("texto-continuar", texto);
       });
 
-      vista.handler("lugarParaDesplegarFlota", (lugar) => {
+      vista.handler("lugarDeCombate", (lugar) => {
         const parametros = new URLSearchParams({ lugar });
-        window.location.assign(`/desplegarFlota.html?${parametros.toString()}`);
+        irA(`/desplegarFlota.html?${parametros.toString()}`);
       });
 
       document.getElementById("volver-a-sala").addEventListener("click", () => {
-        window.location.assign("/salaDeOperaciones.html");
+        irA("/salaDeOperaciones.html");
       });
 
       document.getElementById("continuar").addEventListener("click", () => {
         const datos = Object.fromEntries(new FormData(formulario));
-        datos.x = datos.x;
-        datos.y = datos.y;
 
         CommandDispatcher.submit("/nuevaBatalla/desplegarFlota", datos);
       });

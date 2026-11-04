@@ -23,7 +23,7 @@ import com.obligatorio.batallanaval.presentador.dtos.NuevaBatallaDto;
 
 @RestController
 @RequestMapping("/nuevaBatalla")
-public class PresentadorNuevaBatalla {
+public class PresentadorNuevaBatalla extends PresentadorBase {
 
     private Fachada fachada;
 
@@ -35,14 +35,15 @@ public class PresentadorNuevaBatalla {
     public Commands iniciar() {
         return Commands.create(categoriasTactica(),
                 categoriasBarco(),
-                titulo(),
+                titulo("Preparar una nueva batalla"),
                 leyendaDeAccion(),
                 maximoDeCeldas(),
                 minimoDeCeldas(),
                 maximoDeBarcosPorCategoria(),
                 minimoDeBarcosPorCategoria(),
-                botonParaVolverASalaDeOperaciones(),
-                botonParaContiuarADesplegar());
+                boton("botonParaVolverASalaDeOperaciones",
+                        "Volver a la sala de operaciones"),
+                boton("botonParaContinuarADesplegar", "Continuar"));
     }
 
     @PostMapping("/desplegarFlota")
@@ -57,17 +58,13 @@ public class PresentadorNuevaBatalla {
         Batalla nuevaBatalla = fachada.agregarBatalla(
                 datos.getLugar(),
                 categoriaTactica,
-                datos.getX(),
-                datos.getY(),
+                datos.getColumnas(),
+                datos.getFilas(),
                 categoriasBarco);
-        return Commands.create(lugarParaDesplegarFlota(nuevaBatalla.getLugar()));
+        return Commands.create(lugarDeCombate(nuevaBatalla));
     }
 
     // ============================== Command ================================
-
-    private Command lugarParaDesplegarFlota(String lugar) {
-        return new Command("lugarParaDesplegarFlota", lugar);
-    }
 
     private Command minimoDeBarcosPorCategoria() {
         return new Command("minimoDeBarcosPorCategoria", Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA);
@@ -75,14 +72,6 @@ public class PresentadorNuevaBatalla {
 
     private Command maximoDeBarcosPorCategoria() {
         return new Command("maximoDeBarcosPorCategoria", Flota.MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA);
-    }
-
-    private Command botonParaContiuarADesplegar() {
-        return new Command("botonParaContiuarADesplegar", "Continuar");
-    }
-
-    private Command botonParaVolverASalaDeOperaciones() {
-        return new Command("botonParaVolverASalaDeOperaciones", "Volver a la sala de operaciones");
     }
 
     private Command minimoDeCeldas() {
@@ -94,12 +83,8 @@ public class PresentadorNuevaBatalla {
     }
 
     private Command leyendaDeAccion() {
-        return new Command("leyendaDeAccion", "Ingrese una cantidad entre " + Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA
+        return leyendaDeAccion("Ingrese una cantidad entre " + Flota.MINIMA_CANTIDAD_BARCOS_POR_CATEGORIA
                 + " y " + Flota.MAXIMA_CANTIDAD_BARCOS_POR_CATEGORIA + " para cada tipo de barco");
-    }
-
-    private Command titulo() {
-        return new Command("titulo", "Preparar una nueva batalla");
     }
 
     private Command categoriasBarco() {
@@ -137,16 +122,16 @@ public class PresentadorNuevaBatalla {
 
     private void validarDatos(NuevaBatallaDto datos, List<CategoriaTactica> ct) throws IngresoInvalidoException {
         validarTactica(datos.getTactica(), ct);
-        validarDimensiones(datos.getX(), datos.getY());
+        validarDimensiones(datos.getColumnas(), datos.getFilas());
     }
 
-    private void validarDimensiones(Integer x, Integer y) throws IngresoInvalidoException {
-        if (x == null) {
+    private void validarDimensiones(Integer columnas, Integer filas) throws IngresoInvalidoException {
+        if (columnas == null) {
             throw new IngresoInvalidoException(
                     "Debe indicar la cantidad de celdas horizontales");
         }
 
-        if (y == null) {
+        if (filas == null) {
             throw new IngresoInvalidoException(
                     "Debe indicar la cantidad de celdas verticales");
         }

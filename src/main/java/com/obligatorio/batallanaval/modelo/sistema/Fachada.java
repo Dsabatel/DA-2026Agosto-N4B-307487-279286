@@ -18,7 +18,7 @@ public class Fachada {
     private Fachada() {
     }
 
-    public static synchronized Fachada getInstancia() {
+    public static Fachada getInstancia() {
         if (instancia == null) {
             instancia = new Fachada();
         }
@@ -33,9 +33,9 @@ public class Fachada {
         return sCatalogos.agregarCategoriaTactica(nombre);
     }
 
-    public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int x, int y,
+    public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int columnas, int filas,
             List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
-        return sBatalla.agregarBatalla(lugar, categoriaTactica, x, y, categoriasBarcoFlota);
+        return sBatalla.agregarBatalla(lugar, categoriaTactica, columnas, filas, categoriasBarcoFlota);
     }
 
     public int contarBatallasEnEstado(NombreEstadoBatalla estado) {
