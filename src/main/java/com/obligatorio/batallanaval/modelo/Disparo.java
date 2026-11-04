@@ -8,9 +8,8 @@ public class Disparo {
 
     private Barco barcoHundido;
 
-    public Disparo(Celda celda) throws IngresoInvalidoException {
+    public Disparo(Celda celda) {
         this.celda = celda;
-        this.celda.setDisparo(this);
     }
 
     void setBarcoHundido(Barco barco) {

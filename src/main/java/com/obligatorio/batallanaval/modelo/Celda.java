@@ -26,7 +26,7 @@ public class Celda {
         return barco;
     }
 
-    public void setDisparo(Disparo disparo) throws IngresoInvalidoException {
+    void registrarDisparo(Disparo disparo) throws IngresoInvalidoException {
         if (fueDisparada()) {
             throw new IngresoInvalidoException("La celda ya fue disparada");
         }

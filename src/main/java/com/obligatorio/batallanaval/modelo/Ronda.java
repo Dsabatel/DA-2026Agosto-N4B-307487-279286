@@ -14,12 +14,14 @@ public class Ronda {
     private void setDisparoHumano(Celda celdaMaquina) throws IngresoInvalidoException {
         Disparo disparo = new Disparo(celdaMaquina);
         disparo.validar();
+        celdaMaquina.registrarDisparo(disparo);
         disparoHumano = disparo;
     }
 
     public void setDisparoMaquina(Celda celdaHumano) throws IngresoInvalidoException {
         Disparo disparo = new Disparo(celdaHumano);
         disparo.validar();
+        celdaHumano.registrarDisparo(disparo);
         disparoMaquina = disparo;
     }
 
