@@ -1,5 +1,19 @@
 import CommandDispatcher from '/CommandDispatcher.js';
+import BattleShipBoard from '/BattleShipBoard.js';
 import { mostrarMensajeModal } from '/mensajeModal.js';
+
+export function crearTablero(idContenedor, enviar) {
+  const dispatcherDelTablero = {
+    mapFunctions: (...argumentos) => CommandDispatcher.mapFunctions(...argumentos),
+    submit: enviar,
+  };
+  return new BattleShipBoard(document.getElementById(idContenedor), dispatcherDelTablero, {
+    anchoMaximo: 920,
+    altoMaximo: 560,
+    tamanoFuente: 13,
+    tamanoIcono: 23,
+  });
+}
 
 export function crearVista(nombre, config = {}) {
   return CommandDispatcher.registerView(nombre, {

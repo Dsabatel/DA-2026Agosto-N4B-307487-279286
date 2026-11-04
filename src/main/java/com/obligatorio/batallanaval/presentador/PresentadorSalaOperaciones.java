@@ -49,7 +49,7 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
         List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
         for (Batalla batalla : batallas) {
             dtos.add(new BatallaSalaOperacionesDto(batalla, etiquetaDeEstado(batalla.getEstadoBatalla()),
-                    urlParaEntrar(batalla)));
+                    claseDeEstado(batalla.getEstadoBatalla()), urlParaEntrar(batalla)));
         }
         return dtos;// TODO revisar
     }

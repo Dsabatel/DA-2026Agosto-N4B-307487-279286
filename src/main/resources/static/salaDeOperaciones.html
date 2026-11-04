@@ -147,7 +147,7 @@
 
           const estado = document.createElement('td');
           const etiquetaEstado = document.createElement('span');
-          etiquetaEstado.className = `status status--${batalla.estado.toLowerCase()}`;
+          etiquetaEstado.className = `status ${batalla.claseEstado}`;
           etiquetaEstado.textContent = batalla.etiquetaEstado;
           estado.append(etiquetaEstado);
 

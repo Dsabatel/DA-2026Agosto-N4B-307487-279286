@@ -52,6 +52,19 @@ public abstract class PresentadorBase {
         }
     }
 
+    protected String claseDeEstado(NombreEstadoBatalla estado) {
+        switch (estado) {
+            case PREPARACION:
+                return "status--preparacion";
+            case COMBATE:
+                return "status--combate";
+            case GANADA:
+                return "status--ganada";
+            default:
+                return "status--perdida";
+        }
+    }
+
     protected Command titulo(String texto) {
         return new Command("titulo", texto);
     }

@@ -7,20 +7,20 @@ public class BatallaSalaOperacionesDto {
     private String lugarDelCombate;
     private int anchoOceano;
     private int altoOceano;
-    private String estado;
     private String etiquetaEstado;
+    private String claseEstado;
     private String urlEntrar;
     private int tamanioTotalFlota;
     private int partesSanasMaquina;
     private int partesSanasHumano;
 
-    public BatallaSalaOperacionesDto(Batalla batalla, String etiquetaEstado, String urlEntrar) {
+    public BatallaSalaOperacionesDto(Batalla batalla, String etiquetaEstado, String claseEstado, String urlEntrar) {
         this.etiquetaEstado = etiquetaEstado;
+        this.claseEstado = claseEstado;
         this.urlEntrar = urlEntrar;
         this.lugarDelCombate = batalla.getLugar();
         this.anchoOceano = batalla.getAnchoOceano();
         this.altoOceano = batalla.getAltoOceano();
-        this.estado = batalla.getEstadoBatalla().name();
         this.tamanioTotalFlota = batalla.calcularTamanioTotalFlota();
         this.partesSanasMaquina = batalla.calcularPartesSanasFlotaMaquina();
         this.partesSanasHumano = batalla.calcularPartesSanasFlotaHumana();
@@ -38,12 +38,12 @@ public class BatallaSalaOperacionesDto {
         return altoOceano;
     }
 
-    public String getEstado() {
-        return estado;
-    }
-
     public String getEtiquetaEstado() {
         return etiquetaEstado;
+    }
+
+    public String getClaseEstado() {
+        return claseEstado;
     }
 
     public String getUrlEntrar() {

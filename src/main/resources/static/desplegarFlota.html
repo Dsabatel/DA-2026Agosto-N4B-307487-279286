@@ -89,9 +89,9 @@
 
     <script type="module">
       import CommandDispatcher from "/CommandDispatcher.js";
-      import BattleShipBoard from "/BattleShipBoard.js";
       import {
         crearVista,
+        crearTablero,
         mostrarTexto,
         establecerTitulo,
         irA,
@@ -109,43 +109,22 @@
         dataInicio: { lugar, orientacion: orientacionActual },
       });
 
-      const dispatcherDelTablero = {
-        mapFunctions: (...argumentos) =>
-          CommandDispatcher.mapFunctions(...argumentos),
-        submit: (endpoint, datos = {}) => {
-          // Adapta las rutas y coordenadas del tablero al contrato del presentador.
-          if (endpoint.endsWith("/clickEnAguasHumano")) {
-            return CommandDispatcher.submit(
-              "/desplegarFlota/clickEnAguasHumano",
-              {
-                fila: datos.coordenadaVertical,
-                columna: datos.coordenadaHorizontal,
-                orientacion: orientacionActual,
-              },
-            );
-          }
+      crearTablero("tablero", (endpoint, datos = {}) => {
+        // Adapta las rutas y coordenadas del tablero al contrato del presentador.
+        if (endpoint.endsWith("/clickEnAguasHumano")) {
+          return CommandDispatcher.submit("/desplegarFlota/clickEnAguasHumano", {
+            fila: datos.coordenadaVertical,
+            columna: datos.coordenadaHorizontal,
+            orientacion: orientacionActual,
+          });
+        }
 
-          if (endpoint.endsWith("/clickEnAguasMaquina")) {
-            return CommandDispatcher.submit(
-              "/desplegarFlota/clickEnAguasMaquina",
-              datos,
-            );
-          }
+        if (endpoint.endsWith("/clickEnAguasMaquina")) {
+          return CommandDispatcher.submit("/desplegarFlota/clickEnAguasMaquina", datos);
+        }
 
-          return CommandDispatcher.submit(endpoint, datos);
-        },
-      };
-
-      new BattleShipBoard(
-        document.getElementById("tablero"),
-        dispatcherDelTablero,
-        {
-          anchoMaximo: 920,
-          altoMaximo: 560,
-          tamanoFuente: 13,
-          tamanoIcono: 23,
-        },
-      );
+        return CommandDispatcher.submit(endpoint, datos);
+      });
 
       view.handler("titulo", establecerTitulo);
 

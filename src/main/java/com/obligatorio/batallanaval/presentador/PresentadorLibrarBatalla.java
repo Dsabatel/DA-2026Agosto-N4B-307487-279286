@@ -33,6 +33,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         Commands respuesta = Commands.create(titulo(batalla.getLugar()),
                 ronda(),
                 estadoBatalla(),
+                claseEstadoBatalla(),
                 boton("botonParaVolverASalaDeOperaciones",
                         "Volver a la sala de operaciones"),
                 inicializarTablero(batalla));
@@ -52,7 +53,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     public Commands disparar(@RequestParam int fila, @RequestParam int columna)
             throws IngresoInvalidoException {
         batalla.gestionarRonda(fila, columna);
-        Commands respuesta = Commands.create(ronda(), estadoBatalla());
+        Commands respuesta = Commands.create(ronda(), estadoBatalla(), claseEstadoBatalla());
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);
         resolverEnvioDeComandoBajasMaquina(respuesta);
@@ -61,6 +62,10 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
 
     private Command estadoBatalla() {
         return new Command("estadoBatalla", etiquetaDeEstado(batalla.getEstadoBatalla()));
+    }
+
+    private Command claseEstadoBatalla() {
+        return new Command("claseEstadoBatalla", claseDeEstado(batalla.getEstadoBatalla()));
     }
 
     private Command ronda() {
