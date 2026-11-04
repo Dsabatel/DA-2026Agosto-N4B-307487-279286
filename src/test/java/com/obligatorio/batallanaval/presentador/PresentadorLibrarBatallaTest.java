@@ -82,7 +82,7 @@ class PresentadorLibrarBatallaTest {
 
         Commands respuesta = presentador.iniciar(LUGAR);
 
-        assertEquals("{ 5 }{ 2 }", parametro(respuesta, "bajasEnemigas"));
+        assertEquals("{5} {2}", parametro(respuesta, "bajasEnemigas"));
     }
 
     @Test
@@ -141,7 +141,7 @@ class PresentadorLibrarBatallaTest {
         Commands respuesta = presentador.iniciar(LUGAR);
 
         assertEquals("GANADA", parametro(respuesta, "estadoBatalla"));
-        assertEquals("{ 4 }{ 3 }{ 1 }", parametro(respuesta, "bajasEnemigas"));
+        assertEquals("{4} {3} {1}", parametro(respuesta, "bajasEnemigas"));
     }
 
     @Test
@@ -170,7 +170,7 @@ class PresentadorLibrarBatallaTest {
         Commands respuesta = presentador.disparar(1, 1);
 
         assertEquals("GANADA", parametro(respuesta, "estadoBatalla"));
-        assertEquals("{ 2 }", parametro(respuesta, "bajasEnemigas"));
+        assertEquals("{2}", parametro(respuesta, "bajasEnemigas"));
     }
 
     @Test

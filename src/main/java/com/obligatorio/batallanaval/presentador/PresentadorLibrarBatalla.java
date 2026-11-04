@@ -87,8 +87,13 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
             return;
         }
         String bajas = "";
+        boolean esPrimero = true;
         for (Integer integer : tamanios) {
-            bajas += "{ " + integer + " }";
+            if (!esPrimero) {
+                bajas += " ";
+            }
+            bajas += "{" + integer + "}";
+            esPrimero = false;
         }
         respuesta.add(new Command("bajasEnemigas", bajas));
     }
