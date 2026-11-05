@@ -7,11 +7,14 @@ import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 public class JugadorMaquina extends Jugador {
 
     private Tactica tactica;
+    private EstrategiaDespliegue estrategiaDespliegue;
 
     public JugadorMaquina(CategoriaTactica categoriaTactica, int columnas, int filas,
-            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+            List<CategoriaBarco> categoriasBarcoFlota, EstrategiaDespliegue estrategiaDespliegue)
+            throws IngresoInvalidoException {
         super(columnas, filas, categoriasBarcoFlota);
         tactica = FabricaTactica.crearTactica(categoriaTactica);
+        this.estrategiaDespliegue = estrategiaDespliegue;
     }
 
     @Override
@@ -31,8 +34,7 @@ public class JugadorMaquina extends Jugador {
     }
 
     public void desplegarFlota() throws IngresoInvalidoException {
-        getOceano().desplegarFlotaAleatoriamente(
-                getBarcosNoDesplegadosOrdenadosPorTamanioDesc());
+        estrategiaDespliegue.desplegar(this);
     }
 
 }

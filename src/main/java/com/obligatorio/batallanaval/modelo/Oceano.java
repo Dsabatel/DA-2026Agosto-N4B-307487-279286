@@ -179,8 +179,7 @@ public class Oceano {
         int primeraColumnaARevisar = Math.max(0, columna - 1);
         int ultimaColumnaARevisar = Math.min(tablero[0].length - 1, ultimaColumna + 1);
         for (int filaRevisada = primeraFilaARevisar; filaRevisada <= ultimaFilaARevisar; filaRevisada++) {
-            for (int columnaRevisada = primeraColumnaARevisar; columnaRevisada <= ultimaColumnaARevisar;
-                    columnaRevisada++) {
+            for (int columnaRevisada = primeraColumnaARevisar; columnaRevisada <= ultimaColumnaARevisar; columnaRevisada++) {
                 if (tablero[filaRevisada][columnaRevisada].getBarco() != null) {
                     throw new IngresoInvalidoException(
                             "El barco no puede tocar otro barco, ni siquiera en diagonal");
@@ -233,12 +232,12 @@ public class Oceano {
             return true;
         }
         Barco barco = barcos.get(indice);
-        List<PosicionBarco> posiciones = generarPosiciones(barco);
+        List<UbicacionBarco> posiciones = generarPosiciones(barco);
         Collections.shuffle(posiciones, new Random());
-        for (PosicionBarco posicion : posiciones) {
+        for (UbicacionBarco posicion : posiciones) {
             try {
                 desplegarProximoBarco(
-                        barco, posicion.fila, posicion.columna, posicion.orientacion);
+                        barco, posicion.getFila(), posicion.getColumna(), posicion.getOrientacion());
             } catch (IngresoInvalidoException posicionInvalida) {
                 continue;
             }
@@ -250,18 +249,18 @@ public class Oceano {
         return false;
     }
 
-    private List<PosicionBarco> generarPosiciones(Barco barco) {
-        List<PosicionBarco> posiciones = new ArrayList<>();
+    private List<UbicacionBarco> generarPosiciones(Barco barco) {
+        List<UbicacionBarco> posiciones = new ArrayList<>();
         int tamanio = barco.getTamanio();
         for (int fila = 0; fila < tablero.length; fila++) {
             for (int columna = 0; columna < tablero[0].length; columna++) {
                 if (tamanio <= tablero[0].length - columna) {
                     posiciones.add(
-                            new PosicionBarco(fila, columna, Orientacion.HORIZONTAL));
+                            new UbicacionBarco(fila, columna, Orientacion.HORIZONTAL));
                 }
                 if (tamanio > 1 && tamanio <= tablero.length - fila) {
                     posiciones.add(
-                            new PosicionBarco(fila, columna, Orientacion.VERTICAL));
+                            new UbicacionBarco(fila, columna, Orientacion.VERTICAL));
                 }
             }
         }
@@ -275,18 +274,6 @@ public class Oceano {
                     celda.quitarBarco();
                 }
             }
-        }
-    }
-
-    private static class PosicionBarco {
-        private final int fila;
-        private final int columna;
-        private final Orientacion orientacion;
-
-        private PosicionBarco(int fila, int columna, Orientacion orientacion) {
-            this.fila = fila;
-            this.columna = columna;
-            this.orientacion = orientacion;
         }
     }
 

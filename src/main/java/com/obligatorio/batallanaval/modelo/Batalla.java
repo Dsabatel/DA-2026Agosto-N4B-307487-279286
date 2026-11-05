@@ -17,10 +17,12 @@ public class Batalla {
     private ReglaVictoria reglaVictoria;
 
     public Batalla(String lugar, CategoriaTactica categoriaTactica, int columnas, int filas,
-            List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
+            List<CategoriaBarco> categoriasBarcoFlota, EstrategiaDespliegue estrategiaDespliegueMaquina)
+            throws IngresoInvalidoException {
         this.lugar = Utilidad.formatearNombre(lugar);
         estadoBatalla = new EstadoEnPreparacion(this);
-        jugadorMaquina = new JugadorMaquina(categoriaTactica, columnas, filas, categoriasBarcoFlota);
+        jugadorMaquina = new JugadorMaquina(categoriaTactica, columnas, filas, categoriasBarcoFlota,
+                estrategiaDespliegueMaquina);
         jugadorHumano = new JugadorHumano(columnas, filas, categoriasBarcoFlota);
         reglaVictoria = ReglaVictoria.getInstancia();
     }
@@ -233,7 +235,7 @@ public class Batalla {
 
     protected Barco ejecutarUbicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
-        return jugadorHumano.ubicarProximoBarcoHumano(fila, columna, orientacion);
+        return jugadorHumano.ubicarProximoBarco(fila, columna, orientacion);
     }
 
     public void librarBatalla() throws IngresoInvalidoException {
@@ -268,4 +270,5 @@ public class Batalla {
                 jugadorMaquina.obtenerPosicionProximoDisparo(jugadorHumano.getOceano(), ultimaPosicionMaquina));
         finalizarSiHayGanador();
     }
+
 }
