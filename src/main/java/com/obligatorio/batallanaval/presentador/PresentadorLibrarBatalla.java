@@ -34,13 +34,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         if (batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
-        Commands respuesta = Commands.create(titulo(batalla.getLugar()),
-                ronda(),
-                estadoBatalla(),
-                claseEstadoBatalla(),
-                boton("botonParaVolverASalaDeOperaciones",
-                        "Volver a la sala de operaciones"),
-                inicializarTablero(batalla));
+        Commands respuesta = comandosIniciales();
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);
         resolverEnvioDeComandoBajasMaquina(respuesta);
@@ -111,4 +105,14 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         return bajas;
     }
 
+    private Commands comandosIniciales()
+            throws IngresoInvalidoException {
+        return Commands.create(titulo(batalla.getLugar()),
+                ronda(),
+                estadoBatalla(),
+                claseEstadoBatalla(),
+                boton("botonParaVolverASalaDeOperaciones",
+                        "Volver a la sala de operaciones"),
+                inicializarTablero(batalla));
+    }
 }
