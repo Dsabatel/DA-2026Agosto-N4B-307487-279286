@@ -24,9 +24,12 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
 
     @PostMapping("/iniciar")
     public Commands iniciar() {
-        return Commands.create(totalBatallasGanadas(),
-                totalBatallasPerdidas(),
-                exitoDeLaCampania(),
+        int ganadas = fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA);
+        int perdidas = fachada.contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA);
+        return Commands.create(totalBatallasGanadas(ganadas),
+                totalBatallasPerdidas(perdidas),
+                exitoDeLaCampaniaPorcentaje(),
+                exitoDeLaCampaniaTexto((ganadas + perdidas), ganadas),
                 batallas(),
                 boton("botonParaIniciarNuevaBatalla", "Iniciar nueva batalla"),
                 boton("botonParaAccederALaBatalla", "Entrar >"),
@@ -56,15 +59,20 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
         return urlConLugar(paginaDeBatalla(batalla), batalla.getLugar());
     }
 
-    private Command exitoDeLaCampania() {
-        return new Command("exitoDeLaCampania", fachada.exitoCampania());
+    private Command exitoDeLaCampaniaPorcentaje() {
+        return new Command("exitoDeLaCampaniaPorcentaje", fachada.exitoCampania());
     }
 
-    private Command totalBatallasPerdidas() {
-        return new Command("totalBatallasPerdidas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA));
+    private Command exitoDeLaCampaniaTexto(int total, int ganadas) {
+        return new Command("exitoDeLaCampaniaTexto", "(" + ganadas + " de " + total + " batallas)");
     }
 
-    private Command totalBatallasGanadas() {
-        return new Command("totalBatallasGanadas", fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA));
+    private Command totalBatallasPerdidas(int perdidas) {
+        return new Command("totalBatallasPerdidas", perdidas);
     }
+
+    private Command totalBatallasGanadas(int ganadas) {
+        return new Command("totalBatallasGanadas", ganadas);
+    }
+
 }

@@ -57,6 +57,7 @@
               <span id="exito-campania">—</span
               ><span class="metric__percent">%</span>
             </p>
+            <p id="texto-exito-campania" class="metric__hint"></p>
           </div>
         </article>
         <button
@@ -138,8 +139,12 @@
         mostrarTexto("total-batallas-perdidas", total);
       });
 
-      view.handler("exitoDeLaCampania", (porcentaje) => {
+      view.handler("exitoDeLaCampaniaPorcentaje", (porcentaje) => {
         mostrarTexto("exito-campania", porcentaje);
+      });
+
+      view.handler("exitoDeLaCampaniaTexto", (texto) => {
+        mostrarTexto("texto-exito-campania", texto);
       });
 
       view.handler("batallas", (batallas) => {

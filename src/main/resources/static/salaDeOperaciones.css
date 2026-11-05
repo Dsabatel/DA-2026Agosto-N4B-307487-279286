@@ -170,6 +170,12 @@ body::before {
   font-size: 24px;
 }
 
+.metric__hint {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #5a5a5a;
+}
+
 .button {
   border: 0;
   border-radius: 5px;
