@@ -56,7 +56,7 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     @PostMapping("/clickEnAguasMaquina")
     public Commands disparar(@RequestParam int fila, @RequestParam int columna)
             throws IngresoInvalidoException {
-        batalla.gestionarRonda(fila, columna);
+        batalla.gestionarRonda(fila, columna);// TODO en postman patea, no hay batalla.
         Commands respuesta = Commands.create(ronda(), estadoBatalla(), claseEstadoBatalla());
         poblarOceanoHumano(respuesta);
         poblarOceanoMaquina(respuesta);

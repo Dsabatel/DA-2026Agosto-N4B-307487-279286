@@ -257,7 +257,7 @@ public class Batalla {
         estadoBatalla.gestionarRonda(fila, columna);
     }
 
-    public void ejecutarGestionarRonda(int fila, int columna) throws IngresoInvalidoException {
+    protected void ejecutarGestionarRonda(int fila, int columna) throws IngresoInvalidoException {
         Celda celdaMaquina = getCeldaDeOceanoMaquina(fila, columna);
         Celda ultimaPosicionMaquina = getUltimaPosicionDisparadaMaquina();
         Ronda rondaNueva = agregarRonda(celdaMaquina);
