@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
+import com.obligatorio.batallanaval.modelo.DespliegueAleatorio;
 import com.obligatorio.batallanaval.modelo.Flota;
 import com.obligatorio.batallanaval.modelo.Oceano;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -60,7 +61,8 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
                 categoriaTactica,
                 datos.getColumnas(),
                 datos.getFilas(),
-                categoriasBarco);
+                categoriasBarco,
+                new DespliegueAleatorio());
         return Commands.create(lugarDeCombate(nuevaBatalla));
     }
 

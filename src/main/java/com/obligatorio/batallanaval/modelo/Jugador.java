@@ -90,6 +90,15 @@ public abstract class Jugador {
         return barcos.get(INDEX_BARCO_MAYOR_TAMANIO_DE_LISTA_ORDENADA_DESC);
     }
 
+    public Barco ubicarProximoBarco(int fila, int columna, Orientacion orientacion)
+            throws IngresoInvalidoException {
+        Barco proximoBarco = getProximoBarcoParaDesplegar();
+        if (proximoBarco == null) {
+            throw new IngresoInvalidoException("No hay mas barcos para desplegar");
+        }
+        return getOceano().desplegarProximoBarco(proximoBarco, fila, columna, orientacion);
+    }
+
     public List<Celda> getCeldasDeOceanoConBarco() {
         return oceano.getCeldasConBarcos();
     }

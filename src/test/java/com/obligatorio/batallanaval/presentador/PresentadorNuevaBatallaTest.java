@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyMap;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -23,6 +25,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.CategoriaBarco;
 import com.obligatorio.batallanaval.modelo.CategoriaTactica;
+import com.obligatorio.batallanaval.modelo.DespliegueAleatorio;
 import com.obligatorio.batallanaval.modelo.Flota;
 import com.obligatorio.batallanaval.modelo.Oceano;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
@@ -92,7 +95,8 @@ class PresentadorNuevaBatallaTest {
         Batalla batalla = mock(Batalla.class);
         when(fachada.getCategoriasTactica()).thenReturn(List.of(tactica));
         when(fachada.getCategoriasBarcoPorCantidad(anyMap())).thenReturn(List.of(destructor));
-        when(fachada.agregarBatalla(LUGAR, tactica, 8, 8, List.of(destructor))).thenReturn(batalla);
+        when(fachada.agregarBatalla(eq(LUGAR), eq(tactica), eq(8), eq(8), eq(List.of(destructor)),
+                any(DespliegueAleatorio.class))).thenReturn(batalla);
         when(batalla.getLugar()).thenReturn(LUGAR);
         MockMvc mockMvc = MockMvcBuilders.standaloneSetup(presentador).build();
 
@@ -111,7 +115,8 @@ class PresentadorNuevaBatallaTest {
                 .getContentAsString();
 
         verify(fachada).getCategoriasBarcoPorCantidad(Map.of("Destructor", 3));
-        verify(fachada).agregarBatalla(LUGAR, tactica, 8, 8, List.of(destructor));
+        verify(fachada).agregarBatalla(eq(LUGAR), eq(tactica), eq(8), eq(8), eq(List.of(destructor)),
+                any(DespliegueAleatorio.class));
         assertTrue(respuesta.contains("lugarDeCombate"));
         assertTrue(respuesta.contains(LUGAR));
     }
