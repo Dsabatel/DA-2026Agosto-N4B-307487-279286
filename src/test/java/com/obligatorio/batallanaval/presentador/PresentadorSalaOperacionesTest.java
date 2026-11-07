@@ -2,6 +2,7 @@ package com.obligatorio.batallanaval.presentador;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -21,11 +22,13 @@ import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 class PresentadorSalaOperacionesTest {
 
     private Fachada fachada;
+    // private ConexionNavegador conexionNavegador;
     private PresentadorSalaOperaciones presentador;
 
     @BeforeEach
     void preparar() {
         fachada = mock(Fachada.class);
+        // conexionNavegador = mock(ConexionNavegador.class);
         presentador = new PresentadorSalaOperaciones(fachada);
     }
 
@@ -49,10 +52,10 @@ class PresentadorSalaOperacionesTest {
         List<?> batallas = (List<?>) parametro(respuesta, "batallas");
         BatallaSalaOperacionesDto batallaDto = (BatallaSalaOperacionesDto) batallas.get(0);
         assertAll(
-                () -> assertEquals(7, respuesta.getCommands().size()),
+                () -> assertEquals(8, respuesta.getCommands().size()),
                 () -> assertEquals(2, parametro(respuesta, "totalBatallasGanadas")),
                 () -> assertEquals(1, parametro(respuesta, "totalBatallasPerdidas")),
-                () -> assertEquals(66, parametro(respuesta, "exitoDeLaCampania")),
+                () -> assertEquals(66, parametro(respuesta, "exitoDeLaCampaniaPorcentaje")),
                 () -> assertEquals("Iniciar nueva batalla",
                         parametro(respuesta, "botonParaIniciarNuevaBatalla")),
                 () -> assertEquals("Entrar >", parametro(respuesta, "botonParaAccederALaBatalla")),
@@ -69,7 +72,8 @@ class PresentadorSalaOperacionesTest {
         verify(fachada).contarBatallasEnEstado(NombreEstadoBatalla.GANADA);
         verify(fachada).contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA);
         verify(fachada).exitoCampania();
-        verify(fachada).getBatallas();
+        verify(fachada, atLeastOnce()).getBatallas();
+        // verify(batalla).agregarObservador(presentador);
     }
 
     @Test

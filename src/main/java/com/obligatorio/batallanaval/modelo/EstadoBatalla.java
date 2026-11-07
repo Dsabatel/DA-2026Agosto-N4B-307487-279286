@@ -23,12 +23,6 @@ public abstract class EstadoBatalla {
         return nombre;
     }
 
-    public abstract void enCombate() throws IngresoInvalidoException;
-
-    public abstract void finalizarComoGanada() throws IngresoInvalidoException;
-
-    public abstract void finalizarComoPerdida() throws IngresoInvalidoException;
-
     public abstract List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException;
 
     public abstract Barco getProximoBarcoParaDesplegar() throws IngresoInvalidoException;

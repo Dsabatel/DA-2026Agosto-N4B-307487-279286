@@ -11,21 +11,6 @@ public class EstadoPerdida extends EstadoBatalla {
     }
 
     @Override
-    public void enCombate() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("Batalla perdida, no se puede volver a combate");
-    }
-
-    @Override
-    public void finalizarComoGanada() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("Batalla ya está perdida");
-    }
-
-    @Override
-    public void finalizarComoPerdida() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("Batalla ya está perdida");
-    }
-
-    @Override
     public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
         throw new IngresoInvalidoException("Batalla perdida, no se pueden obtener barcos no desplegados");
     }

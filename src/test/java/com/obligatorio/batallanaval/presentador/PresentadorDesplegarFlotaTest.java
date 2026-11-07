@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -31,13 +32,15 @@ class PresentadorDesplegarFlotaTest {
 
     private Fachada fachada;
     private Batalla batalla;
+    private ConexionNavegador conexionNavegador;
     private PresentadorDesplegarFlota presentador;
 
     @BeforeEach
     void preparar() throws IngresoInvalidoException {
         fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
-        presentador = new PresentadorDesplegarFlota(fachada);
+        conexionNavegador = mock(ConexionNavegador.class);
+        presentador = new PresentadorDesplegarFlota(fachada, conexionNavegador);
 
         when(fachada.getBatalla(LUGAR)).thenReturn(batalla);
         when(batalla.getLugar()).thenReturn(LUGAR);
@@ -52,7 +55,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void iniciarDevuelveLosComandosParaDesplegarLaFlota() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        Commands respuesta = presentador.iniciar(LUGAR);
 
         assertEquals("Desplegando la Flota", parametro(respuesta, "titulo"));
         assertEquals(LUGAR, parametro(respuesta, "lugarDeCombate"));
@@ -77,7 +80,7 @@ class PresentadorDesplegarFlotaTest {
     void iniciarRedirigeALaSalaSiLaBatallaNoExiste() throws IngresoInvalidoException {
         when(fachada.getBatalla("Inexistente")).thenReturn(null);
 
-        Commands respuesta = presentador.iniciar("Inexistente", Orientacion.HORIZONTAL);
+        Commands respuesta = presentador.iniciar("Inexistente");
 
         assertEquals("/salaDeOperaciones.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
@@ -87,15 +90,15 @@ class PresentadorDesplegarFlotaTest {
     void iniciarRedirigeALibrarBatallaSiLaBatallaYaNoEstaEnPreparacion() throws IngresoInvalidoException {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
 
-        Commands respuesta = presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        Commands respuesta = presentador.iniciar(LUGAR);
 
         assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
     }
 
     @Test
-    void cambiarOrientacionActualizaLaLeyenda()  throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+    void cambiarOrientacionActualizaLaLeyenda() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
 
         Commands respuesta = presentador.cambiarOrientacion(Orientacion.VERTICAL);
 
@@ -106,19 +109,21 @@ class PresentadorDesplegarFlotaTest {
     @Test
     void ubicarBarcoDelegaLaUbicacionYActualizaLosComandos()
             throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        presentador.iniciar(LUGAR);
         List<Celda> celdasOcupadas = new ArrayList<>(List.of(new Celda(1, 2)));
         when(batalla.getCeldasConBarcosHumanos()).thenReturn(celdasOcupadas);
         when(batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc())
                 .thenReturn(new ArrayList<>());
         when(batalla.getProximoBarcoParaDesplegar()).thenReturn(null);
+        when(batalla.ubicarProximoBarcoHumano(1, 2, Orientacion.HORIZONTAL))
+                .thenReturn(crearBarco("Portaaviones", 5));
 
-        Commands respuesta = presentador.ubicarBarco(1, 2, Orientacion.HORIZONTAL);
+        presentador.ubicarBarco(1, 2, Orientacion.HORIZONTAL);
+        Commands respuesta = notificarCambioEnFlota();
 
         verify(batalla).ubicarProximoBarcoHumano(1, 2, Orientacion.HORIZONTAL);
         assertEquals("Batalla preparada", parametro(respuesta, "leyendaDeAccion"));
         assertEquals(0, ((List<?>) parametro(respuesta, "barcosDisponibles")).size());
-        assertEquals(3, respuesta.getCommands().size());
         ValorDto celdaMostrada = (ValorDto) parametro(respuesta, "mostrarAguasPropias");
         assertEquals(1, celdaMostrada.getCoordenadaVertical());
         assertEquals(2, celdaMostrada.getCoordenadaHorizontal());
@@ -127,7 +132,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void propagaElErrorSiLaUbicacionDelBarcoNoEsValida() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        presentador.iniciar(LUGAR);
         doThrow(new IngresoInvalidoException("El barco no puede ubicarse fuera del océano"))
                 .when(batalla).ubicarProximoBarcoHumano(-1, 2, Orientacion.HORIZONTAL);
 
@@ -147,7 +152,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void librarBatallaDelegaEnElModeloYRedirige() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        presentador.iniciar(LUGAR);
 
         Commands respuesta = presentador.librarBatalla();
 
@@ -158,7 +163,7 @@ class PresentadorDesplegarFlotaTest {
     @Test
     void propagaElErrorAlIntentarLibrarBatallaAntesDeUbicarTodaLaFlota()
             throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR, Orientacion.HORIZONTAL);
+        presentador.iniciar(LUGAR);
         doThrow(new IngresoInvalidoException("Debe posicionar todos sus barcos primero"))
                 .when(batalla).librarBatalla();
 
@@ -174,6 +179,13 @@ class PresentadorDesplegarFlotaTest {
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("No se encontró el comando " + id))
                 .getParametro();
+    }
+
+    private Commands notificarCambioEnFlota() throws IngresoInvalidoException {
+        presentador.actualizar(Batalla.Eventos.modificacionEnBatalla, batalla);
+        ArgumentCaptor<Commands> captor = ArgumentCaptor.forClass(Commands.class);
+        verify(conexionNavegador).enviarJSON(captor.capture());
+        return captor.getValue();
     }
 
     private List<Barco> barcosDisponibles() {

@@ -6,26 +6,59 @@ import java.util.List;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+// import org.springframework.http.MediaType;
+// import org.springframework.web.bind.annotation.GetMapping;
+// import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
+// import com.obligatorio.batallanaval.modelo.observador.Observable;
+// import com.obligatorio.batallanaval.modelo.observador.Observador;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 
 @RestController
 @RequestMapping("/salaOperaciones")
-public class PresentadorSalaOperaciones extends PresentadorBase {
+public class PresentadorSalaOperaciones extends PresentadorBase /* implements Observador */ {
 
     private Fachada fachada;
+    // private ConexionNavegador conexionNavegador;
 
     public PresentadorSalaOperaciones(Fachada fachada) {
         this.fachada = fachada;
+        // this.conexionNavegador = conexionNavegador;
     }
+
+    // @GetMapping(value = "/registrarSSE", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    // public SseEmitter registrarSSE() {
+    //     conexionNavegador.conectarSSE();
+    //     return conexionNavegador.getConexionSSE();
+    // }
 
     @PostMapping("/iniciar")
     public Commands iniciar() {
+        // observarBatallas();
+        return comandosDeSala();
+    }
+
+    // ============================== Command ================================
+
+    // private void observarBatallas() {
+    //     List<Batalla> batallas = fachada.getBatallas();
+    //     if (batallas == null) {
+    //         return;
+    //     }
+    //     for (Batalla batalla : batallas) {
+    //         if (batalla != null) {
+    //             batalla.agregarObservador(this);
+    //         }
+    //     }
+    // }
+
+    private Commands comandosDeSala() {
         int ganadas = fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA);
         int perdidas = fachada.contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA);
+
         return Commands.create(totalBatallasGanadas(ganadas),
                 totalBatallasPerdidas(perdidas),
                 exitoDeLaCampaniaPorcentaje(),
@@ -35,8 +68,6 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
                 boton("botonParaAccederALaBatalla", "Entrar >"),
                 titulo("Sala de operaciones"));
     }
-
-    // ============================== Command ================================
 
     private Command batallas() {
         List<Batalla> batallas = fachada.getBatallas();
@@ -74,5 +105,12 @@ public class PresentadorSalaOperaciones extends PresentadorBase {
     private Command totalBatallasGanadas(int ganadas) {
         return new Command("totalBatallasGanadas", ganadas);
     }
+
+    // @Override
+    // public void actualizar(Object evento, Observable origen) {
+    //     if (evento.equals(Batalla.Eventos.modificacionEnListaRondas)) {
+    //         conexionNavegador.enviarJSON(comandosDeSala());
+    //     }
+    // }
 
 }

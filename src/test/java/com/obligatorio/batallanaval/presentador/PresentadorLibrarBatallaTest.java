@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.Celda;
@@ -27,13 +28,15 @@ class PresentadorLibrarBatallaTest {
 
     private Fachada fachada;
     private Batalla batalla;
+    private ConexionNavegador conexionNavegador;
     private PresentadorLibrarBatalla presentador;
 
     @BeforeEach
     void preparar() throws IngresoInvalidoException {
         fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
-        presentador = new PresentadorLibrarBatalla(fachada);
+        conexionNavegador = mock(ConexionNavegador.class);
+        presentador = new PresentadorLibrarBatalla(fachada, conexionNavegador);
 
         when(fachada.getBatalla(LUGAR)).thenReturn(batalla);
         when(batalla.getLugar()).thenReturn(LUGAR);
@@ -160,7 +163,8 @@ class PresentadorLibrarBatallaTest {
         when(batalla.ronda()).thenReturn(2);
         when(batalla.getCeldasConImpactoAguaMaquina()).thenReturn(celdas(new Celda(2, 3)));
 
-        Commands respuesta = presentador.disparar(2, 3);
+        presentador.disparar(2, 3);
+        Commands respuesta = notificarCambioEnRondas();
 
         verify(batalla).gestionarRonda(2, 3);
         assertEquals(2, parametro(respuesta, "ronda"));
@@ -177,7 +181,8 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.GANADA);
         when(batalla.getBajasMaquina()).thenReturn(List.of(2));
 
-        Commands respuesta = presentador.disparar(1, 1);
+        presentador.disparar(1, 1);
+        Commands respuesta = notificarCambioEnRondas();
 
         assertEquals("Ganada", parametro(respuesta, "estadoBatalla"));
         assertEquals("{2}", parametro(respuesta, "bajasEnemigas"));
@@ -189,7 +194,8 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PERDIDA);
         when(batalla.getCeldasMaquinaReveladas()).thenReturn(celdas(new Celda(0, 7)));
 
-        Commands respuesta = presentador.disparar(1, 1);
+        presentador.disparar(1, 1);
+        Commands respuesta = notificarCambioEnRondas();
 
         assertEquals("Perdida", parametro(respuesta, "estadoBatalla"));
         assertEquals(1, valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS).size());
@@ -233,6 +239,13 @@ class PresentadorLibrarBatallaTest {
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("No se encontró el comando " + id))
                 .getParametro();
+    }
+
+    private Commands notificarCambioEnRondas() throws IngresoInvalidoException {
+        presentador.actualizar(Batalla.Eventos.modificacionEnBatalla, batalla);
+        ArgumentCaptor<Commands> captor = ArgumentCaptor.forClass(Commands.class);
+        verify(conexionNavegador).enviarJSON(captor.capture());
+        return captor.getValue();
     }
 
     private List<Celda> celdas(Celda... celdas) {

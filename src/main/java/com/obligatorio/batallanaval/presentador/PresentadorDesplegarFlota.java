@@ -3,36 +3,49 @@ package com.obligatorio.batallanaval.presentador;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.observador.Observable;
+import com.obligatorio.batallanaval.modelo.observador.Observador;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 
 @RestController
 @SessionScope
 @RequestMapping("/desplegarFlota")
-public class PresentadorDesplegarFlota extends PresentadorBase {
+public class PresentadorDesplegarFlota extends PresentadorBase implements Observador {
 
     private static final int POSICION_PREDETERMINADA_BARCO_SELECCIONADO = 0;
     private Fachada fachada;
+    private ConexionNavegador conexionNavegador;
     private Batalla batalla;
+    private Orientacion orientacionActual = Orientacion.HORIZONTAL;
 
-    public PresentadorDesplegarFlota(Fachada fachada) {
+    public PresentadorDesplegarFlota(Fachada fachada, ConexionNavegador conexionNavegador) {
         this.fachada = fachada;
+        this.conexionNavegador = conexionNavegador;
+    }
+
+    @GetMapping(value = "/registrarSSE", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter registrarSSE() {
+        conexionNavegador.conectarSSE();
+        return conexionNavegador.getConexionSSE();
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam String lugar,
-            @RequestParam(defaultValue = "HORIZONTAL") Orientacion orientacion)
+    public Commands iniciar(@RequestParam String lugar)
             throws IngresoInvalidoException {
         batalla = fachada.getBatalla(lugar);
         if (batalla == null) {
@@ -41,27 +54,34 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
         if (batalla.getEstadoBatalla() != NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
-        Commands respuesta = comandosIniciales(orientacion);
-        agregarComandosConValorDto(respuesta, batalla.getCeldasConBarcosHumanos(), ICONO_BARCO, AGUAS_PROPIAS);
+        Commands respuesta = comandosIniciales();
+        batalla.agregarObservador(this);
         return respuesta;
+    }
+
+    @PostMapping("/finalizar")
+    public void finalizar() {
+        if (batalla != null)
+            batalla.quitarObservador(this);
     }
 
     @PostMapping("/cambiarOrientacion")
     public Commands cambiarOrientacion(@RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
-        return Commands.create(leyendaDeAccion(orientacion));
+        orientacionActual = orientacion;
+        return Commands.create(leyendaDeAccion());
     }
 
     @PostMapping("/clickEnAguasHumano")
     public Commands ubicarBarco(@RequestParam int fila, @RequestParam int columna,
             @RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
-        batalla.ubicarProximoBarcoHumano(fila, columna, orientacion);
-        Commands respuesta = Commands.create();
-        agregarComandosConValorDto(respuesta, batalla.getCeldasConBarcosHumanos(), ICONO_BARCO, AGUAS_PROPIAS);
-        respuesta.add(barcosDisponibles());
-        respuesta.add(leyendaDeAccion(orientacion));
-        return respuesta;
+        Barco barco = batalla.ubicarProximoBarcoHumano(fila, columna, orientacion);
+        if (barco == null) {
+            throw new IngresoInvalidoException("No se pudo ubicar el barco");
+        }
+        orientacionActual = orientacion;
+        return comandosDeFlota();
     }
 
     @PostMapping("/clickEnAguasMaquina")
@@ -72,18 +92,19 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
 
     @PostMapping("/librarBatalla")
     public Commands librarBatalla() throws IngresoInvalidoException {
+        // TODO redirecionar si la batalla ya esta en combate
         batalla.librarBatalla();
         return Commands.create(redirigir(urlConLugar(URL_LIBRAR_BATALLA, batalla.getLugar())));
     }
 
     // ============================== Command ================================
 
-    private Command leyendaDeAccion(Orientacion orientacion) throws IngresoInvalidoException {
+    private Command leyendaDeAccion() throws IngresoInvalidoException {
         Barco barco = batalla.getProximoBarcoParaDesplegar();
         String texto = barco == null
                 ? "Batalla preparada"
                 : "Posicione su " + barco.getNombreCategoria()
-                        + " en forma " + orientacion.name();
+                        + " en forma " + orientacionActual.name();
 
         return leyendaDeAccion(texto);
     }
@@ -92,8 +113,8 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
         return new Command("barcoSeleccionado", pos);
     }
 
-    private Command orientacion(Orientacion orientacion) {
-        return new Command("orientacion", orientacion.name());
+    private Command orientacion() {
+        return new Command("orientacion", orientacionActual.name());
     }
 
     private Command barcosDisponibles() throws IngresoInvalidoException {
@@ -106,18 +127,32 @@ public class PresentadorDesplegarFlota extends PresentadorBase {
 
     // --------------------- Métodos accesorios Command ------------------------
 
-    private Commands comandosIniciales(Orientacion orientacion)
+    private Commands comandosIniciales()
             throws IngresoInvalidoException {
-        return Commands.create(
+        Commands respuesta = Commands.create(inicializarTablero(batalla),
                 titulo("Desplegando la Flota"),
                 lugarDeCombate(batalla),
-                barcosDisponibles(),
-                orientacion(orientacion),
-                barcoSeleccionado(POSICION_PREDETERMINADA_BARCO_SELECCIONADO),
-                leyendaDeAccion(orientacion),
-                inicializarTablero(batalla),
-                boton("botonParaIniciarLaBatalla", "Librar batalla"),
-                boton("botonParaVolverASalaDeOperaciones",
+                boton("botonParaIniciarLaBatalla", "Librar batalla"), boton("botonParaVolverASalaDeOperaciones",
                         "Volver a la sala de operaciones"));
+
+        respuesta.getCommands().addAll(comandosDeFlota().getCommands());
+        return respuesta;
+    }
+
+    private Commands comandosDeFlota() throws IngresoInvalidoException {
+        Commands respuesta = Commands.create(
+                orientacion(),
+                barcosDisponibles(),
+                barcoSeleccionado(POSICION_PREDETERMINADA_BARCO_SELECCIONADO),
+                leyendaDeAccion());
+        agregarComandosConValorDto(respuesta, batalla.getCeldasConBarcosHumanos(), ICONO_BARCO, AGUAS_PROPIAS);
+        return respuesta;
+    }
+
+    @Override
+    public void actualizar(Object evento, Observable origen) throws IngresoInvalidoException {
+        if (evento.equals(Batalla.Eventos.modificacionEnBatalla)) {
+            conexionNavegador.enviarJSON(comandosDeFlota());
+        }
     }
 }
