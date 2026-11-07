@@ -14,7 +14,7 @@
         <span class="masthead__icon" aria-hidden="true">⚓</span>
         <div>
           <p class="masthead__eyebrow">Batalla Naval</p>
-          <h1>Sala de operaciones</h1>
+          <h1 id="titulo">Sala de operaciones</h1>
           <p class="masthead__subtitle">Supervisa. Planifica. Combate.</p>
         </div>
       </div>
@@ -106,10 +106,17 @@
 
     <script type="module">
       import CommandDispatcher from "/CommandDispatcher.js";
-      import { crearVista, mostrarTexto, irA } from "/vistaComun.js";
+      import {
+        crearVista,
+        mostrarTexto,
+        irA,
+        // conectarSSE,
+        establecerTitulo,
+      } from "/vistaComun.js";
 
       const view = crearVista("SalaOperaciones", {
         urlInicio: "/salaOperaciones/iniciar",
+        urlCierre: "/salaOperaciones/finalizar",
       });
 
       document
@@ -119,6 +126,8 @@
         });
 
       let textoBotonEntrar = "";
+
+      view.handler("titulo", establecerTitulo);
 
       view.handler("botonParaIniciarNuevaBatalla", (texto) => {
         mostrarTexto("texto-iniciar-nueva-batalla", texto);
@@ -206,6 +215,8 @@
       });
 
       CommandDispatcher.startView(view);
+
+      // conectarSSE("/salaOperaciones/registrarSSE");
     </script>
   </body>
 </html>

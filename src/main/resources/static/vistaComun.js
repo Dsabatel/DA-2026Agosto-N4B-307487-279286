@@ -1,6 +1,7 @@
-import CommandDispatcher from '/CommandDispatcher.js';
-import BattleShipBoard from '/BattleShipBoard.js';
-import { mostrarMensajeModal } from '/mensajeModal.js';
+import CommandDispatcher from "/CommandDispatcher.js";
+import BattleShipBoard from "/BattleShipBoard.js";
+import { mostrarMensajeModal } from "/mensajeModal.js";
+import SSECommandDispatcher from "/SSECommandDispatcher.js";
 
 const ANCHO_MAXIMO_TABLERO = 720;
 const ALTO_MAXIMO_TABLERO = 420;
@@ -25,7 +26,7 @@ function crearOpcionesTablero(contenedorPadre) {
     get altoMaximo() {
       return Math.min(
         ALTO_MAXIMO_TABLERO,
-        window.innerHeight * PROPORCION_MAXIMA_ALTO_VENTANA
+        window.innerHeight * PROPORCION_MAXIMA_ALTO_VENTANA,
       );
     },
   };
@@ -34,13 +35,14 @@ function crearOpcionesTablero(contenedorPadre) {
 export function crearTablero(idContenedor, enviar) {
   const contenedor = document.getElementById(idContenedor);
   const dispatcherDelTablero = {
-    mapFunctions: (...argumentos) => CommandDispatcher.mapFunctions(...argumentos),
+    mapFunctions: (...argumentos) =>
+      CommandDispatcher.mapFunctions(...argumentos),
     submit: enviar,
   };
   const tablero = new BattleShipBoard(
     contenedor,
     dispatcherDelTablero,
-    crearOpcionesTablero(contenedor.parentElement)
+    crearOpcionesTablero(contenedor.parentElement),
   );
   // El tamaño del tablero no cambia al redimensionar la ventana, así que hay que pedir el recálculo.
   window.addEventListener("resize", () => tablero._recalcularLayout());
@@ -62,10 +64,19 @@ export function mostrarTexto(id, texto) {
 }
 
 export function establecerTitulo(titulo) {
-  mostrarTexto('titulo', titulo);
+  mostrarTexto("titulo", titulo);
   document.title = `${titulo} | Batalla Naval`;
 }
 
 export function irA(url) {
   window.location.assign(url);
+}
+
+export function conectarSSE(url) {
+  return new SSECommandDispatcher(url, CommandDispatcher, () => {
+    mostrarMensajeModal(
+      "Se perdió la conexión con el servidor.",
+      "Conexión perdida",
+    );
+  });
 }

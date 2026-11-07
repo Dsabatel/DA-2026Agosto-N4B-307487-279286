@@ -11,21 +11,6 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     }
 
     @Override
-    public void enCombate() {
-        getBatalla().cambiarEstado(new EstadoEnCombate(getBatalla()));
-    }
-
-    @Override
-    public void finalizarComoGanada() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("Batalla en preparación, no es posible finalizar");
-    }
-
-    @Override
-    public void finalizarComoPerdida() throws IngresoInvalidoException {
-        throw new IngresoInvalidoException("Batalla en preparación, no es posible finalizar");
-    }
-
-    @Override
     public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
         return getBatalla().ejecutarGetBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc();
     }
@@ -43,6 +28,7 @@ public class EstadoEnPreparacion extends EstadoBatalla {
     @Override
     public void librarBatalla() throws IngresoInvalidoException {
         getBatalla().ejecutarLibrarBatalla();
+        getBatalla().cambiarEstado(new EstadoEnCombate(getBatalla()));
     }
 
     @Override

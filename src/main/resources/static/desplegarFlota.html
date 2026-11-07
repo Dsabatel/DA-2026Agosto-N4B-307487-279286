@@ -94,6 +94,7 @@
         mostrarTexto,
         establecerTitulo,
         irA,
+        conectarSSE,
       } from "/vistaComun.js";
 
       const parametros = new URLSearchParams(window.location.search);
@@ -104,22 +105,28 @@
       let orientacionActual = "HORIZONTAL";
 
       const view = crearVista("DesplegarFlota", {
-        urlInicio: "/desplegarFlota/iniciar",
+        urlCierre: "/desplegarFlota/finalizar",
         dataInicio: { lugar, orientacion: orientacionActual },
       });
 
       crearTablero("tablero", (endpoint, datos = {}) => {
         // Adapta las rutas y coordenadas del tablero al contrato del presentador.
         if (endpoint.endsWith("/clickEnAguasHumano")) {
-          return CommandDispatcher.submit("/desplegarFlota/clickEnAguasHumano", {
-            fila: datos.coordenadaVertical,
-            columna: datos.coordenadaHorizontal,
-            orientacion: orientacionActual,
-          });
+          return CommandDispatcher.submit(
+            "/desplegarFlota/clickEnAguasHumano",
+            {
+              fila: datos.coordenadaVertical,
+              columna: datos.coordenadaHorizontal,
+              orientacion: orientacionActual,
+            },
+          );
         }
 
         if (endpoint.endsWith("/clickEnAguasMaquina")) {
-          return CommandDispatcher.submit("/desplegarFlota/clickEnAguasMaquina", datos);
+          return CommandDispatcher.submit(
+            "/desplegarFlota/clickEnAguasMaquina",
+            datos,
+          );
         }
 
         return CommandDispatcher.submit(endpoint, datos);
@@ -216,6 +223,11 @@
       });
 
       CommandDispatcher.startView(view);
+
+      CommandDispatcher.submit("/desplegarFlota/iniciar", {
+        lugar,
+        orientacion: orientacionActual,
+      }).then(() => conectarSSE("/desplegarFlota/registrarSSE"));
     </script>
   </body>
 </html>

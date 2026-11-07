@@ -5,7 +5,7 @@
 - Sigue las buenas prácticas de POO, escribe el código de la forma más sencilla posible, soy estudiante y estoy aprendiendo.
 - Respetar experto, división lógica (MVP, passive view - server driven UI), herencia, polimorfismo y fachada.
 - Mantén el código limpio.
-- Se debe trabajar con las clases Commands.java, Command.java, BattleShipBoard.js y CommandDispatcher.js. Estas clases NO PUEDEN MODIFICARSE.
+- Se debe trabajar con las clases Commands.java, Command.java, BattleShipBoard.js, CommandDispatcher.js, ConexionNavegador.java y SSECommandDispatcher.js. Estas clases NO PUEDEN MODIFICARSE.
 - Cuando se habla de batalla ganada o perdida, se refiera a la máquina.
 
 # Proyecto Batalla Naval - Obligatorio

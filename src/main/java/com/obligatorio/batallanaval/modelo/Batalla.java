@@ -4,9 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.utilidad.Utilidad;
 
-public class Batalla {
+public class Batalla extends Observable {
+
+    public enum Eventos {
+        modificacionEnBatalla,
+
+    };
 
     private static final int RONDA_INICIAL = 1;
     private String lugar;
@@ -174,18 +180,6 @@ public class Batalla {
         return rondaNueva;
     }
 
-    private boolean finalizarSiHayGanador() throws IngresoInvalidoException {
-        NombreEstadoBatalla resultado = reglaVictoria.determinarEstado(
-                calcularPartesSanasFlotaHumana(),
-                calcularPartesSanasFlotaMaquina());
-        if (resultado == NombreEstadoBatalla.GANADA) {
-            finalizarComoGanada();
-        } else if (resultado == NombreEstadoBatalla.PERDIDA) {
-            finalizarComoPerdida();
-        }
-        return resultado != NombreEstadoBatalla.COMBATE;
-    }
-
     private Celda getUltimaPosicionDisparadaMaquina() {
         if (rondas.isEmpty()) {
             return null;
@@ -193,23 +187,18 @@ public class Batalla {
         return rondas.getLast().getPosicionDisparadaPorMaquina();
     }
 
+    protected NombreEstadoBatalla determinarResultado() {
+        return reglaVictoria.determinarEstado(
+                calcularPartesSanasFlotaHumana(),
+                calcularPartesSanasFlotaMaquina());
+    }
+
     // ******************* Métodos relacionados con los estados
     // *********************
 
     protected void cambiarEstado(EstadoBatalla estadoBatalla) {
         this.estadoBatalla = estadoBatalla;
-    }
-
-    private void enCombate() throws IngresoInvalidoException {
-        estadoBatalla.enCombate();
-    }
-
-    private void finalizarComoGanada() throws IngresoInvalidoException {
-        estadoBatalla.finalizarComoGanada();
-    }
-
-    private void finalizarComoPerdida() throws IngresoInvalidoException {
-        estadoBatalla.finalizarComoPerdida();
+        notificar(Eventos.modificacionEnBatalla);
     }
 
     public List<Barco> getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc() throws IngresoInvalidoException {
@@ -235,7 +224,9 @@ public class Batalla {
 
     protected Barco ejecutarUbicarProximoBarcoHumano(int fila, int columna, Orientacion orientacion)
             throws IngresoInvalidoException {
-        return jugadorHumano.ubicarProximoBarco(fila, columna, orientacion);
+        Barco barco = jugadorHumano.ubicarProximoBarco(fila, columna, orientacion);
+        notificar(Eventos.modificacionEnBatalla);
+        return barco;
     }
 
     public void librarBatalla() throws IngresoInvalidoException {
@@ -244,7 +235,6 @@ public class Batalla {
 
     protected void ejecutarLibrarBatalla() throws IngresoInvalidoException {
         batallaEnCondicionParaIniciar();
-        enCombate();
     }
 
     public List<Celda> getCeldasMaquinaReveladas() {
@@ -260,15 +250,21 @@ public class Batalla {
     }
 
     protected void ejecutarGestionarRonda(int fila, int columna) throws IngresoInvalidoException {
-        Celda celdaMaquina = getCeldaDeOceanoMaquina(fila, columna);
         Celda ultimaPosicionMaquina = getUltimaPosicionDisparadaMaquina();
-        Ronda rondaNueva = agregarRonda(celdaMaquina);
-        if (finalizarSiHayGanador()) {
-            return;
+        registrarDisparoHumano(fila, columna);
+        if (determinarResultado() == NombreEstadoBatalla.COMBATE) {
+            registrarDisparoMaquina(ultimaPosicionMaquina);
         }
-        rondaNueva.setDisparoMaquina(
+        notificar(Eventos.modificacionEnBatalla);
+    }
+
+    private void registrarDisparoHumano(int fila, int columna) throws IngresoInvalidoException {
+        agregarRonda(getCeldaDeOceanoMaquina(fila, columna));
+    }
+
+    private void registrarDisparoMaquina(Celda ultimaPosicionMaquina) throws IngresoInvalidoException {
+        rondas.getLast().setDisparoMaquina(
                 jugadorMaquina.obtenerPosicionProximoDisparo(jugadorHumano.getOceano(), ultimaPosicionMaquina));
-        finalizarSiHayGanador();
     }
 
 }

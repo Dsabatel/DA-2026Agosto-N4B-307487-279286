@@ -63,13 +63,14 @@
         mostrarTexto,
         establecerTitulo,
         irA,
+        conectarSSE,
       } from "/vistaComun.js";
 
       const parametros = new URLSearchParams(window.location.search);
       const lugar = parametros.get("lugar");
 
       const view = crearVista("LibrarBatalla", {
-        urlInicio: "/librarBatalla/iniciar",
+        urlCierre: "/librarBatalla/finalizar",
         dataInicio: { lugar },
       });
 
@@ -106,6 +107,10 @@
       });
 
       CommandDispatcher.startView(view);
+
+      CommandDispatcher.submit("/librarBatalla/iniciar", { lugar }).then(() =>
+        conectarSSE("/librarBatalla/registrarSSE"),
+      );
     </script>
   </body>
 </html>

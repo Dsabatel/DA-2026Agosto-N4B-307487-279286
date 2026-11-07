@@ -2,27 +2,40 @@ package com.obligatorio.batallanaval.presentador;
 
 import java.util.List;
 
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.observador.Observable;
+import com.obligatorio.batallanaval.modelo.observador.Observador;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 @RestController
 @SessionScope
 @RequestMapping("/librarBatalla")
-public class PresentadorLibrarBatalla extends PresentadorBase {
+public class PresentadorLibrarBatalla extends PresentadorBase implements Observador {
 
     private Fachada fachada;
+    private ConexionNavegador conexionNavegador;
     private Batalla batalla;
 
-    public PresentadorLibrarBatalla(Fachada fachada) {
+    public PresentadorLibrarBatalla(Fachada fachada, ConexionNavegador conexionNavegador) {
         this.fachada = fachada;
+        this.conexionNavegador = conexionNavegador;
+    }
+
+    @GetMapping(value = "/registrarSSE", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter registrarSSE() {
+        conexionNavegador.conectarSSE();
+        return conexionNavegador.getConexionSSE();
     }
 
     @PostMapping("/iniciar")
@@ -34,11 +47,14 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
         if (batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
-        Commands respuesta = comandosIniciales();
-        poblarOceanoHumano(respuesta);
-        poblarOceanoMaquina(respuesta);
-        resolverEnvioDeComandoBajasMaquina(respuesta);
-        return respuesta;
+        batalla.agregarObservador(this);
+        return comandosIniciales();
+    }
+
+    @PostMapping("/finalizar")
+    public void finalizar() {
+        if (batalla != null)
+            batalla.quitarObservador(this);
     }
 
     @PostMapping("/clickEnAguasHumano")
@@ -50,12 +66,12 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
     @PostMapping("/clickEnAguasMaquina")
     public Commands disparar(@RequestParam int fila, @RequestParam int columna)
             throws IngresoInvalidoException {
-        batalla.gestionarRonda(fila, columna);// TODO en postman patea, no hay batalla.
-        Commands respuesta = Commands.create(ronda(), estadoBatalla(), claseEstadoBatalla());
-        poblarOceanoHumano(respuesta);
-        poblarOceanoMaquina(respuesta);
-        resolverEnvioDeComandoBajasMaquina(respuesta);
-        return respuesta;
+        if (batalla == null) {
+            throw new IngresoInvalidoException("No se puede disparar");
+        }
+        batalla.gestionarRonda(fila, columna);
+
+        return comandosDeCombate();
     }
 
     private Command estadoBatalla() {
@@ -107,12 +123,24 @@ public class PresentadorLibrarBatalla extends PresentadorBase {
 
     private Commands comandosIniciales()
             throws IngresoInvalidoException {
-        return Commands.create(titulo(batalla.getLugar()),
-                ronda(),
-                estadoBatalla(),
-                claseEstadoBatalla(),
-                boton("botonParaVolverASalaDeOperaciones",
-                        "Volver a la sala de operaciones"),
-                inicializarTablero(batalla));
+        Commands respuesta = Commands.create(inicializarTablero(batalla), titulo(batalla.getLugar()),
+                boton("botonParaVolverASalaDeOperaciones", "Volver a la sala de operaciones"));
+        respuesta.getCommands().addAll(comandosDeCombate().getCommands());
+        return respuesta;
+    }
+
+    private Commands comandosDeCombate() throws IngresoInvalidoException {
+        Commands respuesta = Commands.create(ronda(), estadoBatalla(), claseEstadoBatalla());
+        poblarOceanoHumano(respuesta);
+        poblarOceanoMaquina(respuesta);
+        resolverEnvioDeComandoBajasMaquina(respuesta);
+        return respuesta;
+    }
+
+    @Override
+    public void actualizar(Object evento, Observable origen) throws IngresoInvalidoException {
+        if (evento.equals(Batalla.Eventos.modificacionEnBatalla)) {
+            conexionNavegador.enviarJSON(comandosDeCombate());
+        }
     }
 }

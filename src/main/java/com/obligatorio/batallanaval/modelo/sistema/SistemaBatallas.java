@@ -12,6 +12,11 @@ import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 
 public class SistemaBatallas {
+
+    public enum Eventos {
+        modificacionEnListaBatallas
+    };
+
     private List<Batalla> batallas = new ArrayList<>();
 
     public Batalla getBatalla(String lugar) {
