@@ -2,14 +2,11 @@ package com.obligatorio.batallanaval.presentador;
 
 import java.util.List;
 
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
@@ -32,14 +29,9 @@ public class PresentadorLibrarBatalla extends PresentadorBase implements Observa
         this.conexionNavegador = conexionNavegador;
     }
 
-    @GetMapping(value = "/registrarSSE", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter registrarSSE() {
-        conexionNavegador.conectarSSE();
-        return conexionNavegador.getConexionSSE();
-    }
-
     @PostMapping("/iniciar")
     public Commands iniciar(@RequestParam String lugar) throws IngresoInvalidoException {
+        finalizar();
         batalla = fachada.getBatalla(lugar);
         if (batalla == null) {
             return volverASalaOperaciones();

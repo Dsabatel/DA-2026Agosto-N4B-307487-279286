@@ -9,8 +9,14 @@ import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.EstrategiaDespliegue;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.observador.Observable;
 
-public class Fachada {
+public class Fachada extends Observable {
+
+    public enum Eventos {
+        modificacionEnListaBatallasSistema
+    };
+
     private SistemaCatalogos sCatalogos = new SistemaCatalogos();
     private SistemaBatallas sBatalla = new SistemaBatallas();
 

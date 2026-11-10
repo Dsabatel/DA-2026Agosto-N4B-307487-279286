@@ -63,6 +63,9 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
                 datos.getFilas(),
                 categoriasBarco,
                 new DespliegueAleatorio());
+        if (nuevaBatalla == null) {
+            throw new IngresoInvalidoException("No se pudo crear la batalla");
+        }
         return Commands.create(lugarDeCombate(nuevaBatalla));
     }
 

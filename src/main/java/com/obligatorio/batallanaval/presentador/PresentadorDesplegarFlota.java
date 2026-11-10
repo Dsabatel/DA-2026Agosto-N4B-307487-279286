@@ -3,14 +3,11 @@ package com.obligatorio.batallanaval.presentador;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import com.obligatorio.batallanaval.modelo.Barco;
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -31,17 +28,14 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
     private Fachada fachada;
     private ConexionNavegador conexionNavegador;
     private Batalla batalla;
-    private Orientacion orientacionActual = Orientacion.HORIZONTAL;
+    private ProveedorOrientaciones proveedorOrientaciones;
+    private OrientacionDespliegue orientacionDespliegue;
 
-    public PresentadorDesplegarFlota(Fachada fachada, ConexionNavegador conexionNavegador) {
+    public PresentadorDesplegarFlota(Fachada fachada, ConexionNavegador conexionNavegador,
+            ProveedorOrientaciones proveedorOrientaciones) {
         this.fachada = fachada;
         this.conexionNavegador = conexionNavegador;
-    }
-
-    @GetMapping(value = "/registrarSSE", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public SseEmitter registrarSSE() {
-        conexionNavegador.conectarSSE();
-        return conexionNavegador.getConexionSSE();
+        this.proveedorOrientaciones = proveedorOrientaciones;
     }
 
     @PostMapping("/iniciar")
@@ -54,21 +48,24 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
         if (batalla.getEstadoBatalla() != NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
-        Commands respuesta = comandosIniciales();
+        orientacionDespliegue = proveedorOrientaciones.getOrientacion(lugar);
+        orientacionDespliegue.agregarObservador(this);
         batalla.agregarObservador(this);
-        return respuesta;
+        return comandosIniciales();
     }
 
     @PostMapping("/finalizar")
     public void finalizar() {
         if (batalla != null)
             batalla.quitarObservador(this);
+        if (orientacionDespliegue != null)
+            orientacionDespliegue.quitarObservador(this);
     }
 
     @PostMapping("/cambiarOrientacion")
     public Commands cambiarOrientacion(@RequestParam Orientacion orientacion)
             throws IngresoInvalidoException {
-        orientacionActual = orientacion;
+        orientacionDespliegue.cambiar(orientacion);
         return Commands.create(leyendaDeAccion());
     }
 
@@ -80,7 +77,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
         if (barco == null) {
             throw new IngresoInvalidoException("No se pudo ubicar el barco");
         }
-        orientacionActual = orientacion;
+        orientacionDespliegue.cambiar(orientacion);
         return comandosDeFlota();
     }
 
@@ -93,6 +90,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
     @PostMapping("/librarBatalla")
     public Commands librarBatalla() throws IngresoInvalidoException {
         // TODO redirecionar si la batalla ya esta en combate
+        batalla.quitarObservador(this);
         batalla.librarBatalla();
         return Commands.create(redirigir(urlConLugar(URL_LIBRAR_BATALLA, batalla.getLugar())));
     }
@@ -104,7 +102,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
         String texto = barco == null
                 ? "Batalla preparada"
                 : "Posicione su " + barco.getNombreCategoria()
-                        + " en forma " + orientacionActual.name();
+                        + " en forma " + orientacionDespliegue.getOrientacion().name();
 
         return leyendaDeAccion(texto);
     }
@@ -114,7 +112,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
     }
 
     private Command orientacion() {
-        return new Command("orientacion", orientacionActual.name());
+        return new Command("orientacion", orientacionDespliegue.getOrientacion().name());
     }
 
     private Command barcosDisponibles() throws IngresoInvalidoException {
@@ -151,7 +149,12 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
 
     @Override
     public void actualizar(Object evento, Observable origen) throws IngresoInvalidoException {
-        if (evento.equals(Batalla.Eventos.modificacionEnBatalla)) {
+        if (evento.equals(Batalla.Eventos.modificacionEnBatalla)
+                || evento.equals(OrientacionDespliegue.Eventos.cambioOrientacion)) {
+            if (batalla.getEstadoBatalla() != NombreEstadoBatalla.PREPARACION) {
+                batalla.quitarObservador(this);
+                return;
+            }
             conexionNavegador.enviarJSON(comandosDeFlota());
         }
     }

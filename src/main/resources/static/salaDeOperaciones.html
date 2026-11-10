@@ -110,12 +110,11 @@
         crearVista,
         mostrarTexto,
         irA,
-        // conectarSSE,
+        conectarSSE,
         establecerTitulo,
       } from "/vistaComun.js";
 
       const view = crearVista("SalaOperaciones", {
-        urlInicio: "/salaOperaciones/iniciar",
         urlCierre: "/salaOperaciones/finalizar",
       });
 
@@ -216,7 +215,9 @@
 
       CommandDispatcher.startView(view);
 
-      // conectarSSE("/salaOperaciones/registrarSSE");
+      CommandDispatcher.submit("/salaOperaciones/iniciar").then(() =>
+        conectarSSE("/sse/registrarSSE"),
+      );
     </script>
   </body>
 </html>

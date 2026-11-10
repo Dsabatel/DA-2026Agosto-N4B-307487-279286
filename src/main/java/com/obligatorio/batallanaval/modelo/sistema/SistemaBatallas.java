@@ -10,12 +10,10 @@ import com.obligatorio.batallanaval.modelo.CategoriaTactica;
 import com.obligatorio.batallanaval.modelo.EstrategiaDespliegue;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
+import com.obligatorio.batallanaval.modelo.observador.Observable;
+import com.obligatorio.batallanaval.modelo.observador.Observador;
 
-public class SistemaBatallas {
-
-    public enum Eventos {
-        modificacionEnListaBatallas
-    };
+public class SistemaBatallas implements Observador {
 
     private List<Batalla> batallas = new ArrayList<>();
 
@@ -43,6 +41,8 @@ public class SistemaBatallas {
                 estrategiaDespliegueMaquina);
         nueva.validar();
         batallas.add(nueva);
+        Fachada.getInstancia().notificar(Fachada.Eventos.modificacionEnListaBatallasSistema);
+        nueva.agregarObservador(this);
         return nueva;
     }
 
@@ -91,5 +91,10 @@ public class SistemaBatallas {
         }
 
         return (ganadas * 100) / finalizadas;
+    }
+
+    @Override
+    public void actualizar(Object evento, Observable origen) throws IngresoInvalidoException {
+        Fachada.getInstancia().notificar(Fachada.Eventos.modificacionEnListaBatallasSistema);
     }
 }

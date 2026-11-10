@@ -22,14 +22,14 @@ import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
 class PresentadorSalaOperacionesTest {
 
     private Fachada fachada;
-    // private ConexionNavegador conexionNavegador;
+    private ConexionNavegador conexionNavegador;
     private PresentadorSalaOperaciones presentador;
 
     @BeforeEach
     void preparar() {
         fachada = mock(Fachada.class);
-        // conexionNavegador = mock(ConexionNavegador.class);
-        presentador = new PresentadorSalaOperaciones(fachada);
+        conexionNavegador = mock(ConexionNavegador.class);
+        presentador = new PresentadorSalaOperaciones(fachada, conexionNavegador);
     }
 
     @Test
@@ -73,7 +73,7 @@ class PresentadorSalaOperacionesTest {
         verify(fachada).contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA);
         verify(fachada).exitoCampania();
         verify(fachada, atLeastOnce()).getBatallas();
-        // verify(batalla).agregarObservador(presentador);
+        verify(fachada).agregarObservador(presentador);
     }
 
     @Test
