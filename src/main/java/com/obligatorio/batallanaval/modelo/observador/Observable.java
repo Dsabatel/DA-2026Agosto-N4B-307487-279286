@@ -2,13 +2,14 @@ package com.obligatorio.batallanaval.modelo.observador;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Observable
  */
 public class Observable {
 
-    private List<Observador> observadores = new ArrayList<>();
+    private List<Observador> observadores = new CopyOnWriteArrayList<>();
 
     public void agregarObservador(Observador obs) {
         if (!observadores.contains(obs)) {

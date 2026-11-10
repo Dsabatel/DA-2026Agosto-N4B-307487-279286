@@ -52,7 +52,7 @@
     </main>
 
     <footer class="footer">
-      <p>“Grandes mares forjan grandes estrategias.”</p>
+      <p>“Grandes mares forjan grandes estrategas.”</p>
     </footer>
 
     <script type="module">
@@ -71,7 +71,6 @@
 
       const view = crearVista("LibrarBatalla", {
         urlCierre: "/librarBatalla/finalizar",
-        dataInicio: { lugar },
       });
 
       crearTablero("tablero", (endpoint, datos = {}) =>
@@ -109,7 +108,7 @@
       CommandDispatcher.startView(view);
 
       CommandDispatcher.submit("/librarBatalla/iniciar", { lugar }).then(() =>
-        conectarSSE("/librarBatalla/registrarSSE"),
+        conectarSSE("/sse/registrarSSE"),
       );
     </script>
   </body>

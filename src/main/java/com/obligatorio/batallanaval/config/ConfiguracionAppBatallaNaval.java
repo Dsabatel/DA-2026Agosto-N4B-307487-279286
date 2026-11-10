@@ -6,6 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.precarga.DatosPrueba;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
+import com.obligatorio.batallanaval.presentador.ProveedorOrientaciones;
 
 @Configuration
 public class ConfiguracionAppBatallaNaval {
@@ -20,5 +21,10 @@ public class ConfiguracionAppBatallaNaval {
         DatosPrueba datosPrueba = new DatosPrueba(fachada);
         datosPrueba.cargar();
         return datosPrueba;
+    }
+
+    @Bean
+    public ProveedorOrientaciones proveedorOrientaciones() {
+        return new ProveedorOrientaciones();
     }
 }
