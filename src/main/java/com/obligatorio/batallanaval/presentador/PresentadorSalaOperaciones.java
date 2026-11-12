@@ -75,7 +75,7 @@ public class PresentadorSalaOperaciones extends PresentadorBase implements Obser
             dtos.add(new BatallaSalaOperacionesDto(batalla, etiquetaDeEstado(batalla.getEstadoBatalla()),
                     claseDeEstado(batalla.getEstadoBatalla()), urlParaEntrar(batalla)));
         }
-        return dtos;// TODO revisar
+        return dtos;
     }
 
     private String urlParaEntrar(Batalla batalla) {

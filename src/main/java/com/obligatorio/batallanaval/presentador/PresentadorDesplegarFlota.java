@@ -89,7 +89,6 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
 
     @PostMapping("/librarBatalla")
     public Commands librarBatalla() throws IngresoInvalidoException {
-        // TODO redirecionar si la batalla ya esta en combate
         batalla.quitarObservador(this);
         batalla.librarBatalla();
         return Commands.create(redirigir(urlConLugar(URL_LIBRAR_BATALLA, batalla.getLugar())));
