@@ -109,11 +109,14 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
     // --------------------- Métodos accesorios ------------------------
 
     private Map<String, Integer> cantidadesPorNombre(List<BarcoCantidadesDto> listaCantidades) {
-        if (listaCantidades == null || listaCantidades.contains(null)) {
+        if (listaCantidades == null) {
             return new HashMap<>();
         }
         Map<String, Integer> map = new HashMap<>();
         for (BarcoCantidadesDto barcoCantidad : listaCantidades) {
+            if (barcoCantidad == null) {
+                return new HashMap<>();
+            }
             String nombre = barcoCantidad.getNombre();
             int cantidad = barcoCantidad.getCantidad();
             if (map.containsKey(nombre)) {

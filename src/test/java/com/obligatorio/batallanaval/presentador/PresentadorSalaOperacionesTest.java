@@ -2,9 +2,11 @@ package com.obligatorio.batallanaval.presentador;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
@@ -92,6 +94,54 @@ class PresentadorSalaOperacionesTest {
         Commands respuesta = presentador.iniciar();
 
         assertEquals(List.of(), parametro(respuesta, "batallas"));
+    }
+
+    @Test
+    void iniciarMuestraBatallasGanadasYPerdidasConSuEstadoYSuLinkCorrespondiente() {
+        Batalla ganada = mock(Batalla.class);
+        Batalla perdida = mock(Batalla.class);
+        when(ganada.getLugar()).thenReturn("Bahia ganada");
+        when(ganada.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.GANADA);
+        when(perdida.getLugar()).thenReturn("Bahia perdida");
+        when(perdida.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PERDIDA);
+        when(fachada.contarBatallasEnEstado(NombreEstadoBatalla.GANADA)).thenReturn(1);
+        when(fachada.contarBatallasEnEstado(NombreEstadoBatalla.PERDIDA)).thenReturn(3);
+        when(fachada.getBatallas()).thenReturn(new ArrayList<>(List.of(ganada, perdida)));
+
+        Commands respuesta = presentador.iniciar();
+
+        List<?> batallas = (List<?>) parametro(respuesta, "batallas");
+        BatallaSalaOperacionesDto ganadaDto = (BatallaSalaOperacionesDto) batallas.get(0);
+        BatallaSalaOperacionesDto perdidaDto = (BatallaSalaOperacionesDto) batallas.get(1);
+        assertAll(
+                () -> assertEquals("Ganada", ganadaDto.getEtiquetaEstado()),
+                () -> assertEquals("status--exito", ganadaDto.getClaseEstado()),
+                () -> assertEquals("/librarBatalla.html?lugar=Bahia+ganada", ganadaDto.getUrlEntrar()),
+                () -> assertEquals("Perdida", perdidaDto.getEtiquetaEstado()),
+                () -> assertEquals("status--peligro", perdidaDto.getClaseEstado()),
+                () -> assertEquals("/librarBatalla.html?lugar=Bahia+perdida", perdidaDto.getUrlEntrar()),
+                () -> assertEquals("(1 de 4 batallas)", parametro(respuesta, "exitoDeLaCampaniaTexto")));
+    }
+
+    @Test
+    void actualizarEnviaElResumenCuandoCambiaLaListaDeBatallas() {
+        presentador.actualizar(Fachada.Eventos.modificacionEnListaBatallasSistema, null);
+
+        verify(conexionNavegador).enviarJSON(any(Commands.class));
+    }
+
+    @Test
+    void actualizarIgnoraEventosQueNoSonDeLaListaDeBatallas() {
+        presentador.actualizar("otroEvento", null);
+
+        verifyNoInteractions(conexionNavegador);
+    }
+
+    @Test
+    void finalizarQuitaLaSalaComoObservadorDeLaFachada() {
+        presentador.finalizar();
+
+        verify(fachada).quitarObservador(presentador);
     }
 
     private Object parametro(Commands commands, String id) {

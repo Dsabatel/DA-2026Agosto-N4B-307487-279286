@@ -6,10 +6,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
@@ -130,7 +132,8 @@ class PresentadorNuevaBatallaTest {
                 () -> presentador.desplegarFlota(datosNuevaBatalla(-1)));
 
         assertEquals("Táctica inválida", exception.getMessage());
-        verifyNoInteractionsAfterTacticaLookup();
+        verify(fachada).getCategoriasTactica();
+        verifyNoMoreInteractions(fachada);
     }
 
     @Test
@@ -142,12 +145,69 @@ class PresentadorNuevaBatallaTest {
                 () -> presentador.desplegarFlota(datosNuevaBatalla(1)));
 
         assertEquals("Táctica inválida", exception.getMessage());
-        verifyNoInteractionsAfterTacticaLookup();
+        verify(fachada).getCategoriasTactica();
+        verifyNoMoreInteractions(fachada);
     }
 
-    private void verifyNoInteractionsAfterTacticaLookup() {
-        org.mockito.Mockito.verify(fachada).getCategoriasTactica();
-        org.mockito.Mockito.verifyNoMoreInteractions(fachada);
+    @Test
+    void desplegarFlotaInformaSiNoSeIndicanLasCeldasHorizontales() {
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+        NuevaBatallaDto datos = datosNuevaBatalla(0);
+        datos.setColumnas(null);
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.desplegarFlota(datos));
+
+        assertEquals("Debe indicar la cantidad de celdas horizontales", exception.getMessage());
+    }
+
+    @Test
+    void desplegarFlotaInformaSiNoSeIndicanLasCeldasVerticales() {
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+        NuevaBatallaDto datos = datosNuevaBatalla(0);
+        datos.setFilas(null);
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.desplegarFlota(datos));
+
+        assertEquals("Debe indicar la cantidad de celdas verticales", exception.getMessage());
+    }
+
+    @Test
+    void desplegarFlotaPropagaLosErroresDeValidacionDeLaFachada() throws IngresoInvalidoException {
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+        when(fachada.agregarBatalla(any(), any(), anyInt(), anyInt(), any(), any()))
+                .thenThrow(new IngresoInvalidoException(
+                        "No se puede librar más de una batalla en el mismo lugar, cambie de nombre"));
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.desplegarFlota(datosNuevaBatalla(0)));
+
+        assertEquals("No se puede librar más de una batalla en el mismo lugar, cambie de nombre",
+                exception.getMessage());
+    }
+
+    @Test
+    void desplegarFlotaInformaSiLaFachadaNoCreaLaBatalla() {
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.desplegarFlota(datosNuevaBatalla(0)));
+
+        assertEquals("No se pudo crear la batalla", exception.getMessage());
+    }
+
+    @Test
+    void desplegarFlotaIgnoraLasCantidadesConUnElementoNulo() throws IngresoInvalidoException {
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+        List<BarcoCantidadesDto> cantidades = new ArrayList<>();
+        cantidades.add(null);
+        NuevaBatallaDto datos = datosNuevaBatalla(0);
+        datos.setListaCantidades(cantidades);
+
+        assertThrows(IngresoInvalidoException.class, () -> presentador.desplegarFlota(datos));
+
+        verify(fachada).getCategoriasBarcoPorCantidad(Map.<String, Integer>of());
     }
 
     private NuevaBatallaDto datosNuevaBatalla(int tactica) {
