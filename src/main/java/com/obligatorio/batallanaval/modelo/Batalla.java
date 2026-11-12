@@ -5,7 +5,6 @@ import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
-import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class Batalla extends Observable {
 
@@ -25,7 +24,7 @@ public class Batalla extends Observable {
     public Batalla(String lugar, CategoriaTactica categoriaTactica, int columnas, int filas,
             List<CategoriaBarco> categoriasBarcoFlota, EstrategiaDespliegue estrategiaDespliegueMaquina)
             throws IngresoInvalidoException {
-        this.lugar = Utilidad.formatearNombre(lugar);
+        this.lugar = lugar;
         estadoBatalla = new EstadoEnPreparacion(this);
         jugadorMaquina = new JugadorMaquina(categoriaTactica, columnas, filas, categoriasBarcoFlota,
                 estrategiaDespliegueMaquina);

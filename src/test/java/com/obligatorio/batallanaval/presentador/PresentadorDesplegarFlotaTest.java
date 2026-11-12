@@ -2,9 +2,11 @@ package com.obligatorio.batallanaval.presentador;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
@@ -171,6 +173,58 @@ class PresentadorDesplegarFlotaTest {
                 () -> presentador.librarBatalla());
 
         assertEquals("Debe posicionar todos sus barcos primero", exception.getMessage());
+    }
+
+    @Test
+    void ubicarBarcoInformaSiLaBatallaNoPudoUbicarloSinPropagarUnaFlotaInvalida() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+        when(batalla.ubicarProximoBarcoHumano(3, 4, Orientacion.VERTICAL)).thenReturn(null);
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.ubicarBarco(3, 4, Orientacion.VERTICAL));
+
+        assertEquals("No se pudo ubicar el barco", exception.getMessage());
+    }
+
+    @Test
+    void cambioDeOrientacionNotificadoRefrescaLaOrientacionEnLaVista() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+        presentador.cambiarOrientacion(Orientacion.VERTICAL);
+
+        presentador.actualizar(OrientacionDespliegue.Eventos.cambioOrientacion, batalla);
+
+        ArgumentCaptor<Commands> captor = ArgumentCaptor.forClass(Commands.class);
+        verify(conexionNavegador, atLeastOnce()).enviarJSON(captor.capture());
+        assertEquals("VERTICAL", parametro(captor.getValue(), "orientacion"));
+    }
+
+    @Test
+    void actualizarSaleDeLaBatallaYNoEnviaNadaSiYaNoEstaEnPreparacion() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+        when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
+
+        presentador.actualizar(Batalla.Eventos.modificacionEnBatalla, batalla);
+
+        verify(batalla).quitarObservador(presentador);
+        verifyNoInteractions(conexionNavegador);
+    }
+
+    @Test
+    void actualizarIgnoraEventosQueNoSonDeLaFlota() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+
+        presentador.actualizar("otroEvento", batalla);
+
+        verifyNoInteractions(conexionNavegador);
+    }
+
+    @Test
+    void finalizarQuitaElObservadorDeLaBatalla() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+
+        presentador.finalizar();
+
+        verify(batalla).quitarObservador(presentador);
     }
 
     private Object parametro(Commands commands, String id) {

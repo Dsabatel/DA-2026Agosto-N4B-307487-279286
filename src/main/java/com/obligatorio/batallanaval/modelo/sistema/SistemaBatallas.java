@@ -12,6 +12,7 @@ import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.modelo.observador.Observador;
+import com.obligatorio.batallanaval.utilidad.Utilidad;
 
 public class SistemaBatallas implements Observador {
 
@@ -60,7 +61,7 @@ public class SistemaBatallas implements Observador {
             throw new IngresoInvalidoException(
                     "No se puede librar más de una batalla en el mismo lugar, cambie de nombre");
         }
-        return lugarIngresado;
+        return Utilidad.formatearNombre(lugarIngresado);
     }
 
     private String generarLugarAleatorio() {

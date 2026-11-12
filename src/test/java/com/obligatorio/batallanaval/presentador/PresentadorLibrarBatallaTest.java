@@ -2,9 +2,11 @@ package com.obligatorio.batallanaval.presentador;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
@@ -231,6 +233,59 @@ class PresentadorLibrarBatallaTest {
                 () -> presentador.clickEnAguasHumano());
 
         assertEquals("No puede disparar en aguas propias", exception.getMessage());
+    }
+
+    @Test
+    void disparoSinBatallaCargadaInformaElError() {
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.disparar(1, 1));
+
+        assertEquals("No se puede disparar", exception.getMessage());
+    }
+
+    @Test
+    void finalizarQuitaElObservadorDeLaBatalla() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+
+        presentador.finalizar();
+
+        verify(batalla).quitarObservador(presentador);
+    }
+
+    @Test
+    void iniciarOtraVezQuitaElObservadorDeLaBatallaAnterior() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+
+        presentador.iniciar(LUGAR);
+
+        verify(batalla).quitarObservador(presentador);
+    }
+
+    @Test
+    void actualizarIgnoraEventosQueNoSonDeLaBatalla() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+
+        presentador.actualizar("otroEvento", batalla);
+
+        verifyNoInteractions(conexionNavegador);
+    }
+
+    @Test
+    void sinBajasEnemigasNoSeEnviaElComandoDeBajas() throws IngresoInvalidoException {
+        Commands respuesta = presentador.iniciar(LUGAR);
+
+        assertTrue(respuesta.getCommands().stream()
+                .noneMatch(command -> command.getId().equals("bajasEnemigas")));
+    }
+
+    @Test
+    void celdasNulasEnElOceanoInformanErrorAlPoblarElTablero() {
+        when(batalla.getCeldasConImpactoAguaHumano()).thenReturn(null);
+
+        IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
+                () -> presentador.iniciar(LUGAR));
+
+        assertEquals("Error al poblar los oceanos", exception.getMessage());
     }
 
     private Object parametro(Commands commands, String id) {
