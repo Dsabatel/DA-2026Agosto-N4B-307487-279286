@@ -82,7 +82,7 @@ class PresentadorDesplegarFlotaTest {
 
         Commands respuesta = presentador.iniciar("Inexistente");
 
-        assertEquals("/salaDeOperaciones.html", parametro(respuesta, "redirigir"));
+        assertEquals("/index.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
     }
 

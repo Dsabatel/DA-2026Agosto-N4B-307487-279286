@@ -17,7 +17,7 @@ public abstract class PresentadorBase {
     protected static final String ICONO_AGUA = "agua";
     protected static final String ICONO_IMPACTO = "impacto";
     protected static final String ICONO_BARCO = "barco";
-    protected static final String URL_SALA_OPERACIONES = "/salaDeOperaciones.html";
+    protected static final String URL_SALA_OPERACIONES = "/index.html";
     protected static final String URL_DESPLEGAR_FLOTA = "/desplegarFlota.html";
     protected static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
     private static final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
