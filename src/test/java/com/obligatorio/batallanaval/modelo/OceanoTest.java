@@ -27,6 +27,15 @@ class OceanoTest {
     }
 
     @Test
+    void rechazaDimensionesNegativasOCeroConMensajeDeRango() {
+        IngresoInvalidoException error = assertThrows(IngresoInvalidoException.class,
+                () -> new Oceano(-1, 6).validar());
+        assertTrue(error.getMessage().contains("horizontales"));
+        error = assertThrows(IngresoInvalidoException.class, () -> new Oceano(6, 0).validar());
+        assertTrue(error.getMessage().contains("verticales"));
+    }
+
+    @Test
     void rechazaDimensionesMayoresAMaximo() {
         assertThrows(IngresoInvalidoException.class, () -> new Oceano(13, 6).validar());
         assertThrows(IngresoInvalidoException.class, () -> new Oceano(6, 13).validar());

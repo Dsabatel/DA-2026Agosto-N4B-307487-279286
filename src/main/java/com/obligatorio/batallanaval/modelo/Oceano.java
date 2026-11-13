@@ -14,16 +14,8 @@ public class Oceano {
     private Celda[][] tablero;
 
     public Oceano(int columnas, int filas) {
-        setTablero(columnas, filas);
-    }
-
-    private void setTablero(int columnas, int filas) {
-        if (columnas > 0 && filas > 0) {
-            tablero = new Celda[filas][columnas];
-            inicializarTablero();
-        } else {
-            tablero = null;
-        }
+        tablero = new Celda[Math.max(filas, 0)][Math.max(columnas, 0)];
+        inicializarTablero();
     }
 
     private void inicializarTablero() {
@@ -35,24 +27,23 @@ public class Oceano {
     }
 
     public void validar() throws IngresoInvalidoException {
-        validarTablero();
         validarDimensiones();
+        validarTablero();
     }
 
     private void validarDimensiones() throws IngresoInvalidoException {
         int filas = tablero.length;
-        int columnas = tablero[0].length;
+        String rango = "debe estar entre " + MINIMO_CELDAS + " y " + MAXIMO_CELDAS;
         if (filas > MAXIMO_CELDAS || filas < MINIMO_CELDAS) {
-            throw new IngresoInvalidoException("Océano invalido, tablero contiene una cantidad de filas inválidas");
+            throw new IngresoInvalidoException("Cantidad de celdas verticales inválida, " + rango);
         }
+        int columnas = tablero[0].length;
         if (columnas > MAXIMO_CELDAS || columnas < MINIMO_CELDAS) {
-            throw new IngresoInvalidoException("Océano invalido, tablero contiene una cantidad de columnas inválidas");
+            throw new IngresoInvalidoException("Cantidad de celdas horizontales inválida, " + rango);
         }
     }
 
     private void validarTablero() throws IngresoInvalidoException {
-        if (tablero == null)
-            throw new IngresoInvalidoException("Océano inválido, tablero null");
         for (int i = 0; i < tablero.length; i++) {
             if (tablero[i] == null) {
                 throw new IngresoInvalidoException("Océano inválido, el tablero contiene filas null");

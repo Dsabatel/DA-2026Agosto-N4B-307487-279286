@@ -69,11 +69,17 @@
 
           <label for="ancho">Celdas horizontales (ancho)</label>
           <input id="ancho" name="columnas" type="number" step="1" />
-          <small id="minimo-ancho"></small>
+          <small
+            >Mínimo: <span id="minimo-ancho"></span> · Máximo:
+            <span id="maximo-ancho"></span
+          ></small>
 
           <label for="alto">Celdas verticales (alto)</label>
           <input id="alto" name="filas" type="number" step="1" />
-          <small id="minimo-alto"></small>
+          <small
+            >Mínimo: <span id="minimo-alto"></span> · Máximo:
+            <span id="maximo-alto"></span
+          ></small>
         </section>
 
         <section
@@ -190,36 +196,26 @@
       });
 
       vista.handler("minimoDeCeldas", (minimo) => {
-        ["ancho", "alto"].forEach((id) => {
-          document.getElementById(id).min = minimo;
-        });
-        mostrarTexto("minimo-ancho", `Mínimo: ${minimo}`);
-        mostrarTexto("minimo-alto", `Mínimo: ${minimo}`);
+        mostrarTexto("minimo-ancho", minimo);
+        mostrarTexto("minimo-alto", minimo);
       });
 
       vista.handler("maximoDeCeldas", (maximo) => {
-        ["ancho", "alto"].forEach((id) => {
-          document.getElementById(id).max = maximo;
-        });
+        mostrarTexto("maximo-ancho", maximo);
+        mostrarTexto("maximo-alto", maximo);
       });
 
       vista.handler("minimoDeBarcosPorCategoria", (minimo) => {
-        document.getElementById("minimo-cantidad").textContent = minimo;
+        mostrarTexto("minimo-cantidad", minimo);
         formulario
           .querySelectorAll(".fleet-table__quantity")
           .forEach((cantidad) => {
-            cantidad.min = minimo;
             cantidad.value = String(minimo);
           });
       });
 
       vista.handler("maximoDeBarcosPorCategoria", (maximo) => {
-        document.getElementById("maximo-cantidad").textContent = maximo;
-        formulario
-          .querySelectorAll(".fleet-table__quantity")
-          .forEach((cantidad) => {
-            cantidad.max = maximo;
-          });
+        mostrarTexto("maximo-cantidad", maximo);
       });
 
       vista.handler("botonParaVolverASalaDeOperaciones", (texto) => {

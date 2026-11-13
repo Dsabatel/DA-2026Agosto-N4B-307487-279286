@@ -22,7 +22,7 @@ public class Flota {
     private void setBarcos(List<CategoriaBarco> categoriasBarcoFlota) throws IngresoInvalidoException {
         if (categoriasBarcoFlota.isEmpty())
             throw new IngresoInvalidoException(
-                    "Flota inválida, no se puede crear una flota sin barcos");
+                    "Debe indicar al menos un barco para la flota");
         for (CategoriaBarco categoriaBarco : categoriasBarcoFlota) {
             Barco barco = new Barco(categoriaBarco);
             this.barcos.add(barco);
