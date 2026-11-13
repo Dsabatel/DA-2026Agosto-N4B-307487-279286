@@ -67,6 +67,7 @@ class BatallaTest {
 
         assertEquals(NombreEstadoBatalla.PERDIDA, batalla.getEstadoBatalla());
         assertEquals(0, batalla.getCeldasConImpactoAguaHumano().size());
+        assertEquals(2, batalla.ronda());
     }
 
     @Test
@@ -131,6 +132,18 @@ class BatallaTest {
         assertThrows(IngresoInvalidoException.class, () -> batalla.librarBatalla());
         assertEquals(NombreEstadoBatalla.PERDIDA, batalla.getEstadoBatalla());
         assertEquals(List.of(1), batalla.getBajasMaquina());
+    }
+
+    @Test
+    void elContadorDeRondaSoloAumentaAlTerminarElTurnoDelHumano() throws IngresoInvalidoException {
+        Batalla batalla = batallaEnCombate(3, 3);
+        assertEquals(1, batalla.ronda());
+
+        batalla.gestionarRonda(0, 0);
+        assertEquals(2, batalla.ronda());
+
+        batalla.gestionarRonda(1, 1);
+        assertEquals(3, batalla.ronda());
     }
 
     private Batalla crearBatalla() throws IngresoInvalidoException {

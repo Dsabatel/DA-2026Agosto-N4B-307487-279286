@@ -244,7 +244,10 @@ public class Batalla extends Observable {
         return jugadorMaquina.getCeldasDeOceanoConBarcoSano();
     }
 
-    public void gestionarRonda(int fila, int columna) throws IngresoInvalidoException {
+    // synchronized: el servidor atiende cada request en un hilo distinto. Si dos
+    // navegadores disparan a la vez, este lock hace que una ronda se procese completa
+    // antes de empezar la otra, así el primer disparo registrado es el que cuenta.
+    public synchronized void gestionarRonda(int fila, int columna) throws IngresoInvalidoException {
         estadoBatalla.gestionarRonda(fila, columna);
     }
 

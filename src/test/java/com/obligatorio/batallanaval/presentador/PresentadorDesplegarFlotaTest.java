@@ -109,6 +109,32 @@ class PresentadorDesplegarFlotaTest {
     }
 
     @Test
+    void laOrientacionInicialesHorizontalYLaLeyendaMuestraElPrimerBarco() throws IngresoInvalidoException {
+        Commands respuesta = presentador.iniciar(LUGAR);
+
+        assertEquals("HORIZONTAL", parametro(respuesta, "orientacion"));
+        assertEquals("Posicione su Portaaviones en forma HORIZONTAL",
+                parametro(respuesta, "leyendaDeAccion"));
+    }
+
+    @Test
+    void laLeyendaMuestraBatallaPrepadadaCuandoTodosLosBarcosEstanUbicados() throws IngresoInvalidoException {
+        presentador.iniciar(LUGAR);
+        List<Celda> celdasOcupadas = new ArrayList<>(List.of(new Celda(1, 2)));
+        when(batalla.getCeldasConBarcosHumanos()).thenReturn(celdasOcupadas);
+        when(batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc())
+                .thenReturn(new ArrayList<>());
+        when(batalla.getProximoBarcoParaDesplegar()).thenReturn(null);
+        when(batalla.ubicarProximoBarcoHumano(1, 2, Orientacion.HORIZONTAL))
+                .thenReturn(crearBarco("Portaaviones", 5));
+
+        presentador.ubicarBarco(1, 2, Orientacion.HORIZONTAL);
+        Commands respuesta = notificarCambioEnFlota();
+
+        assertEquals("Batalla preparada", parametro(respuesta, "leyendaDeAccion"));
+    }
+
+    @Test
     void ubicarBarcoDelegaLaUbicacionYActualizaLosComandos()
             throws IngresoInvalidoException {
         presentador.iniciar(LUGAR);
