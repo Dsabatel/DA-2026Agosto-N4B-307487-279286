@@ -66,7 +66,6 @@ export function inicializarVista(view, endpoint, datos = {}) {
     view.urlCierre = view._urlCierreOriginal;
     CommandDispatcher.startView(view);
     return CommandDispatcher.submit(endpoint, datos).then(() => {
-      if (view._conexionSSE) view._conexionSSE.disconnect();
       view._conexionSSE = conectarSSE("/sse/registrarSSE");
     });
   };
@@ -74,7 +73,10 @@ export function inicializarVista(view, endpoint, datos = {}) {
   reinicializar();
 
   window.addEventListener("pageshow", (evento) => {
-    if (evento.persisted) reinicializar();
+    if (evento.persisted) {
+      if (view._conexionSSE) view._conexionSSE.disconnect();
+      reinicializar();
+    }
   });
 }
 
