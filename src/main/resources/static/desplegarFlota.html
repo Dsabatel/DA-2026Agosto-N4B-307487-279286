@@ -94,7 +94,7 @@
         mostrarTexto,
         establecerTitulo,
         irA,
-        conectarSSE,
+        inicializarVista,
       } from "/vistaComun.js";
 
       const parametros = new URLSearchParams(window.location.search);
@@ -109,7 +109,6 @@
       });
 
       crearTablero("tablero", (endpoint, datos = {}) => {
-        // Adapta las rutas y coordenadas del tablero al contrato del presentador.
         if (endpoint.endsWith("/clickEnAguasHumano")) {
           return CommandDispatcher.submit(
             "/desplegarFlota/clickEnAguasHumano",
@@ -221,11 +220,7 @@
         irA("/index.html");
       });
 
-      CommandDispatcher.startView(view);
-
-      CommandDispatcher.submit("/desplegarFlota/iniciar", { lugar }).then(() =>
-        conectarSSE("/sse/registrarSSE"),
-      );
+      inicializarVista(view, "/desplegarFlota/iniciar", { lugar });
     </script>
   </body>
 </html>

@@ -50,12 +50,31 @@ export function crearTablero(idContenedor, enviar) {
 }
 
 export function crearVista(nombre, config = {}) {
-  return CommandDispatcher.registerView(nombre, {
+  const view = CommandDispatcher.registerView(nombre, {
     ...config,
     onException: (mensaje) => mostrarMensajeModal(mensaje),
     onError: (status, texto) => {
       mostrarMensajeModal(texto || `Error de comunicación (${status}).`);
     },
+  });
+  view._urlCierreOriginal = config.urlCierre;
+  return view;
+}
+
+export function inicializarVista(view, endpoint, datos = {}) {
+  const reinicializar = () => {
+    view.urlCierre = view._urlCierreOriginal;
+    CommandDispatcher.startView(view);
+    return CommandDispatcher.submit(endpoint, datos).then(() => {
+      if (view._conexionSSE) view._conexionSSE.disconnect();
+      view._conexionSSE = conectarSSE("/sse/registrarSSE");
+    });
+  };
+
+  reinicializar();
+
+  window.addEventListener("pageshow", (evento) => {
+    if (evento.persisted) reinicializar();
   });
 }
 

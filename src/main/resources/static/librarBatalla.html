@@ -63,7 +63,7 @@
         mostrarTexto,
         establecerTitulo,
         irA,
-        conectarSSE,
+        inicializarVista,
       } from "/vistaComun.js";
 
       const parametros = new URLSearchParams(window.location.search);
@@ -74,7 +74,6 @@
       });
 
       crearTablero("tablero", (endpoint, datos = {}) =>
-        // El tablero envía coordenadaVertical/coordenadaHorizontal; el presentador espera fila/columna.
         CommandDispatcher.submit(`/librarBatalla${endpoint}`, {
           fila: datos.coordenadaVertical,
           columna: datos.coordenadaHorizontal,
@@ -105,11 +104,7 @@
         irA("/index.html");
       });
 
-      CommandDispatcher.startView(view);
-
-      CommandDispatcher.submit("/librarBatalla/iniciar", { lugar }).then(() =>
-        conectarSSE("/sse/registrarSSE"),
-      );
+      inicializarVista(view, "/librarBatalla/iniciar", { lugar });
     </script>
   </body>
 </html>

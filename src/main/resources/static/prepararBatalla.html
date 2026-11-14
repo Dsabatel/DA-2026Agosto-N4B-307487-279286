@@ -131,11 +131,12 @@
         mostrarTexto,
         establecerTitulo,
         irA,
+        inicializarVista,
       } from "/vistaComun.js";
 
       const formulario = document.getElementById("configuracion-batalla");
       const vista = crearVista("PrepararBatalla", {
-        urlInicio: "/nuevaBatalla/iniciar",
+        urlCierre: "/nuevaBatalla/finalizar",
       });
 
       vista.handler("titulo", establecerTitulo);
@@ -241,7 +242,8 @@
         CommandDispatcher.submit("/nuevaBatalla/desplegarFlota", datos);
       });
 
-      CommandDispatcher.startView(vista);
+      inicializarVista(vista, "/nuevaBatalla/iniciar");
+
     </script>
   </body>
 </html>
