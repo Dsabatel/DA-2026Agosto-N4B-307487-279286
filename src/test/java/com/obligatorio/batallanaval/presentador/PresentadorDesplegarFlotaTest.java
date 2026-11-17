@@ -23,7 +23,6 @@ import com.obligatorio.batallanaval.modelo.Celda;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
@@ -32,14 +31,12 @@ class PresentadorDesplegarFlotaTest {
 
     private static final String LUGAR = "Bahia del trueno";
 
-    private Fachada fachada;
     private Batalla batalla;
     private ConexionNavegador conexionNavegador;
     private PresentadorDesplegarFlota presentador;
 
     @BeforeEach
     void preparar() throws IngresoInvalidoException {
-        fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
         conexionNavegador = mock(ConexionNavegador.class);
         presentador = new PresentadorDesplegarFlota(conexionNavegador, new ProveedorOrientaciones());
