@@ -97,8 +97,6 @@
         inicializarVista,
       } from "/vistaComun.js";
 
-      const parametros = new URLSearchParams(window.location.search);
-      const lugar = parametros.get("lugar");
       const orientaciones = document.querySelectorAll(
         'input[name="orientacion"]',
       );
@@ -220,7 +218,7 @@
         irA("/index.html");
       });
 
-      inicializarVista(view, "/desplegarFlota/iniciar", { lugar });
+      inicializarVista(view, "/desplegarFlota/iniciar");
     </script>
   </body>
 </html>

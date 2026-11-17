@@ -37,16 +37,20 @@ import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaTacticaDto;
 import com.obligatorio.batallanaval.presentador.dtos.NuevaBatallaDto;
 
+import jakarta.servlet.http.HttpSession;
+
 class PresentadorNuevaBatallaTest {
 
     private static final String LUGAR = "Bahia del trueno";
 
     private Fachada fachada;
+    private HttpSession sesion;
     private PresentadorNuevaBatalla presentador;
 
     @BeforeEach
     void preparar() {
         fachada = mock(Fachada.class);
+        sesion = mock(HttpSession.class);
         presentador = new PresentadorNuevaBatalla(fachada);
     }
 
@@ -119,8 +123,20 @@ class PresentadorNuevaBatallaTest {
         verify(fachada).getCategoriasBarcoPorCantidad(Map.of("Destructor", 3));
         verify(fachada).agregarBatalla(eq(LUGAR), eq(tactica), eq(8), eq(8), eq(List.of(destructor)),
                 any(DespliegueAleatorio.class));
-        assertTrue(respuesta.contains("lugarDeCombate"));
-        assertTrue(respuesta.contains(LUGAR));
+        assertTrue(respuesta.contains("redirigir"));
+        assertTrue(respuesta.contains("/desplegarFlota.html"));
+    }
+
+    @Test
+    void desplegarFlotaGuardaLaNuevaBatallaEnLaSesion() throws IngresoInvalidoException {
+        Batalla batalla = mock(Batalla.class);
+        when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
+        when(fachada.agregarBatalla(any(), any(), anyInt(), anyInt(), any(), any())).thenReturn(batalla);
+
+        Commands respuesta = presentador.desplegarFlota(datosNuevaBatalla(0), sesion);
+
+        verify(sesion).setAttribute(PresentadorBase.BATALLA_EN_SESION, batalla);
+        assertEquals("/desplegarFlota.html", parametro(respuesta, "redirigir"));
     }
 
     @Test
@@ -129,7 +145,7 @@ class PresentadorNuevaBatallaTest {
 
         IngresoInvalidoException exception = assertThrows(
                 IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datosNuevaBatalla(-1)));
+                () -> presentador.desplegarFlota(datosNuevaBatalla(-1), sesion));
 
         assertEquals("Táctica inválida", exception.getMessage());
         verify(fachada).getCategoriasTactica();
@@ -142,7 +158,7 @@ class PresentadorNuevaBatallaTest {
 
         IngresoInvalidoException exception = assertThrows(
                 IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datosNuevaBatalla(1)));
+                () -> presentador.desplegarFlota(datosNuevaBatalla(1), sesion));
 
         assertEquals("Táctica inválida", exception.getMessage());
         verify(fachada).getCategoriasTactica();
@@ -156,7 +172,7 @@ class PresentadorNuevaBatallaTest {
         datos.setColumnas(null);
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datos));
+                () -> presentador.desplegarFlota(datos, sesion));
 
         assertEquals("Debe indicar la cantidad de celdas horizontales", exception.getMessage());
     }
@@ -168,7 +184,7 @@ class PresentadorNuevaBatallaTest {
         datos.setFilas(null);
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datos));
+                () -> presentador.desplegarFlota(datos, sesion));
 
         assertEquals("Debe indicar la cantidad de celdas verticales", exception.getMessage());
     }
@@ -181,7 +197,7 @@ class PresentadorNuevaBatallaTest {
                         "No se puede librar más de una batalla en el mismo lugar, cambie de nombre"));
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datosNuevaBatalla(0)));
+                () -> presentador.desplegarFlota(datosNuevaBatalla(0), sesion));
 
         assertEquals("No se puede librar más de una batalla en el mismo lugar, cambie de nombre",
                 exception.getMessage());
@@ -192,7 +208,7 @@ class PresentadorNuevaBatallaTest {
         when(fachada.getCategoriasTactica()).thenReturn(List.of(new CategoriaTactica("Secuencial")));
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
-                () -> presentador.desplegarFlota(datosNuevaBatalla(0)));
+                () -> presentador.desplegarFlota(datosNuevaBatalla(0), sesion));
 
         assertEquals("No se pudo crear la batalla", exception.getMessage());
     }
@@ -205,7 +221,7 @@ class PresentadorNuevaBatallaTest {
         NuevaBatallaDto datos = datosNuevaBatalla(0);
         datos.setListaCantidades(cantidades);
 
-        assertThrows(IngresoInvalidoException.class, () -> presentador.desplegarFlota(datos));
+        assertThrows(IngresoInvalidoException.class, () -> presentador.desplegarFlota(datos, sesion));
 
         verify(fachada).getCategoriasBarcoPorCantidad(Map.<String, Integer>of());
     }

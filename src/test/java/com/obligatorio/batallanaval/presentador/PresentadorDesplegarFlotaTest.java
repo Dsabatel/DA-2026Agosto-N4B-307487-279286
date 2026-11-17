@@ -23,7 +23,6 @@ import com.obligatorio.batallanaval.modelo.Celda;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.InicializarDto;
 import com.obligatorio.batallanaval.presentador.dtos.ValorDto;
@@ -32,19 +31,16 @@ class PresentadorDesplegarFlotaTest {
 
     private static final String LUGAR = "Bahia del trueno";
 
-    private Fachada fachada;
     private Batalla batalla;
     private ConexionNavegador conexionNavegador;
     private PresentadorDesplegarFlota presentador;
 
     @BeforeEach
     void preparar() throws IngresoInvalidoException {
-        fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
         conexionNavegador = mock(ConexionNavegador.class);
-        presentador = new PresentadorDesplegarFlota(fachada, conexionNavegador, new ProveedorOrientaciones());
+        presentador = new PresentadorDesplegarFlota(conexionNavegador, new ProveedorOrientaciones());
 
-        when(fachada.getBatalla(LUGAR)).thenReturn(batalla);
         when(batalla.getLugar()).thenReturn(LUGAR);
         when(batalla.getAnchoOceano()).thenReturn(8);
         when(batalla.getAltoOceano()).thenReturn(6);
@@ -57,7 +53,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void iniciarDevuelveLosComandosParaDesplegarLaFlota() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals("Desplegando la Flota", parametro(respuesta, "titulo"));
         assertEquals(LUGAR, parametro(respuesta, "lugarDeCombate"));
@@ -80,9 +76,8 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void iniciarRedirigeALaSalaSiLaBatallaNoExiste() throws IngresoInvalidoException {
-        when(fachada.getBatalla("Inexistente")).thenReturn(null);
-
-        Commands respuesta = presentador.iniciar("Inexistente");
+        when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PREPARACION);
+        Commands respuesta = presentador.iniciar(null);
 
         assertEquals("/index.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
@@ -92,15 +87,15 @@ class PresentadorDesplegarFlotaTest {
     void iniciarRedirigeALibrarBatallaSiLaBatallaYaNoEstaEnPreparacion() throws IngresoInvalidoException {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
-        assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", parametro(respuesta, "redirigir"));
+        assertEquals("/librarBatalla.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
     }
 
     @Test
     void cambiarOrientacionActualizaLaLeyenda() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         Commands respuesta = presentador.cambiarOrientacion(Orientacion.VERTICAL);
 
@@ -110,7 +105,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void laOrientacionInicialesHorizontalYLaLeyendaMuestraElPrimerBarco() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals("HORIZONTAL", parametro(respuesta, "orientacion"));
         assertEquals("Posicione su Portaaviones en forma HORIZONTAL",
@@ -119,7 +114,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void laLeyendaMuestraBatallaPrepadadaCuandoTodosLosBarcosEstanUbicados() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         List<Celda> celdasOcupadas = new ArrayList<>(List.of(new Celda(1, 2)));
         when(batalla.getCeldasConBarcosHumanos()).thenReturn(celdasOcupadas);
         when(batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc())
@@ -137,7 +132,7 @@ class PresentadorDesplegarFlotaTest {
     @Test
     void ubicarBarcoDelegaLaUbicacionYActualizaLosComandos()
             throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         List<Celda> celdasOcupadas = new ArrayList<>(List.of(new Celda(1, 2)));
         when(batalla.getCeldasConBarcosHumanos()).thenReturn(celdasOcupadas);
         when(batalla.getBarcosDeFlotaNoDesplegadosOrdenadosPorTamanioDesc())
@@ -160,7 +155,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void propagaElErrorSiLaUbicacionDelBarcoNoEsValida() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         doThrow(new IngresoInvalidoException("El barco no puede ubicarse fuera del océano"))
                 .when(batalla).ubicarProximoBarcoHumano(-1, 2, Orientacion.HORIZONTAL);
 
@@ -180,18 +175,18 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void librarBatallaDelegaEnElModeloYRedirige() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         Commands respuesta = presentador.librarBatalla();
 
         verify(batalla).librarBatalla();
-        assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", parametro(respuesta, "redirigir"));
+        assertEquals("/librarBatalla.html", parametro(respuesta, "redirigir"));
     }
 
     @Test
     void propagaElErrorAlIntentarLibrarBatallaAntesDeUbicarTodaLaFlota()
             throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         doThrow(new IngresoInvalidoException("Debe posicionar todos sus barcos primero"))
                 .when(batalla).librarBatalla();
 
@@ -203,7 +198,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void ubicarBarcoInformaSiLaBatallaNoPudoUbicarloSinPropagarUnaFlotaInvalida() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         when(batalla.ubicarProximoBarcoHumano(3, 4, Orientacion.VERTICAL)).thenReturn(null);
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
@@ -214,7 +209,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void cambioDeOrientacionNotificadoRefrescaLaOrientacionEnLaVista() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         presentador.cambiarOrientacion(Orientacion.VERTICAL);
 
         presentador.actualizar(OrientacionDespliegue.Eventos.cambioOrientacion, batalla);
@@ -226,7 +221,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void actualizarSaleDeLaBatallaYNoEnviaNadaSiYaNoEstaEnPreparacion() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
 
         presentador.actualizar(Batalla.Eventos.modificacionEnBatalla, batalla);
@@ -237,7 +232,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void actualizarIgnoraEventosQueNoSonDeLaFlota() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         presentador.actualizar("otroEvento", batalla);
 
@@ -246,7 +241,7 @@ class PresentadorDesplegarFlotaTest {
 
     @Test
     void finalizarQuitaElObservadorDeLaBatalla() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         presentador.finalizar();
 

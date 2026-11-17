@@ -5,15 +5,19 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.modelo.observador.Observador;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
+
+import jakarta.servlet.http.HttpSession;
 
 @RestController
 @SessionScope
@@ -34,6 +38,13 @@ public class PresentadorSalaOperaciones extends PresentadorBase implements Obser
         Commands respuesta = comandosFijos();
         respuesta.getCommands().addAll(comandosQueCambian().getCommands());
         return respuesta;
+    }
+
+    @PostMapping("/entrar")
+    public Commands entrar(@RequestParam int posicion, HttpSession sesion) throws IngresoInvalidoException {
+        Batalla batalla = fachada.getBatallaEnPosicion(posicion);
+        sesion.setAttribute(BATALLA_EN_SESION, batalla);
+        return redirigirABatalla(batalla);
     }
 
     @PostMapping("/finalizar")
@@ -71,15 +82,12 @@ public class PresentadorSalaOperaciones extends PresentadorBase implements Obser
 
     private List<BatallaSalaOperacionesDto> listaDtos(List<Batalla> batallas) {
         List<BatallaSalaOperacionesDto> dtos = new ArrayList<>();
-        for (Batalla batalla : batallas) {
+        for (int posicion = 0; posicion < batallas.size(); posicion++) {
+            Batalla batalla = batallas.get(posicion);
             dtos.add(new BatallaSalaOperacionesDto(batalla, etiquetaDeEstado(batalla.getEstadoBatalla()),
-                    claseDeEstado(batalla.getEstadoBatalla()), urlParaEntrar(batalla)));
+                    claseDeEstado(batalla.getEstadoBatalla()), posicion));
         }
         return dtos;
-    }
-
-    private String urlParaEntrar(Batalla batalla) {
-        return urlConLugar(paginaDeBatalla(batalla), batalla.getLugar());
     }
 
     private Command exitoDeLaCampaniaPorcentaje() {

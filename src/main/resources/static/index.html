@@ -127,6 +127,7 @@
       let textoBotonEntrar = "";
 
       view.handler("titulo", establecerTitulo);
+      view.handler("redirigir", irA);
 
       view.handler("botonParaIniciarNuevaBatalla", (texto) => {
         mostrarTexto("texto-iniciar-nueva-batalla", texto);
@@ -197,7 +198,9 @@
           entrar.type = "button";
           entrar.textContent = textoBotonEntrar;
           entrar.addEventListener("click", () => {
-            irA(batalla.urlEntrar);
+            CommandDispatcher.submit("/salaOperaciones/entrar", {
+              posicion: batalla.posicion,
+            });
           });
           acciones.append(entrar);
 

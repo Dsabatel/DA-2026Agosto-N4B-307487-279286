@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -13,29 +14,30 @@ import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.modelo.observador.Observador;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 @RestController
 @SessionScope
 @RequestMapping("/librarBatalla")
 public class PresentadorLibrarBatalla extends PresentadorBase implements Observador {
 
-    private Fachada fachada;
     private ConexionNavegador conexionNavegador;
     private Batalla batalla;
 
-    public PresentadorLibrarBatalla(Fachada fachada, ConexionNavegador conexionNavegador) {
-        this.fachada = fachada;
+    public PresentadorLibrarBatalla(ConexionNavegador conexionNavegador) {
         this.conexionNavegador = conexionNavegador;
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam String lugar) throws IngresoInvalidoException {
-        finalizar();
-        batalla = fachada.getBatalla(lugar);
-        if (batalla == null) {
+    public Commands iniciar(
+            @SessionAttribute(name = BATALLA_EN_SESION, required = false) Batalla batallaEnSesion)
+            throws IngresoInvalidoException {
+        if (batallaEnSesion == null) {
             return volverASalaOperaciones();
         }
+        if (batalla != null) {
+            batalla.quitarObservador(this);
+        }
+        batalla = batallaEnSesion;
         if (batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
