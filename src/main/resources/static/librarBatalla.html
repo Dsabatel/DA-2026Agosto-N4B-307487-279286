@@ -66,9 +66,6 @@
         inicializarVista,
       } from "/vistaComun.js";
 
-      const parametros = new URLSearchParams(window.location.search);
-      const lugar = parametros.get("lugar");
-
       const view = crearVista("LibrarBatalla", {
         urlCierre: "/librarBatalla/finalizar",
       });
@@ -104,7 +101,7 @@
         irA("/index.html");
       });
 
-      inicializarVista(view, "/librarBatalla/iniciar", { lugar });
+      inicializarVista(view, "/librarBatalla/iniciar");
     </script>
   </body>
 </html>

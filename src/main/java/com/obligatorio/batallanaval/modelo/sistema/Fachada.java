@@ -59,8 +59,8 @@ public class Fachada extends Observable {
         return sBatalla.getBatallas();
     }
 
-    public Batalla getBatalla(String lugar) {
-        return sBatalla.getBatalla(lugar);
+    public Batalla getBatallaEnPosicion(int posicion) throws IngresoInvalidoException {
+        return sBatalla.getBatallaEnPosicion(posicion);
     }
 
     public List<CategoriaBarco> getCategoriasBarco() {

@@ -18,8 +18,11 @@ import org.junit.jupiter.api.Test;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
 import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
+import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 import com.obligatorio.batallanaval.presentador.dtos.BatallaSalaOperacionesDto;
+
+import jakarta.servlet.http.HttpSession;
 
 class PresentadorSalaOperacionesTest {
 
@@ -66,7 +69,7 @@ class PresentadorSalaOperacionesTest {
                 () -> assertEquals(6, batallaDto.getAltoOceano()),
                 () -> assertEquals("En combate", batallaDto.getEtiquetaEstado()),
                 () -> assertEquals("status--alerta", batallaDto.getClaseEstado()),
-                () -> assertEquals("/librarBatalla.html?lugar=Bahia+del+trueno", batallaDto.getUrlEntrar()),
+                () -> assertEquals(0, batallaDto.getPosicion()),
                 () -> assertEquals(10, batallaDto.getTamanioTotalFlota()),
                 () -> assertEquals(7, batallaDto.getPartesSanasMaquina()),
                 () -> assertEquals(8, batallaDto.getPartesSanasHumano()));
@@ -97,7 +100,7 @@ class PresentadorSalaOperacionesTest {
     }
 
     @Test
-    void iniciarMuestraBatallasGanadasYPerdidasConSuEstadoYSuLinkCorrespondiente() {
+    void iniciarMuestraBatallasGanadasYPerdidasConSuEstadoYSuPosicion() {
         Batalla ganada = mock(Batalla.class);
         Batalla perdida = mock(Batalla.class);
         when(ganada.getLugar()).thenReturn("Bahia ganada");
@@ -116,11 +119,24 @@ class PresentadorSalaOperacionesTest {
         assertAll(
                 () -> assertEquals("Ganada", ganadaDto.getEtiquetaEstado()),
                 () -> assertEquals("status--exito", ganadaDto.getClaseEstado()),
-                () -> assertEquals("/librarBatalla.html?lugar=Bahia+ganada", ganadaDto.getUrlEntrar()),
+                () -> assertEquals(0, ganadaDto.getPosicion()),
                 () -> assertEquals("Perdida", perdidaDto.getEtiquetaEstado()),
                 () -> assertEquals("status--peligro", perdidaDto.getClaseEstado()),
-                () -> assertEquals("/librarBatalla.html?lugar=Bahia+perdida", perdidaDto.getUrlEntrar()),
+                () -> assertEquals(1, perdidaDto.getPosicion()),
                 () -> assertEquals("(1 de 4 batallas)", parametro(respuesta, "exitoDeLaCampaniaTexto")));
+    }
+
+    @Test
+    void entrarGuardaLaBatallaEnLaSesionYRedirigeAStatusCorrecto() throws IngresoInvalidoException {
+        Batalla batalla = mock(Batalla.class);
+        HttpSession sesion = mock(HttpSession.class);
+        when(fachada.getBatallaEnPosicion(2)).thenReturn(batalla);
+        when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PREPARACION);
+
+        Commands respuesta = presentador.entrar(2, sesion);
+
+        verify(sesion).setAttribute(PresentadorBase.BATALLA_EN_SESION, batalla);
+        assertEquals(1, respuesta.getCommands().size());
     }
 
     @Test

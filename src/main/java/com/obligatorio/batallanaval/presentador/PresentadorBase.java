@@ -1,7 +1,5 @@
 package com.obligatorio.batallanaval.presentador;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import com.obligatorio.batallanaval.modelo.Batalla;
@@ -20,29 +18,23 @@ public abstract class PresentadorBase {
     protected static final String URL_SALA_OPERACIONES = "/index.html";
     protected static final String URL_DESPLEGAR_FLOTA = "/desplegarFlota.html";
     protected static final String URL_LIBRAR_BATALLA = "/librarBatalla.html";
+    protected static final String BATALLA_EN_SESION = "batallaEnSesion";
     private static final String ENDPOINT_ESCUCHADOR_AGUAS_HUMANO = "/clickEnAguasHumano";
     private static final String ENDPOINT_ESCUCHADOR_AGUAS_MAQUINA = "/clickEnAguasMaquina";
 
-    protected Command redirigir(String urlDestino) {
-        return new Command("redirigir", urlDestino);
-    }
-
-    protected String urlConLugar(String pagina, String lugar) {
-        return pagina + "?lugar=" + URLEncoder.encode(lugar, StandardCharsets.UTF_8);
+    protected Commands redirigir(String urlDestino) {
+        return Commands.create(new Command("redirigir", urlDestino));
     }
 
     protected Commands volverASalaOperaciones() {
-        return Commands.create(redirigir(URL_SALA_OPERACIONES));
-    }
-
-    protected String paginaDeBatalla(Batalla batalla) {
-        return batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION
-                ? URL_DESPLEGAR_FLOTA
-                : URL_LIBRAR_BATALLA;
+        return redirigir(URL_SALA_OPERACIONES);
     }
 
     protected Commands redirigirABatalla(Batalla batalla) {
-        return Commands.create(redirigir(urlConLugar(paginaDeBatalla(batalla), batalla.getLugar())));
+        String url = batalla.getEstadoBatalla() == NombreEstadoBatalla.PREPARACION
+                ? URL_DESPLEGAR_FLOTA
+                : URL_LIBRAR_BATALLA;
+        return redirigir(url);
     }
 
     protected Command inicializarTablero(Batalla batalla) {

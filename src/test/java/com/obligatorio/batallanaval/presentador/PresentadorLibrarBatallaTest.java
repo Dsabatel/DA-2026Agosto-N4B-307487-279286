@@ -40,7 +40,6 @@ class PresentadorLibrarBatallaTest {
         conexionNavegador = mock(ConexionNavegador.class);
         presentador = new PresentadorLibrarBatalla(fachada, conexionNavegador);
 
-        when(fachada.getBatalla(LUGAR)).thenReturn(batalla);
         when(batalla.getLugar()).thenReturn(LUGAR);
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
         when(batalla.getAnchoOceano()).thenReturn(8);
@@ -51,7 +50,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void iniciarMuestraElTituloLaRondaElEstadoYElBotonDeVolver() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals(LUGAR, parametro(respuesta, "titulo"));
         assertEquals(1, parametro(respuesta, "ronda"));
@@ -62,7 +61,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void iniciarConfiguraElTableroConLasDimensionesYLosEscuchadores() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         InicializarDto inicializar = (InicializarDto) parametro(respuesta, "inicializar");
         assertEquals(6, inicializar.getNumeroCeldasVerticales());
@@ -73,9 +72,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void iniciarRedirigeALaSalaSiLaBatallaNoExiste() throws IngresoInvalidoException {
-        when(fachada.getBatalla("Inexistente")).thenReturn(null);
-
-        Commands respuesta = presentador.iniciar("Inexistente");
+        Commands respuesta = presentador.iniciar(null);
 
         assertEquals("/index.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
@@ -85,9 +82,9 @@ class PresentadorLibrarBatallaTest {
     void iniciarRedirigeADesplegarFlotaSiLaBatallaEstaEnPreparacion() throws IngresoInvalidoException {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PREPARACION);
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
-        assertEquals("/desplegarFlota.html?lugar=Bahia+del+trueno", parametro(respuesta, "redirigir"));
+        assertEquals("/desplegarFlota.html", parametro(respuesta, "redirigir"));
         assertEquals(1, respuesta.getCommands().size());
     }
 
@@ -95,7 +92,7 @@ class PresentadorLibrarBatallaTest {
     void iniciarMuestraLasBajasEnemigasEnElOrdenEnQueFueronHundidas() throws IngresoInvalidoException {
         when(batalla.getBajasMaquina()).thenReturn(List.of(5, 2));
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals("{5} {2}", parametro(respuesta, "bajasEnemigas"));
     }
@@ -106,7 +103,7 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getCeldasConImpactoBarcoHumano()).thenReturn(celdas(new Celda(1, 2)));
         when(batalla.getCeldasConPartesSanasBarcoHumano()).thenReturn(celdas(new Celda(3, 4)));
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         List<ValorDto> propias = valoresDe(respuesta, PresentadorBase.AGUAS_PROPIAS);
         assertEquals(3, propias.size());
@@ -120,7 +117,7 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getCeldasConImpactoAguaMaquina()).thenReturn(celdas(new Celda(0, 1)));
         when(batalla.getCeldasConImpactoBarcoMaquina()).thenReturn(celdas(new Celda(2, 3)));
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         List<ValorDto> enemigas = valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS);
         assertEquals(2, enemigas.size());
@@ -130,7 +127,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void iniciarNoRevelaBarcosEnemigosMientrasLaBatallaEstaEnCombate() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals(0, valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS).size());
     }
@@ -140,7 +137,7 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PERDIDA);
         when(batalla.getCeldasMaquinaReveladas()).thenReturn(celdas(new Celda(4, 5)));
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals("Perdida", parametro(respuesta, "estadoBatalla"));
         List<ValorDto> enemigas = valoresDe(respuesta, PresentadorBase.AGUAS_ENEMIGAS);
@@ -153,7 +150,7 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.GANADA);
         when(batalla.getBajasMaquina()).thenReturn(List.of(4, 3, 1));
 
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertEquals("Ganada", parametro(respuesta, "estadoBatalla"));
         assertEquals("{4} {3} {1}", parametro(respuesta, "bajasEnemigas"));
@@ -161,7 +158,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void disparoDelegaLaRondaEnElModeloYDevuelveElEstadoActualizado() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         when(batalla.ronda()).thenReturn(2);
         when(batalla.getCeldasConImpactoAguaMaquina()).thenReturn(celdas(new Celda(2, 3)));
 
@@ -179,7 +176,7 @@ class PresentadorLibrarBatallaTest {
     @Test
     void disparoQueHundeLaUltimaParteDeLaFlotaEnemigaTerminaLaBatallaGanada()
             throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.GANADA);
         when(batalla.getBajasMaquina()).thenReturn(List.of(2));
 
@@ -192,7 +189,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void disparoQueHundeLaFlotaPropiaTerminaLaBatallaPerdida() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.PERDIDA);
         when(batalla.getCeldasMaquinaReveladas()).thenReturn(celdas(new Celda(0, 7)));
 
@@ -205,7 +202,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void disparoSobreUnaCeldaYaDisparadaPropagaElError() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         doThrow(new IngresoInvalidoException("No se puede disparar dos veces a la misma celda"))
                 .when(batalla).gestionarRonda(1, 1);
 
@@ -217,7 +214,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void disparoFueraDelOceanoPropagaElError() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
         doThrow(new IngresoInvalidoException("La celda está fuera del océano"))
                 .when(batalla).gestionarRonda(-1, 2);
 
@@ -245,7 +242,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void finalizarQuitaElObservadorDeLaBatalla() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         presentador.finalizar();
 
@@ -254,16 +251,16 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void iniciarOtraVezQuitaElObservadorDeLaBatallaAnterior() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         verify(batalla).quitarObservador(presentador);
     }
 
     @Test
     void actualizarIgnoraEventosQueNoSonDeLaBatalla() throws IngresoInvalidoException {
-        presentador.iniciar(LUGAR);
+        presentador.iniciar(batalla);
 
         presentador.actualizar("otroEvento", batalla);
 
@@ -272,7 +269,7 @@ class PresentadorLibrarBatallaTest {
 
     @Test
     void sinBajasEnemigasNoSeEnviaElComandoDeBajas() throws IngresoInvalidoException {
-        Commands respuesta = presentador.iniciar(LUGAR);
+        Commands respuesta = presentador.iniciar(batalla);
 
         assertTrue(respuesta.getCommands().stream()
                 .noneMatch(command -> command.getId().equals("bajasEnemigas")));
@@ -283,7 +280,7 @@ class PresentadorLibrarBatallaTest {
         when(batalla.getCeldasConImpactoAguaHumano()).thenReturn(null);
 
         IngresoInvalidoException exception = assertThrows(IngresoInvalidoException.class,
-                () -> presentador.iniciar(LUGAR));
+                () -> presentador.iniciar(batalla));
 
         assertEquals("Error al poblar los oceanos", exception.getMessage());
     }

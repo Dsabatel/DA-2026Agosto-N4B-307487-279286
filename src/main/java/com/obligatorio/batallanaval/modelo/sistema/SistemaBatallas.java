@@ -34,6 +34,13 @@ public class SistemaBatallas implements Observador {
         return batallas;
     }
 
+    public Batalla getBatallaEnPosicion(int posicion) throws IngresoInvalidoException {
+        if (posicion < 0 || posicion >= batallas.size()) {
+            throw new IngresoInvalidoException("La batalla seleccionada no existe");
+        }
+        return batallas.get(posicion);
+    }
+
     public Batalla agregarBatalla(String lugar, CategoriaTactica categoriaTactica, int columnas, int filas,
             List<CategoriaBarco> categoriasBarcoFlota, EstrategiaDespliegue estrategiaDespliegueMaquina)
             throws IngresoInvalidoException {

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.SessionAttribute;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.obligatorio.batallanaval.modelo.Barco;
@@ -39,16 +40,17 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
     }
 
     @PostMapping("/iniciar")
-    public Commands iniciar(@RequestParam String lugar)
+    public Commands iniciar(
+            @SessionAttribute(name = BATALLA_EN_SESION, required = false) Batalla batallaEnSesion)
             throws IngresoInvalidoException {
-        batalla = fachada.getBatalla(lugar);
-        if (batalla == null) {
+        if (batallaEnSesion == null) {
             return volverASalaOperaciones();
         }
+        batalla = batallaEnSesion;
         if (batalla.getEstadoBatalla() != NombreEstadoBatalla.PREPARACION) {
             return redirigirABatalla(batalla);
         }
-        orientacionDespliegue = proveedorOrientaciones.getOrientacion(lugar);
+        orientacionDespliegue = proveedorOrientaciones.getOrientacion(batalla.getLugar());
         orientacionDespliegue.agregarObservador(this);
         batalla.agregarObservador(this);
         return comandosIniciales();
@@ -91,7 +93,7 @@ public class PresentadorDesplegarFlota extends PresentadorBase implements Observ
     public Commands librarBatalla() throws IngresoInvalidoException {
         batalla.quitarObservador(this);
         batalla.librarBatalla();
-        return Commands.create(redirigir(urlConLugar(URL_LIBRAR_BATALLA, batalla.getLugar())));
+        return redirigir(URL_LIBRAR_BATALLA);
     }
 
     // ============================== Command ================================

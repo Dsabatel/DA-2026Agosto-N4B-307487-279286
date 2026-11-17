@@ -47,6 +47,34 @@ class SistemaBatallasTest {
     }
 
     @Test
+    void buscaUnaBatallaPorPosicionEnLaLista() throws IngresoInvalidoException {
+        SistemaBatallas sistema = new SistemaBatallas();
+        crearBatalla(sistema, "Puerto Azul");
+        Batalla segunda = crearBatalla(sistema, "Bahia Sur");
+
+        assertSame(segunda, sistema.getBatallaEnPosicion(1));
+    }
+
+    @Test
+    void rechazaUnaPosicionFueraDeLaLista() throws IngresoInvalidoException {
+        SistemaBatallas sistema = new SistemaBatallas();
+        crearBatalla(sistema, "Puerto Azul");
+
+        IngresoInvalidoException error = assertThrows(IngresoInvalidoException.class,
+                () -> sistema.getBatallaEnPosicion(1));
+
+        assertEquals("La batalla seleccionada no existe", error.getMessage());
+    }
+
+    @Test
+    void rechazaUnaPosicionNegativa() throws IngresoInvalidoException {
+        SistemaBatallas sistema = new SistemaBatallas();
+        crearBatalla(sistema, "Puerto Azul");
+
+        assertThrows(IngresoInvalidoException.class, () -> sistema.getBatallaEnPosicion(-1));
+    }
+
+    @Test
     void generaUnLugarDeSeisLetrasSiNoSeIndicaUno() throws IngresoInvalidoException {
         SistemaBatallas sistema = new SistemaBatallas();
         Batalla batalla = crearBatalla(sistema, "   ");

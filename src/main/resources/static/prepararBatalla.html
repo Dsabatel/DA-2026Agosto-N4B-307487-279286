@@ -227,10 +227,7 @@
         mostrarTexto("texto-continuar", texto);
       });
 
-      vista.handler("lugarDeCombate", (lugar) => {
-        const parametros = new URLSearchParams({ lugar });
-        irA(`/desplegarFlota.html?${parametros.toString()}`);
-      });
+      vista.handler("redirigir", irA);
 
       document.getElementById("volver-a-sala").addEventListener("click", () => {
         irA("/index.html");

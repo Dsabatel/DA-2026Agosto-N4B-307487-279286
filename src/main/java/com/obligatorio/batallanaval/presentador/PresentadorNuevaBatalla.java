@@ -22,6 +22,8 @@ import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaTacticaDto;
 import com.obligatorio.batallanaval.presentador.dtos.NuevaBatallaDto;
 
+import jakarta.servlet.http.HttpSession;
+
 @RestController
 @RequestMapping("/nuevaBatalla")
 public class PresentadorNuevaBatalla extends PresentadorBase {
@@ -48,7 +50,7 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
     }
 
     @PostMapping("/desplegarFlota")
-    public Commands desplegarFlota(@ModelAttribute NuevaBatallaDto datos)
+    public Commands desplegarFlota(@ModelAttribute NuevaBatallaDto datos, HttpSession sesion)
             throws IngresoInvalidoException {
         List<CategoriaTactica> categoriasTactica = fachada.getCategoriasTactica();
         validarDatos(datos, categoriasTactica);
@@ -66,7 +68,8 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
         if (nuevaBatalla == null) {
             throw new IngresoInvalidoException("No se pudo crear la batalla");
         }
-        return Commands.create(lugarDeCombate(nuevaBatalla));
+        sesion.setAttribute(BATALLA_EN_SESION, nuevaBatalla);
+        return redirigir(URL_DESPLEGAR_FLOTA);
     }
 
     // ============================== Command ================================
