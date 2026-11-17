@@ -14,19 +14,16 @@ import com.obligatorio.batallanaval.modelo.NombreEstadoBatalla;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.modelo.observador.Observador;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
 
 @RestController
 @SessionScope
 @RequestMapping("/librarBatalla")
 public class PresentadorLibrarBatalla extends PresentadorBase implements Observador {
 
-    private Fachada fachada;
     private ConexionNavegador conexionNavegador;
     private Batalla batalla;
 
-    public PresentadorLibrarBatalla(Fachada fachada, ConexionNavegador conexionNavegador) {
-        this.fachada = fachada;
+    public PresentadorLibrarBatalla(ConexionNavegador conexionNavegador) {
         this.conexionNavegador = conexionNavegador;
     }
 

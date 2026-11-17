@@ -17,7 +17,7 @@ import com.obligatorio.batallanaval.modelo.Orientacion;
 import com.obligatorio.batallanaval.modelo.excepcion.IngresoInvalidoException;
 import com.obligatorio.batallanaval.modelo.observador.Observable;
 import com.obligatorio.batallanaval.modelo.observador.Observador;
-import com.obligatorio.batallanaval.modelo.sistema.Fachada;
+
 import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 
 @RestController
@@ -26,15 +26,13 @@ import com.obligatorio.batallanaval.presentador.dtos.CategoriaBarcoDto;
 public class PresentadorDesplegarFlota extends PresentadorBase implements Observador {
 
     private static final int POSICION_PREDETERMINADA_BARCO_SELECCIONADO = 0;
-    private Fachada fachada;
     private ConexionNavegador conexionNavegador;
     private Batalla batalla;
     private ProveedorOrientaciones proveedorOrientaciones;
     private OrientacionDespliegue orientacionDespliegue;
 
-    public PresentadorDesplegarFlota(Fachada fachada, ConexionNavegador conexionNavegador,
+    public PresentadorDesplegarFlota(ConexionNavegador conexionNavegador,
             ProveedorOrientaciones proveedorOrientaciones) {
-        this.fachada = fachada;
         this.conexionNavegador = conexionNavegador;
         this.proveedorOrientaciones = proveedorOrientaciones;
     }

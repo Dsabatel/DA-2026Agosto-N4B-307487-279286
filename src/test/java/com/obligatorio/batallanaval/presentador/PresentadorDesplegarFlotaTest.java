@@ -42,7 +42,7 @@ class PresentadorDesplegarFlotaTest {
         fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
         conexionNavegador = mock(ConexionNavegador.class);
-        presentador = new PresentadorDesplegarFlota(fachada, conexionNavegador, new ProveedorOrientaciones());
+        presentador = new PresentadorDesplegarFlota(conexionNavegador, new ProveedorOrientaciones());
 
         when(batalla.getLugar()).thenReturn(LUGAR);
         when(batalla.getAnchoOceano()).thenReturn(8);

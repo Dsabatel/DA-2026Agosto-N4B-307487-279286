@@ -38,7 +38,7 @@ class PresentadorLibrarBatallaTest {
         fachada = mock(Fachada.class);
         batalla = mock(Batalla.class);
         conexionNavegador = mock(ConexionNavegador.class);
-        presentador = new PresentadorLibrarBatalla(fachada, conexionNavegador);
+        presentador = new PresentadorLibrarBatalla(conexionNavegador);
 
         when(batalla.getLugar()).thenReturn(LUGAR);
         when(batalla.getEstadoBatalla()).thenReturn(NombreEstadoBatalla.COMBATE);
