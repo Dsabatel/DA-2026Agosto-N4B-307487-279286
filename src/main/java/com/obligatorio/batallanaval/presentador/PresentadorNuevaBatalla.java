@@ -72,6 +72,10 @@ public class PresentadorNuevaBatalla extends PresentadorBase {
         return redirigir(URL_DESPLEGAR_FLOTA);
     }
 
+    @PostMapping("/finalizar")
+    public void finalizar() {
+    }
+
     // ============================== Command ================================
 
     private Command minimoDeBarcosPorCategoria() {
